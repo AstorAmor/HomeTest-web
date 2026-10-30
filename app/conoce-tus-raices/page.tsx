@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Referencias } from "@/components/knowledge/ArticleBody";
 import Inline from "@/components/knowledge/Inline";
 import JsonLd from "@/components/seo/JsonLd";
 import Container from "@/components/ui/Container";
 import p from "@/content/raices.json";
-import { RAICES } from "@/lib/launch";
 import type { CancerType, TriageId } from "@/lib/raices/familyHistory";
 import { t } from "@/lib/raices/i18n";
 import { AGES, ASHKENAZI, FAMILY_CANCER, FIRST_DEGREE, GENES, TRIAGE, YES_NO } from "@/lib/raices/pantalla";
@@ -17,8 +15,9 @@ import { SITE_URL } from "@/lib/seo";
 // kuovahealth.com/conoce-tus-raices: el cuestionario de antecedentes familiares de la app («Conoce tus
 // raíces»), al que enlaza la Kuova Letter. Qué es, qué no es, cómo prepararlo y sus preguntas tal cual,
 // para leerlas sin cuenta; el cuestionario se hace en la app (o, mientras no sea pública, la lista de
-// espera). No recoge ningún dato ni calcula nada. Encendida con RAICES (lib/launch.ts). Solo en
-// español: /en/conoce-tus-raices lleva aquí (middleware.ts).
+// espera). No recoge ningún dato ni calcula nada, así que no va detrás de ninguna variable: sale en
+// cuanto se publica, también en pre-lanzamiento. Solo en español: /en/conoce-tus-raices lleva aquí
+// (middleware.ts).
 //
 // Textos: los propios de la web en content/raices.json; los de las preguntas (preguntas, opciones,
 // quién cuenta como familia) son los de la app, con t() de lib/raices, que copia
@@ -27,16 +26,13 @@ import { SITE_URL } from "@/lib/seo";
 const URL = "/conoce-tus-raices";
 const IMAGEN = { url: `${SITE_URL}/images/raices/conoce-tus-raices-og.jpg`, width: 1200, height: 630, alt: p.imagen_alt, type: "image/jpeg" };
 
-export function generateMetadata(): Metadata {
-  if (!RAICES) return {};
-  return {
-    title: p.titulo_seo,
-    description: p.descripcion,
-    alternates: { canonical: URL },
-    openGraph: { type: "website", siteName: "Kuova Health", title: p.titulo_seo, description: p.descripcion, url: URL, locale: "es_ES", images: [IMAGEN] },
-    twitter: { card: "summary_large_image", title: p.titulo_seo, description: p.descripcion, images: [IMAGEN.url] },
-  };
-}
+export const metadata: Metadata = {
+  title: p.titulo_seo,
+  description: p.descripcion,
+  alternates: { canonical: URL },
+  openGraph: { type: "website", siteName: "Kuova Health", title: p.titulo_seo, description: p.descripcion, url: URL, locale: "es_ES", images: [IMAGEN] },
+  twitter: { card: "summary_large_image", title: p.titulo_seo, description: p.descripcion, images: [IMAGEN.url] },
+};
 
 // Antes del lanzamiento, la lista de espera; con la app abierta (content/raices.json → app.url), la app
 const conApp = Boolean(p.app.url);
@@ -98,8 +94,6 @@ const Caso = ({ cuando, children }: { cuando: string; children: ReactNode }) => 
 );
 
 export default function ConoceTusRaices() {
-  if (!RAICES) notFound();
-
   const refs = p.fuentes.map((text, i) => ({ id: String(i + 1), text }));
   const canceres = (Object.keys(CANCER_LABEL) as CancerType[]).map((c) => t(CANCER_LABEL[c]));
   const edades = AGES.map((a) => t(AGE_LABEL[a]));

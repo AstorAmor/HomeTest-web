@@ -26,10 +26,3 @@ export const KNOWLEDGE = process.env.NODE_ENV !== "production" || process.env.NE
 // en kuovahealth.com aparece cuando NEXT_PUBLIC_NEWSLETTER vale "true" en Vercel (Production), con la
 // migración …_newsletter.sql aplicada, Brevo configurado y los textos revisados por el abogado.
 export const NEWSLETTER = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_NEWSLETTER === "true";
-
-// «Conoce tus raíces»: la página /conoce-tus-raices, que explica el cuestionario de antecedentes
-// familiares de la app y enseña sus preguntas tal cual (copiadas de la app con
-// scripts/importar-raices.mjs), para leerlas sin cuenta y preguntar en casa antes de hacerlo en la app.
-// No recoge ningún dato ni calcula nada. En kuovahealth.com aparece cuando NEXT_PUBLIC_RAICES vale
-// "true" en Vercel (Production), con el OK de Astor; también en pre-lanzamiento, como /privacy y /terms.
-export const RAICES = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_RAICES === "true";
