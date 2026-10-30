@@ -167,6 +167,17 @@ Reglas para estas páginas:
 - **Estudios observacionales**: decir que algo «se asoció con», no que «causa» o «reduce».
 - **Comparativas**: solo hechos públicos y comprobables de cada marca, con la fecha en que se consultaron, sin desprestigiar a nadie. Revisarlas cada pocos meses: las marcas cambian rápido (en 2026, Apple, Oura y WHOOP lanzaron análisis de sangre en EE. UU.).
 
+## Conoce tus raíces (las preguntas del cuestionario de antecedentes familiares)
+
+Dirección: `/conoce-tus-raices`, solo en español (`/en/conoce-tus-raices` lleva aquí). La enlaza la Kuova Letter. Explica el cuestionario «Conoce tus raíces» de la app y enseña **sus preguntas tal cual**, para que cualquiera las lea sin cuenta, pregunte en casa y llegue a la app con las respuestas. El cuestionario se hace en la app: la web no pregunta nada, no recoge ningún dato y no calcula ningún resultado.
+
+- **Encenderla en kuovahealth.com**: `NEXT_PUBLIC_RAICES=true` en Vercel (Production) y volver a publicar, solo con tu OK. Sale también en pre-lanzamiento, como `/privacy` y `/terms`, y entra en el sitemap y en `/llms.txt`. Apagada da 404. En local (`npm run dev`) se ve siempre.
+- **Textos de la web** (título, qué es, qué no es, cómo prepararlo, cuándo sale cada pregunta, el botón, las fuentes): `raices.json`. Si los cambias, pon la fecha en `actualizado` (sitemap).
+- **El botón**: mientras `app.url` esté vacío, lleva a la lista de espera. Cuando la app abra al público, pon ahí la dirección del cuestionario en la app (hoy `https://hometest-app.vercel.app/know-your-roots`; después, `https://app.kuovahealth.com/know-your-roots`) y el botón pasa a «Hacer el cuestionario».
+- **Las preguntas, sus opciones y quién cuenta como familia** son las de la app y **no se editan en la web**. Están en `lib/raices/`, que genera `node scripts/importar-raices.mjs` leyendo `../hometest-app` (sin tocarlo). Si cambian en la app, también sus textos en español (`src/i18n/es.ts`), se vuelve a importar, se mira la página en local, se pone la fecha en `actualizado` y se publica. El script copia solo las preguntas (ni la puntuación ni el resultado), falla si alguna no tiene su español en la app y para si encuentra una frase prohibida (que Kuova hace tests genéticos).
+- Para usar en la página otro texto de la app, escribe `t("el texto en inglés de la app")` tal cual (nunca una variable) y vuelve a importar: el script lo busca y falla si la app no lo tiene.
+- **Imagen para redes**: `public/images/raices/conoce-tus-raices-og.jpg`, hecha con `python scripts/make-og.py --lema "Conoce tus raíces" --sub "Cuestionario de antecedentes familiares" --out raices/conoce-tus-raices-og.jpg`.
+
 ## SEO y buscadores con IA
 
 - Cada página tiene título, descripción, versión en el otro idioma (hreflang) y tarjeta para redes; salen de `seo` en `site-copy.json`.

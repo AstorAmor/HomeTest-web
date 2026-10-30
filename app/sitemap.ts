@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 import inicioEn from "@/content/en/inicio.json";
 import inicioEs from "@/content/inicio.json";
 import { privacyEn, privacyEs, termsEn, termsEs } from "@/content/legal";
+import raices from "@/content/raices.json";
 import { localePath } from "@/lib/i18n";
 import { esNumero, getArticles, hrefOf, type Coleccion } from "@/lib/knowledge";
-import { KNOWLEDGE, NEWSLETTER, PRELAUNCH } from "@/lib/launch";
+import { KNOWLEDGE, NEWSLETTER, PRELAUNCH, RAICES } from "@/lib/launch";
 import { SITE_URL } from "@/lib/seo";
 
 // Todas las páginas en los dos idiomas, cada una con su alternativa (hreflang). Las de la web
@@ -57,6 +58,9 @@ const knowledge = (): MetadataRoute.Sitemap => [
   // La página de Kuova Letter, solo en español y con la newsletter activa. Sin fecha: sus textos no
   // llevan una (mejor ninguna que la del build)
   ...(NEWSLETTER ? [{ url: `${SITE_URL}/newsletter`, priority: 0.5 }] : []),
+  // «Conoce tus raíces», solo en español y cuando la página está publicada; su fecha, el «actualizado»
+  // de content/raices.json
+  ...(RAICES ? [{ url: `${SITE_URL}/conoce-tus-raices`, lastModified: dia(raices.actualizado), priority: 0.5 }] : []),
   // Con /conocimiento apagado, los números publicados de Kuova Letter siguen en la web (el email
   // enlaza a ellos: paginaVisible en lib/knowledge.ts), así que van sin el índice
   ...(KNOWLEDGE

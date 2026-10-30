@@ -29,6 +29,8 @@ function direccionesDe(archivo) {
   if (archivo === "content/en/inicio.json") return ["/en"];
   if (archivo === "content/legal.ts") return ["/privacy", "/en/privacy", "/terms", "/en/terms"];
   if (archivo === "content/newsletter.json") return ["/newsletter"];
+  // Conoce tus raíces: sus textos y los que copia de la app scripts/importar-raices.mjs
+  if (archivo === "content/raices.json" || archivo.startsWith("lib/raices/")) return ["/conoce-tus-raices"];
   return [];
 }
 

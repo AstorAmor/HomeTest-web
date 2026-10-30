@@ -16,6 +16,7 @@
   .wordmark { height: 82px; width: auto; }
   .health { margin-top: 22px; padding-left: 0.6em; font: 500 22px "Montserrat", sans-serif; letter-spacing: 0.6em; color: rgb(201 163 107); }
   .lema { margin-top: 46px; font: 400 52px "Playfair Display", serif; }
+  .sub { margin-top: 18px; font: 500 24px "Montserrat", sans-serif; color: rgb(250 248 243 / 0.78); }
 </style>
 </head>
 <body>
@@ -31,6 +32,7 @@
   </svg>
   <div class="health">HEALTH</div>
   <div class="lema">Know more. Live better.</div>
+  <div class="sub" hidden></div>
 </div>
 <script>
   const VERTEX = "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }";
@@ -86,6 +88,10 @@ void main() {
   const t = Number(new URLSearchParams(location.search).get("t") ?? 46);
   gl.uniform1f(gl.getUniformLocation(prog, "u_time"), t * 0.18);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
+  // Imagen de una página concreta (make-og.py --lema "…" --sub "…"): su título en vez del lema
+  const q = new URLSearchParams(location.search);
+  if (q.get("lema")) document.querySelector(".lema").textContent = q.get("lema");
+  if (q.get("sub")) Object.assign(document.querySelector(".sub"), { textContent: q.get("sub"), hidden: false });
 </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 import { getContent } from "@/lib/content";
 import { getArticles, hrefOf, leadOf, type Coleccion } from "@/lib/knowledge";
 import { localePath } from "@/lib/i18n";
-import { PRELAUNCH } from "@/lib/launch";
+import { PRELAUNCH, RAICES } from "@/lib/launch";
 import { SITE_URL } from "@/lib/seo";
 
 // /llms.txt: resumen en texto plano para asistentes de IA (propuesta llmstxt.org).
@@ -30,6 +30,7 @@ export function GET() {
   const pages = [
     page("/", PRELAUNCH ? "Home (pre-launch waitlist)" : "Home"),
     `- [Learn: index of all guides, biomarker sheets and comparisons (Spanish)](${SITE_URL}/aprende)`,
+    ...(RAICES ? [`- [Know your roots: the family health history questionnaire, its questions and how to prepare them (Spanish)](${SITE_URL}/conoce-tus-raices)`] : []),
     page("/privacy", "Privacy policy"),
     page("/terms", "Terms of use"),
   ].join("\n");
