@@ -5,7 +5,7 @@ import Relacionados from "@/components/knowledge/Relacionados";
 import FormularioNewsletter from "@/components/newsletter/FormularioNewsletter";
 import { faqsOf, getArticle, getArticles, hrefOf, plain } from "@/lib/knowledge";
 import { getLang } from "@/lib/i18n";
-import { NEWSLETTER } from "@/lib/launch";
+import { NEWSLETTER, PRELAUNCH } from "@/lib/launch";
 import { SITE_URL } from "@/lib/seo";
 
 // Guía larga en la raíz de la web (/longevidad, /salud-preventiva...), con el texto en
@@ -45,8 +45,9 @@ export function generateMetadata({ params }: { params: { guia: string } }): Meta
 export default function GuiaPage({ params }: { params: { guia: string } }) {
   const a = getArticle(params.guia, "guias");
   if (!a) notFound();
-  // Las guías solo están en español: /en/longevidad lleva a /longevidad
-  if (getLang() === "en") permanentRedirect(hrefOf("guias", a.slug));
+  // Las guías solo están en español: /en/longevidad lleva a /longevidad. En pre-lanzamiento no hace falta
+  // (middleware.ts ya quita el /en) y getLang() siempre dice "en": la guía se redirigiría a sí misma
+  if (!PRELAUNCH && getLang() === "en") permanentRedirect(hrefOf("guias", a.slug));
 
   const url = `${SITE_URL}${hrefOf("guias", a.slug)}`;
   const faqs = faqsOf(a);

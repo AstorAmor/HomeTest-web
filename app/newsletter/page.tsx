@@ -6,7 +6,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import Container from "@/components/ui/Container";
 import textos from "@/content/newsletter.json";
 import { getLang } from "@/lib/i18n";
-import { NEWSLETTER } from "@/lib/launch";
+import { NEWSLETTER, PRELAUNCH } from "@/lib/launch";
 import { SITE_URL } from "@/lib/seo";
 
 // kuovahealth.com/newsletter: qué es Kuova Letter, qué temas trae y el alta (el mismo formulario que
@@ -26,7 +26,8 @@ export function generateMetadata(): Metadata {
 
 export default function Newsletter() {
   if (!NEWSLETTER) notFound();
-  if (getLang() === "en") permanentRedirect("/newsletter");
+  // Solo en español: /en/newsletter lleva a /newsletter (en pre-lanzamiento ya lo hace middleware.ts, como en las guías)
+  if (!PRELAUNCH && getLang() === "en") permanentRedirect("/newsletter");
 
   return (
     <div lang="es" className="bg-bg">
