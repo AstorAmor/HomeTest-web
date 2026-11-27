@@ -10,6 +10,22 @@ fecha: 2026-10-19
 revisado: 2026-10-19
 lectura: 4 min
 estado: publicado
+regla:
+  nombre: Ferritina
+  titulo: ¿En qué tramo cae tu ferritina?
+  unidad: ng/mL
+  decimales: 0
+  extremos: 0 | 300
+  posible: 1 | 5000
+  normal: 4
+  ejemplo: 45
+  tramo: - | Muy baja | Menos de 15 ng/mL indica falta de hierro en adultos sanos para la OMS[^2]. Cifras como 8 o 12 piden hablar con tu médico: conviene saber por qué falta antes de tomar hierro.
+  tramo: 15 | Baja | De 15 a 30 ng/mL indica falta de hierro en adultos sin inflamación para la Sociedad Americana de Hematología (2026), también con la regla y en el embarazo[^3]. Coméntalo con tu médico aunque la hemoglobina sea normal.
+  tramo: 31 | Zona gris | De 31 a 50 ng/mL, la misma guía considera falta de hierro si hay síntomas o factores de riesgo, como reglas abundantes o embarazo[^3]. Sin ellos, suele bastar con volver a mirarla.
+  tramo: 51 | Reservas habituales | De 51 a 150 ng/mL está por encima de los umbrales de falta de hierro y dentro del rango orientativo de MedlinePlus (13 a 150 en mujeres y 30 a 400 en hombres)[^1][^2][^3].
+  tramo: 151 | Alta en mujeres que menstrúan | De 151 a 200 ng/mL: en mujeres que menstrúan y por lo demás sanas, más de 150 puede indicar riesgo de exceso de hierro para la OMS[^2]. En hombres, está dentro del rango orientativo[^1].
+  tramo: 201 | Alta | Más de 200 ng/mL, en hombres y en mujeres que no menstrúan, puede indicar riesgo de exceso de hierro para la OMS[^2]. La ferritina sola no basta para afirmarlo.
+  mirar: Si tienes una infección o una inflamación (mira tu [PCR](/biomarcadores/pcr-ultrasensible)), los umbrales de falta de hierro suben: menos de 70 ng/mL para la OMS y menos de 100 para la Sociedad Americana de Hematología[^2][^3]. Mira también tu [hemoglobina](/biomarcadores/hemoglobina).
 ---
 
 La ferritina es la proteína que guarda el hierro dentro de tus células, y la parte que circula en la sangre refleja cuánto hierro tienes en reserva. Es el mejor análisis para saber si te falta hierro, incluso antes de que aparezca la anemia[^1][^2].
@@ -34,6 +50,10 @@ La guía de 2026 revisó la evidencia disponible y propone umbrales más altos q
 
 **Ferritina alta.** Para la OMS, en personas por lo demás sanas, más de 150 ng/mL en mujeres que menstrúan o más de 200 ng/mL en hombres y mujeres que no menstrúan puede indicar riesgo de exceso de hierro. La ferritina sola no basta para afirmarlo[^2].
 
+Escribe tu cifra para ver en qué tramo cae:
+
+[[regla]]
+
 ## Por qué puede salir baja
 
 - Pérdidas de sangre: reglas abundantes o sangrados digestivos, que no siempre se ven[^1].
@@ -52,6 +72,10 @@ La ferritina sube cuando hay inflamación o infección, aunque no sobre hierro. 
 - Si tomas suplementos de hierro, dilo al profesional que interprete el resultado.
 
 ## Preguntas frecuentes
+
+### Tengo la ferritina en 8: ¿qué significa?
+
+Que tus reservas de hierro están por debajo del umbral de falta de hierro de la OMS (15 ng/mL) y del de la Sociedad Americana de Hematología (30)[^2][^3]. Coméntalo con tu médico: conviene saber por qué falta, por ejemplo una pérdida de sangre, antes de tomar hierro.
 
 ### ¿Puedo tener la ferritina baja sin tener anemia?
 

@@ -41,11 +41,14 @@ export default function BiomarcadorPage({ params }: { params: { slug: string } }
   const todos = getArticles("biomarcadores").filter((o) => o.slug !== a.slug && o.estado === "publicado");
   // Primero los de la misma familia, luego el resto
   const otros = [...todos.filter((o) => o.categoria === a.categoria), ...todos.filter((o) => o.categoria !== a.categoria)].slice(0, 6);
+  // Encargo web, W11: con ESTRATEGIA_2027, el H1 es el título que ve Google (sin « · Kuova Health»)
+  const titular = ESTRATEGIA_2027 && a.meta.titulo_seo ? a.meta.titulo_seo.replace(/ · Kuova Health$/, "") : a.titulo;
 
   return (
     <ArticleLayout
       article={a}
       formulario="ficha"
+      titulo={titular}
       cabecera={ESTRATEGIA_2027 ? <GraficoRango regla={a.regla} /> : undefined}
       section={{ label: "Biomarcadores", href: "/biomarcadores" }}
       jsonLd={[
@@ -53,9 +56,13 @@ export default function BiomarcadorPage({ params }: { params: { slug: string } }
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
           name: a.titulo,
+          headline: titular,
           description: a.descripcion,
           inLanguage: "es",
           url,
+          mainEntityOfPage: url,
+          image: imagenOg(`/biomarcadores/${a.slug}`)?.url ?? `${SITE_URL}/images/kuova-og.jpg`,
+          isPartOf: { "@id": `${SITE_URL}/#website` },
           datePublished: a.fecha,
           dateModified: a.revisado ?? a.fecha,
           lastReviewed: a.revisado ?? a.fecha,

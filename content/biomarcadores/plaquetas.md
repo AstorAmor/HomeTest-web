@@ -10,6 +10,25 @@ fecha: 2026-10-28
 revisado: 2026-10-28
 lectura: 5 min
 estado: publicado
+regla:
+  nombre: Plaquetas
+  titulo: ¿En qué tramo caen tus plaquetas?
+  unidad: ×10³/µL
+  otra_unidad: plaquetas/µL
+  factor: 1000
+  decimales: 0 | 0
+  equivalencia: 250 ×10³/µL son 250.000 plaquetas por microlitro[^1].
+  extremos: 0 | 600
+  posible: 1 | 3000
+  normal: 4
+  ejemplo: 230
+  tramo: - | Muy bajas | Por debajo de 20 ×10³/µL (20.000 por microlitro) es motivo de ir a urgencias sin esperar[^7][^10].
+  tramo: 20 | Bajas | De 20 a 49 ×10³/µL conviene verlo con un médico en unos días; el sangrado espontáneo es raro por encima de 20[^10]. Antes, si sangras o te salen manchas rojas pequeñas en la piel.
+  tramo: 50 | Algo bajas | De 50 a 149 ×10³/µL queda por debajo del rango orientativo, pero por encima de 50 los síntomas son excepcionales[^1][^10]. Sin síntomas, lo habitual es repetir el análisis, a veces con otro tubo[^3][^10].
+  tramo: 150 | Dentro del rango orientativo | De 150 a 400 ×10³/µL es el rango orientativo de MedlinePlus; el del Manual MSD va de 140 a 440[^1][^7].
+  tramo: 401 | Algo altas | De 401 a 450 ×10³/µL, la Sociedad Española de Hematología propone el seguimiento de tu médico de cabecera[^10]. Casi siempre suben por otra cosa, como la falta de hierro o una infección[^4][^8].
+  tramo: 451 | Altas | Por encima de 450 ×10³/µL en dos análisis separados unas 8 semanas y sin una causa, la Sociedad Española de Hematología propone verlas en Hematología[^10].
+  mirar: El resto del hemograma, si tienes síntomas (sangrado, moratones sin golpe, fiebre) y tu [ferritina](/biomarcadores/ferritina) si salen altas.
 ---
 
 Las plaquetas son fragmentos de célula que taponan las heridas y ayudan a que la sangre coagule. Tenerlas algo bajas suele deberse a una infección por virus, a un medicamento o a un error de la muestra; algo altas, a una falta de hierro, una infección o una inflamación[^2][^4]. Solo una parte pequeña se debe a enfermedades de la médula: entre el 88 y el 97 % de las plaquetas altas en adultos son una reacción a otra cosa[^4].
@@ -22,6 +41,10 @@ Las plaquetas son fragmentos de célula que taponan las heridas y ayudan a que l
 ## Cómo se interpreta
 
 Lo primero es el rango de tu informe. Como orientación, MedlinePlus da de 150.000 a 400.000 plaquetas por microlitro (de 150 a 400 ×10³/µL)[^1]; el Manual MSD, de 140.000 a 440.000[^7]. Para el VPM no hay un rango común: suele moverse entre 7,5 y 12 fL, pero cambia mucho de un analizador a otro[^11].
+
+Escribe tu cifra para ver en qué tramo cae:
+
+[[regla]]
 
 ## Plaquetas bajas: causas
 
@@ -52,6 +75,10 @@ El VPM dice si las plaquetas son grandes o pequeñas. Suele ser alto cuando la m
 - **En tu próxima consulta:** una cifra ligeramente fuera de rango y sin síntomas. Lo habitual es repetirla; si salen bajas, a veces con otro tubo. Si las plaquetas siguen por encima de 450.000 en dos análisis separados unas 8 semanas y sin una causa, la Sociedad Española de Hematología propone verlas en Hematología; entre 400.000 y 450.000, basta con el seguimiento de tu médico de cabecera[^10].
 
 ## Preguntas frecuentes
+
+### Tengo las plaquetas en 130.000: ¿es grave?
+
+Están algo por debajo del rango orientativo de 150.000 a 400.000 por microlitro[^1], pero por encima de 50.000 los síntomas son excepcionales[^10]. Sin síntomas, lo habitual es repetir el análisis, a veces con otro tubo, porque un error de la muestra es una causa frecuente[^3][^10].
 
 ### ¿Qué significa tener las plaquetas bajas?
 

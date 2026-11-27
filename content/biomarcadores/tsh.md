@@ -10,6 +10,20 @@ fecha: 2026-10-19
 revisado: 2026-10-19
 lectura: 4 min
 estado: publicado
+regla:
+  nombre: TSH
+  titulo: ¿En qué tramo cae tu TSH?
+  unidad: mUI/L
+  decimales: 1
+  extremos: 0 | 24
+  posible: 0,001 | 200
+  normal: 2
+  ejemplo: 2,1
+  tramo: - | Por debajo del rango | Menos de 0,4 mUI/L queda por debajo del rango orientativo de MedlinePlus[^1]. Suele indicar una tiroides hiperactiva o un exceso de hormona tiroidea si la tomas; algunos fármacos también la bajan[^1].
+  tramo: 0,4 | Dentro del rango orientativo | De 0,4 a 4,8 mUI/L es el rango orientativo de MedlinePlus[^1]. Compáralo con el de tu informe, que puede ser algo distinto.
+  tramo: 4,9 | Por encima del rango | Por encima de 4,8 mUI/L suele indicar una tiroides poco activa[^1]. Si la T4 libre es normal, se llama hipotiroidismo subclínico: para la mayoría de los adultos, una guía del BMJ propone vigilarla en lugar de tratarla[^3].
+  tramo: 20,1 | Muy por encima | Por encima de 20 mUI/L, la recomendación de vigilar sin tratar ya no se aplica[^3]. Coméntalo con tu médico sin dejarlo pasar.
+  mirar: Tu T4 libre, el siguiente paso si la TSH sale fuera de rango[^2], y si tomas biotina, que puede falsear el resultado[^4]. En el embarazo, los rangos son otros.
 ---
 
 La TSH es la hormona que fabrica la hipófisis, en el cerebro, para decirle a la tiroides cuántas hormonas debe producir. Si la tiroides se queda corta, la hipófisis sube la TSH para estimularla; si produce de más, la baja. Por eso es el primer análisis para valorar la tiroides, y suele bastar para empezar[^1][^2].
@@ -22,6 +36,10 @@ El rango cambia según el laboratorio. Como orientación, MedlinePlus da de 0,4 
 - **TSH baja**: suele indicar una tiroides hiperactiva, por ejemplo por enfermedad de Graves o nódulos, o un exceso de hormona tiroidea si la tomas como tratamiento. Algunos fármacos, como los corticoides, la dopamina o los opiáceos, también la bajan[^1].
 
 Si la TSH sale fuera de rango, el siguiente paso suele ser medir la **T4 libre**, la hormona que produce la tiroides, y a veces los anticuerpos antitiroideos[^2].
+
+Escribe tu cifra para ver en qué tramo cae:
+
+[[regla]]
 
 ## La TSH un poco alta con la T4 normal
 
@@ -40,6 +58,10 @@ Se llama hipotiroidismo subclínico y es frecuente. Muchas veces se normaliza so
 - No suele hacer falta ayuno.
 
 ## Preguntas frecuentes
+
+### Tengo la TSH en 6: ¿qué significa?
+
+Está por encima del rango orientativo de MedlinePlus (0,4 a 4,8 mUI/L)[^1]. Lo habitual es repetirla junto a la T4 libre[^2]. Si la T4 libre es normal, se llama hipotiroidismo subclínico, y para la mayoría de los adultos la guía del BMJ propone vigilarla en lugar de tratarla, salvo si buscas un embarazo[^3].
 
 ### Estoy cansado y la TSH es normal, ¿descarta la tiroides?
 

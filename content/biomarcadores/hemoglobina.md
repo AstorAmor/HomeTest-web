@@ -10,6 +10,25 @@ fecha: 2026-10-28
 revisado: 2026-10-28
 lectura: 5 min
 estado: publicado
+regla:
+  nombre: Hemoglobina
+  titulo: ¿En qué tramo cae tu hemoglobina?
+  unidad: g/dL
+  otra_unidad: g/L
+  factor: 10
+  decimales: 1 | 0
+  equivalencia: Para pasar de g/dL a g/L se multiplica por 10[^2].
+  extremos: 6 | 19
+  posible: 2 | 25
+  normal: 5
+  ejemplo: 13,4
+  tramo: - | Muy baja | Por debajo de 8 g/dL, la OMS habla de anemia grave en adultos fuera del embarazo[^2]. Coméntalo con tu médico sin esperar, y antes si te falta el aire, notas palpitaciones o te mareas.
+  tramo: 8 | Baja | De 8 a 10,9 g/dL, la OMS habla de anemia moderada en adultos fuera del embarazo[^2]. Lo importante es saber por qué ha bajado: tu médico lo mirará con el resto del hemograma y, a menudo, con la ferritina.
+  tramo: 11 | Algo baja | De 11 a 11,9 g/dL es anemia leve para la OMS, en mujeres y en hombres, fuera del embarazo[^2]. Una cifra como 11,5 no suele dar síntomas, pero conviene buscar la causa con tu médico.
+  tramo: 12 | Depende del sexo | De 12 a 12,9 g/dL: en mujeres sin embarazo está por encima del límite de anemia de la OMS (12,0) y dentro del rango orientativo de la SEQC-ML; en hombres, por debajo de 13,0, la OMS lo cuenta como anemia leve[^2][^9].
+  tramo: 13 | Dentro del rango orientativo | De 13 a 17 g/dL está dentro del rango orientativo de la SEQC-ML para hombres (13,0 a 17,0); en mujeres, ese rango llega hasta 15,0[^9]. Compáralo siempre con el rango de tu informe.
+  tramo: 17,1 | Por encima del rango | Más de 17 g/dL queda por encima del rango orientativo[^9]. Fumar y vivir en altura la suben[^1][^2]; si sale alta en dos análisis, coméntalo con tu médico.
+  mirar: El rango de tu informe, el resto del hemograma (VCM, hematíes) y tu [ferritina](/biomarcadores/ferritina). En el embarazo, los límites de la OMS son otros: 11,0 g/dL en el primer y el tercer trimestre y 10,5 en el segundo[^2].
 ---
 
 La hemoglobina es la proteína de los glóbulos rojos que lleva el oxígeno de los pulmones al resto del cuerpo. En el informe sale como Hb o HGB. Si está por debajo del límite de la Organización Mundial de la Salud (OMS) para tu sexo y tu situación, se habla de anemia[^2], que es una señal y no un diagnóstico: lo importante es encontrar la causa, que la mayoría de las veces es la falta de hierro[^7].
@@ -34,6 +53,10 @@ Para hablar de anemia, la OMS usa estos límites (revisados en 2024)[^2]:
 Son límites, no un rango: por debajo queda también un 5 % de las personas sanas[^2]. Para mayores de 65 años la OMS no da un límite propio, porque dice que faltan datos[^2]. Si fumas, sube el límite entre 0,3 y 0,6 g/dL según cuánto fumes, porque el tabaco sube la hemoglobina[^2]; vivir en altura también la sube[^1].
 
 Fuera del embarazo, la OMS llama leve a la anemia con la hemoglobina de 11 a 11,9 g/dL en mujeres y de 11 a 12,9 en hombres; moderada, de 8 a 10,9 g/dL, y grave, por debajo de 8 g/dL[^2].
+
+Escribe tu cifra para ver en qué tramo cae:
+
+[[regla]]
 
 ## ¿La hemoglobina baja es anemia?
 
@@ -77,6 +100,10 @@ Es mucho menos frecuente. Suele deberse a algo que concentra la sangre o estimul
 - **En tu próxima consulta:** una anemia leve, sin síntomas y con una causa probable, como reglas abundantes.
 
 ## Preguntas frecuentes
+
+### Tengo la hemoglobina en 11,5: ¿es anemia?
+
+Fuera del embarazo, sí según la OMS: 11,5 g/dL está por debajo del límite de 12,0 de las mujeres y del de 13,0 de los hombres, en la franja que llama anemia leve[^2]. No dice por qué ha bajado: coméntalo con tu médico, que lo mirará con el resto del hemograma y la ferritina.
 
 ### ¿Qué significa HGB en un análisis de sangre?
 

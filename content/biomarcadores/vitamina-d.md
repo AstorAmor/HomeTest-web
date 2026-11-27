@@ -10,6 +10,23 @@ fecha: 2026-10-19
 revisado: 2026-10-19
 lectura: 4 min
 estado: publicado
+regla:
+  nombre: 25(OH)D
+  titulo: ¿En qué tramo cae tu vitamina D?
+  unidad: ng/mL
+  otra_unidad: nmol/L
+  factor: 2,496
+  decimales: 0 | 0
+  equivalencia: Para pasar de ng/mL a nmol/L se multiplica por 2,5[^1].
+  extremos: 0 | 70
+  posible: 1 | 300
+  normal: 3
+  ejemplo: 24
+  tramo: - | Riesgo de déficit | Menos de 12 ng/mL (30 nmol/L) aumenta el riesgo de déficit para los NIH[^1]. Coméntalo con tu médico, que valorará si te conviene un suplemento y en qué dosis.
+  tramo: 12 = 30 | Posiblemente insuficiente | De 12 a 19 ng/mL (30 a 49 nmol/L), los NIH la consideran en general insuficiente para la salud de los huesos en personas sanas[^1]. Cifras como 15 o 18 son frecuentes en invierno.
+  tramo: 20 = 50 | Suficiente | 20 ng/mL (50 nmol/L) o más es suficiente para la mayoría de las personas según los NIH[^1]. Muchos laboratorios marcan como bajo lo que no llega a 30, pero no hay pruebas claras de cuál es el nivel óptimo[^2].
+  tramo: 51 = 125 | Alta | Por encima de 50 ng/mL (125 nmol/L), los NIH la relacionan con posibles efectos adversos[^1]. Casi siempre viene de suplementos en dosis altas: revisa con tu médico la dosis que tomas.
+  mirar: Si tomas un suplemento y cuánto, y la época del año: en invierno suele salir más baja.
 ---
 
 La vitamina D ayuda a absorber el calcio y es necesaria para los huesos y los músculos. El análisis mide la 25-hidroxivitamina D, o 25(OH)D, la forma que circula en la sangre: es el mejor indicador de cuánta vitamina D tienes, sume la del sol, la de la comida y la de los suplementos[^1].
@@ -30,6 +47,10 @@ No hay un acuerdo definitivo sobre la cifra a partir de la cual falta vitamina D
 Muchos laboratorios y algunas sociedades usan 30 ng/mL como objetivo. La guía de la Endocrine Society de 2024 revisó los ensayos clínicos y no encontró pruebas claras de cuál es el nivel óptimo para prevenir enfermedades[^2].
 
 **Demasiada vitamina D.** El exceso casi siempre viene de tomar suplementos en dosis altas, y puede subir el calcio en sangre y dañar el riñón. El límite superior de ingesta para adultos es de 100 µg (4.000 UI) al día[^1].
+
+Escribe tu cifra para ver en qué tramo cae:
+
+[[regla]]
 
 ## ¿Hay que medirla a todo el mundo?
 
@@ -52,6 +73,10 @@ Además, algunos medicamentos interactúan con ella, como los corticoides o el o
 Normalmente no hace falta ayuno; sigue lo que diga tu laboratorio. Apunta la época del año: en invierno suele salir más baja, y para comparar dos análisis conviene que sean de la misma estación.
 
 ## Preguntas frecuentes
+
+### Tengo la vitamina D en 18: ¿es poca?
+
+Está entre 12 y 20 ng/mL, una franja que los NIH consideran en general insuficiente para los huesos en personas sanas, aunque por encima del umbral de riesgo de déficit (12)[^1]. Muchos laboratorios marcan como bajo todo lo que no llega a 30, pero la Endocrine Society no encontró pruebas claras de cuál es el nivel óptimo[^2]. Coméntalo con tu médico antes de tomar un suplemento.
 
 ### ¿Cuánto tarda en subir si empiezo un suplemento?
 

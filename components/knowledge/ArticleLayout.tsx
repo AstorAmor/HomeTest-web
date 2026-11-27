@@ -22,6 +22,7 @@ export default function ArticleLayout({
   formulario,
   portada,
   cabecera,
+  titulo,
   children,
 }: {
   article: Article;
@@ -35,6 +36,8 @@ export default function ArticleLayout({
   portada?: boolean;
   // Algo más bajo el título (las fichas: su gráfico del rango)
   cabecera?: ReactNode;
+  // El H1, si no es el título del texto (las fichas, con ESTRATEGIA_2027: su título SEO)
+  titulo?: string;
   children?: ReactNode;
 }) {
   const foto = Boolean(portada && ESTRATEGIA_2027);
@@ -72,7 +75,7 @@ export default function ArticleLayout({
               {a.categoria && <span className="ml-2">· {a.categoria}</span>}
             </nav>
             <h1 className={`mt-4 text-balance font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-[3.4rem] ${c.titulo}`}>
-              {a.titulo}
+              {titulo ?? a.titulo}
             </h1>
             {a.subtitulo && <p className={`mt-5 text-balance text-lg leading-relaxed sm:text-xl ${c.sub}`}>{a.subtitulo}</p>}
             <p className={`mt-6 text-sm ${c.firma}`}>

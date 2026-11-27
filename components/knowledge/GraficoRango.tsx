@@ -34,10 +34,18 @@ export default function GraficoRango({ regla: r }: { regla?: Regla }) {
 
   const cortes = r.tramos.map((t) => (t.desde === null ? 0 : posicion(r, t.desde)));
   const anchos = cortes.map((c, i) => (cortes[i + 1] ?? 100) - c);
+  // Las cifras de corte muy juntas se pisan en el móvil: se omite la que queda a menos de un 8 % de la
+  // anterior (la tabla de la regla, más abajo, las da todas)
+  let ultima = -100;
+  const visibles = cortes.map((c, i) => {
+    if (i === 0 || c - ultima < 8) return false;
+    ultima = c;
+    return true;
+  });
   return (
     <figure className="mt-8 max-w-xl">
-      <figcaption className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-light">
-        {r.nombre} · {r.unidad}
+      <figcaption className="text-xs text-accent-light">
+        <span className="font-semibold uppercase tracking-[0.14em]">{r.nombre}</span> · {r.unidad}
       </figcaption>
       <div className="relative mt-3">
         <div className="flex h-3 overflow-hidden rounded-full">
@@ -52,11 +60,13 @@ export default function GraficoRango({ regla: r }: { regla?: Regla }) {
         </div>
         {/* Las cifras de los cortes, encima de cada frontera */}
         <div className="relative mt-1.5 h-4 text-[11px] tabular-nums text-text-muted">
-          {r.tramos.slice(1).map((t, i) => (
-            <span key={t.etiqueta} className="absolute -translate-x-1/2" style={{ left: `${cortes[i + 1]}%` }}>
-              {t.desde !== null ? fmt(t.desde, r.decimales) : ""}
-            </span>
-          ))}
+          {r.tramos.map((t, i) =>
+            visibles[i] && t.desde !== null ? (
+              <span key={t.etiqueta} className="absolute -translate-x-1/2" style={{ left: `${cortes[i]}%` }}>
+                {fmt(t.desde, r.decimales)}
+              </span>
+            ) : null,
+          )}
         </div>
       </div>
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
