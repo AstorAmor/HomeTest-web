@@ -1,0 +1,210 @@
+{
+  "_como_editar": "Portada nueva (estrategia 2027, revisión integral del 27/11/2026). Solo se ve con el interruptor NEXT_PUBLIC_ESTRATEGIA_2027 encendido (ver content/README.md); mientras tanto kuovahealth.com sigue con content/inicio.json. Cambia solo lo que va entre comillas a la derecha de los dos puntos. Los paneles son ilustraciones con datos de ejemplo, no capturas de la app.",
+  "actualizado": "2026-11-27",
+  "seo": {
+    "title": "Kuova Health · Tu historial de salud, para conocerte mejor",
+    "description": "Conócete mejor: entiende tus análisis y sigue tu evolución, con tus informes e imágenes médicas en un mismo historial que compartes con tus profesionales."
+  },
+  "hero": {
+    "eyebrow": "Salud preventiva y longevidad · España",
+    "titulo": "Conócete mejor.",
+    "titulo_2": "Vive mejor.",
+    "subtitulo": "Entiende tus análisis y sigue tu evolución, con todo tu historial a mano: análisis, informes e imágenes médicas, tu reloj y tu día a día. Y compártelo con tus profesionales cuando tú quieras.",
+    "cta": "Únete a la lista de espera",
+    "cta_2": "Soy profesional",
+    "imagen": "/images/inicio/portada-carrusel.jpg",
+    "imagen_alt": "Mujer corriendo a contraluz por un camino de tierra, vista de cerca por detrás",
+    "video": "/videos/inicio/portada-carrusel.mp4",
+    "video_planos": 6,
+    "panel": {
+      "titulo": "Tu historial",
+      "nota": "Ejemplo",
+      "filas": [
+        { "tipo": "analitica", "titulo": "Análisis de sangre", "detalle": "Marzo · 3 valores han cambiado" },
+        { "tipo": "imagen", "titulo": "Resonancia de rodilla", "detalle": "147 imágenes" },
+        { "tipo": "informe", "titulo": "Informe de cardiología", "detalle": "PDF · 2 páginas" },
+        { "tipo": "reloj", "titulo": "Sueño, esta semana", "detalle": "7 h 12 min de media" }
+      ],
+      "compartido": "Compartido con tu dietista"
+    }
+  },
+  "problema": {
+    "titulo": "Tus datos de salud ya existen.",
+    "destacado": "Están repartidos.",
+    "col_hoy": "Hoy",
+    "col_kuova": "Con Kuova",
+    "filas": [
+      { "hoy": "El PDF de la analítica, perdido en el correo", "kuova": "Cada análisis en tu historial, junto a los anteriores" },
+      { "hoy": "La resonancia, en un CD que tu portátil ya no lee", "kuova": "Tus imágenes médicas, en el móvil y en el navegador" },
+      { "hoy": "Tres portales: el de tu comunidad, el de tu seguro y el del laboratorio", "kuova": "Lo público, lo privado y lo que apuntas tú, juntos" },
+      { "hoy": "Diez minutos de consulta para contarlo todo", "kuova": "Llegas con tu evolución a la vista y compartes lo que eliges" }
+    ]
+  },
+  "recorrido": {
+    "eyebrow": "Cómo funciona",
+    "titulo": "Cuatro pasos para",
+    "destacado": "conocerte mejor",
+    "nota": "Ilustraciones con datos de ejemplo.",
+    "pasos": [
+      {
+        "id": "mide",
+        "etiqueta": "Mide",
+        "titulo": "Lo que hace tu cuerpo, cada día",
+        "texto": "Sueño, pulso y pasos llegan solos desde tu reloj o tu anillo. Y cuando quieras ver por dentro, un análisis de laboratorio enseña lo que el reloj no ve."
+      },
+      {
+        "id": "registra",
+        "etiqueta": "Registra",
+        "titulo": "Todo tu historial, en un mismo sitio",
+        "texto": "Haz una foto o sube el PDF de tus análisis, informes y altas, y guarda tus radiografías y resonancias. Los resultados del laboratorio de Kuova llegan solos."
+      },
+      {
+        "id": "entiende",
+        "etiqueta": "Entiende",
+        "titulo": "Cada resultado, con su contexto",
+        "texto": "Tus valores, explicados con palabras claras y sus fuentes, junto a los anteriores. Ves qué ha cambiado y qué tiene que ver con cómo duermes, comes o entrenas."
+      },
+      {
+        "id": "actua",
+        "etiqueta": "Actúa",
+        "titulo": "Tus profesionales, con tus datos delante",
+        "texto": "Compartes lo que eliges con tu dietista, tu entrenador o tu médico, y te devuelven un plan hecho con tus datos. Lo retiras cuando quieras."
+      }
+    ],
+    "paneles": {
+      "mide_reloj": "Tu reloj · anoche",
+      "mide_sueno": "Sueño",
+      "mide_sueno_valor": "7 h 24 min",
+      "mide_pulso": "Pulso en reposo",
+      "mide_pulso_valor": "54 lpm",
+      "mide_lab": "Tu análisis",
+      "mide_lab_valor": "Resultados listos",
+      "registra_subir": "Haz una foto o sube el PDF",
+      "registra_docs": [
+        { "tipo": "analitica", "titulo": "Analítica · marzo", "detalle": "Laboratorio" },
+        { "tipo": "informe", "titulo": "Alta · traumatología", "detalle": "PDF" },
+        { "tipo": "imagen", "titulo": "Resonancia · rodilla", "detalle": "DICOM" }
+      ],
+      "entiende_marcador": "Ferritina",
+      "entiende_unidad": "µg/L",
+      "entiende_valores": [18, 31, 52],
+      "entiende_rango": "Rango del laboratorio",
+      "entiende_hitos": ["Ene", "May", "Oct"],
+      "actua_titulo": "Qué ve cada uno",
+      "actua_profesionales": [
+        { "nombre": "Tu dietista", "ve": "Análisis y menú", "activo": true },
+        { "nombre": "Tu entrenador", "ve": "Reloj y entrenos", "activo": true },
+        { "nombre": "Tu médico", "ve": "Todo tu historial", "activo": false }
+      ],
+      "actua_plan": "Plan de tu dietista · 4 semanas"
+    },
+    "visor": {
+      "eyebrow": "Imágenes médicas",
+      "titulo": "Tus resonancias,",
+      "destacado": "sin CD.",
+      "texto": "Guarda tus radiografías, resonancias y TAC, ábrelas en el móvil o en el navegador y compártelas con tu médico con un enlace.",
+      "enlace": "Cómo se guardan tus imágenes",
+      "nota": "Imagen de ejemplo",
+      "corte": "Corte",
+      "brillo": "Brillo y contraste",
+      "compartir": "Compartir"
+    }
+  },
+  "profesionales": {
+    "eyebrow": "Con tus profesionales",
+    "titulo": "Lo que te devuelve cada uno",
+    "texto": "Ven lo que tú decides compartir. A cambio, un plan hecho con tus datos, nada genérico.",
+    "roles": [
+      { "id": "dietista-nutricionista", "nombre": "Dietista-nutricionista", "devuelve": "Tu menú de la semana, hecho con tu analítica delante y con lo que te gusta comer." },
+      { "id": "entrenador", "nombre": "Entrenador", "devuelve": "Tu programa serie a serie, con las cargas ajustadas a lo que has hecho de verdad y a cómo has dormido." },
+      { "id": "medico", "nombre": "Médico", "devuelve": "Una consulta que empieza con tu evolución sobre la mesa: análisis, informes e imágenes, ordenados." },
+      { "id": "psicologo", "nombre": "Psicólogo", "devuelve": "Sesiones que parten de cómo han ido tus semanas: tu sueño y tu ánimo, si decides compartirlos." }
+    ]
+  },
+  "mas_lejos": {
+    "eyebrow": "Y si quieres ir más lejos",
+    "titulo": "Un análisis de laboratorio.",
+    "destacado": "Y después, otro.",
+    "texto": "Los marcadores que importan según tus objetivos, en un laboratorio cerca de ti. Tus resultados entran solos en tu historial, con tu edad KUOVA, y tus profesionales preparan el plan con ellos. Al volver a medir, ves qué ha cambiado.",
+    "panel_titulo": "Tu edad KUOVA",
+    "panel_ejemplo": "Ejemplo",
+    "panel_real": "Edad real · 38",
+    "panel_valor": "34,2",
+    "panel_nota": "Estimación con 9 valores de tu análisis. No es un diagnóstico.",
+    "enlace": "Cómo se calcula la edad biológica"
+  },
+  "franja_pro": {
+    "texto": "Tus pacientes llegan con su historial ordenado.",
+    "sub": "Para dietistas-nutricionistas, entrenadores, médicos y psicólogos.",
+    "enlace": "Kuova para profesionales"
+  },
+  "compromisos": {
+    "eyebrow": "Privacidad",
+    "titulo": "Cuatro compromisos con tus datos",
+    "puntos": [
+      { "titulo": "Tú decides quién lo ve", "texto": "Cada profesional ve solo lo que compartes con él, y lo retiras cuando quieras." },
+      { "titulo": "No vendemos tus datos", "texto": "A nadie. Se guardan en la Unión Europea, con acceso restringido." },
+      { "titulo": "No los usamos para publicidad", "texto": "Ni para enseñarte anuncios en Kuova ni para que te los enseñe nadie fuera." },
+      { "titulo": "Puedes borrarlos y llevártelos", "texto": "Pídenos una copia de todo o bórralo, cuando quieras." }
+    ],
+    "nota": "Kuova no diagnostica ni sustituye a tu médico: te ayuda a entender tu salud y a llegar mejor a la consulta."
+  },
+  "quien": {
+    "texto": "Kuova nace en Madrid. Te contamos cómo escribimos cada guía, de dónde salen las cifras y cómo avisarnos de un error.",
+    "enlace": "Quiénes somos y cómo trabajamos"
+  },
+  "preguntas": {
+    "titulo": "Preguntas frecuentes",
+    "subtitulo": "¿Te queda alguna duda? Escríbenos a",
+    "email": "hello@kuovahealth.com",
+    "lista": [
+      {
+        "id": "que-es",
+        "pregunta": "¿Qué es Kuova?",
+        "respuesta": "Una plataforma de salud preventiva y longevidad que te ayuda a conocerte mejor. Reúne en un mismo historial tus análisis, tus informes e imágenes médicas, lo que mide tu reloj y lo que apuntas cada día; te explica tus resultados y te deja compartirlos con tus profesionales. Más en [tu historial de salud](/historial-de-salud)."
+      },
+      {
+        "id": "subir",
+        "pregunta": "¿Puedo guardar análisis e informes que ya tengo?",
+        "respuesta": "Sí. Haz una foto o sube el PDF: la app extrae los resultados de tus análisis y tú los revisas antes de guardarlos. También guardas informes, altas y tus radiografías, resonancias y TAC."
+      },
+      {
+        "id": "medico",
+        "pregunta": "¿Sustituye a mi médico?",
+        "respuesta": "No. Kuova no diagnostica: te da información clara para entender tu salud y para compartirla con un profesional si quieres. La valoración clínica y cualquier decisión médica corresponden siempre a un profesional."
+      },
+      {
+        "id": "quien-ve",
+        "pregunta": "¿Quién puede ver mis datos?",
+        "respuesta": "Solo tú, y los profesionales con los que decidas compartirlos: eliges qué ve cada uno y puedes retirarlo cuando quieras. Se guardan en la Unión Europea y nunca los vendemos ni los usamos para publicidad."
+      },
+      {
+        "id": "gratis",
+        "pregunta": "¿Cuánto cuesta?",
+        "respuesta": "Empezar es gratis: guardar tu historial y apuntar tu día a día no te cuesta nada. Los análisis de laboratorio y el trabajo con profesionales irán por suscripción, y te contaremos sus condiciones antes de que pagues nada."
+      },
+      {
+        "id": "dispositivos",
+        "pregunta": "¿Qué dispositivos puedo conectar?",
+        "respuesta": "Relojes, anillos y pulseras que sincronizan con Health Connect en Android, por ejemplo de Google (Fitbit y Pixel Watch), Samsung, Garmin, Oura, Xiaomi o WHOOP. La app para iPhone, conectada con Apple Salud, llegará más adelante. Solo leemos los datos que tú autorizas."
+      },
+      {
+        "id": "cuando",
+        "pregunta": "¿Cuándo podré empezar?",
+        "respuesta": "Estamos preparando el lanzamiento en España. Apúntate a la lista de espera y serás de los primeros en saberlo."
+      }
+    ]
+  },
+  "lista": {
+    "titulo": "Conócete mejor. Vive mejor.",
+    "texto": "Déjanos tu email y te avisamos en cuanto puedas empezar a guardar tu historial.",
+    "placeholder": "Tu email",
+    "boton": "Apuntarme",
+    "enviando": "Enviando…",
+    "exito_titulo": "¡Ya estás en la lista!",
+    "exito_texto": "Te escribiremos en cuanto Kuova esté lista para ti.",
+    "error": "Algo ha fallado. Inténtalo de nuevo.",
+    "nota": "Solo novedades del lanzamiento, sin spam. Puedes darte de baja cuando quieras.",
+    "privacidad": "Privacidad"
+  }
+}

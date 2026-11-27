@@ -8,6 +8,8 @@ import siteCopyEs from "@/content/site-copy.json";
 import siteCopyEn from "@/content/en/site-copy.json";
 import inicioEs from "@/content/inicio.json";
 import inicioEn from "@/content/en/inicio.json";
+import portadaEs from "@/content/portada.json";
+import portadaEn from "@/content/en/portada.json";
 import biomarcadoresEn from "@/content/en/biomarcadores.json";
 import panelData from "@/content/panel.json";
 import type { Lang } from "@/lib/i18n";
@@ -46,6 +48,10 @@ export type SiteCopy = typeof siteCopyEs;
 export type Inicio = typeof inicioEs;
 export type Paso = Inicio["pasos"][number];
 export type Escena = Paso["escena"];
+
+// Portada nueva de la estrategia 2027 (content/portada.json y content/en/portada.json), detrás de
+// ESTRATEGIA_2027 (lib/launch.ts).
+export type Portada = typeof portadaEs;
 
 // Packs por objetivo (textos en español). Añadir un bloque nuevo aquí es lo único que hace
 // falta tocar en código cuando se crea un archivo content/biomarcadores/bloque-X.json nuevo.
@@ -88,6 +94,7 @@ export function getContent(lang: Lang) {
     lang,
     siteCopy: (isEn ? siteCopyEn : siteCopyEs) as SiteCopy,
     inicio: (isEn ? inicioEn : inicioEs) as Inicio,
+    portada: (isEn ? portadaEn : portadaEs) as Portada,
     faq: { preguntas: faq.preguntas.filter((p) => !isPending(p.respuesta)) },
     bloquesBiomarcadores: bloques,
     panel,

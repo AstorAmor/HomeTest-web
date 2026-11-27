@@ -26,3 +26,13 @@ export const KNOWLEDGE = process.env.NODE_ENV !== "production" || process.env.NE
 // en kuovahealth.com aparece cuando NEXT_PUBLIC_NEWSLETTER vale "true" en Vercel (Production), con la
 // migración …_newsletter.sql aplicada, Brevo configurado y los textos revisados por el abogado.
 export const NEWSLETTER = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_NEWSLETTER === "true";
+
+// Estrategia 2027 (revisión integral del 27/11/2026): portada nueva (historial de salud, recorrido
+// Mide · Registra · Entiende · Actúa, profesionales) y las páginas /historial-de-salud,
+// /imagenes-medicas, /profesionales (y sus cuatro subpáginas) y /quienes-somos. Apagada en
+// kuovahealth.com hasta que Astor apruebe los textos: se enciende con NEXT_PUBLIC_ESTRATEGIA_2027="true"
+// en Vercel (Production) y volviendo a publicar. En el servidor local (npm run dev) está encendida;
+// para ver la web como en producción, NEXT_PUBLIC_ESTRATEGIA_2027="false". Ver content/README.md.
+export const ESTRATEGIA_2027 =
+  process.env.NEXT_PUBLIC_ESTRATEGIA_2027 === "true" ||
+  (process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_ESTRATEGIA_2027 !== "false");

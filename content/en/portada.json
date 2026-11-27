@@ -1,0 +1,210 @@
+{
+  "_como_editar": "New home page (2027 strategy, 27/11/2026 review), English version of content/portada.json. Same structure: change only the text in quotes. Only shown with NEXT_PUBLIC_ESTRATEGIA_2027 on (see content/README.md).",
+  "actualizado": "2026-11-27",
+  "seo": {
+    "title": "Kuova Health · Your health record, to know yourself better",
+    "description": "Know yourself better: understand your lab results and follow how you change, with your medical reports and images in one health record you share with your professionals."
+  },
+  "hero": {
+    "eyebrow": "Preventive health and longevity · Spain",
+    "titulo": "Know more.",
+    "titulo_2": "Live better.",
+    "subtitulo": "Understand your lab results and follow how you change, with your whole health record at hand: lab tests, medical reports and images, your watch and your daily life. And share it with your professionals whenever you choose.",
+    "cta": "Join the waitlist",
+    "cta_2": "I'm a professional",
+    "imagen": "/images/inicio/portada-carrusel.jpg",
+    "imagen_alt": "Woman running against the light on a dirt path, seen close up from behind",
+    "video": "/videos/inicio/portada-carrusel.mp4",
+    "video_planos": 6,
+    "panel": {
+      "titulo": "Your health record",
+      "nota": "Example",
+      "filas": [
+        { "tipo": "analitica", "titulo": "Blood test", "detalle": "March · 3 values have changed" },
+        { "tipo": "imagen", "titulo": "Knee MRI", "detalle": "147 images" },
+        { "tipo": "informe", "titulo": "Cardiology report", "detalle": "PDF · 2 pages" },
+        { "tipo": "reloj", "titulo": "Sleep, this week", "detalle": "7 h 12 min on average" }
+      ],
+      "compartido": "Shared with your dietitian"
+    }
+  },
+  "problema": {
+    "titulo": "Your health data already exists.",
+    "destacado": "It's scattered.",
+    "col_hoy": "Today",
+    "col_kuova": "With Kuova",
+    "filas": [
+      { "hoy": "The lab results PDF, lost in your inbox", "kuova": "Every test in your record, next to the previous ones" },
+      { "hoy": "The MRI on a CD your laptop can no longer read", "kuova": "Your medical images on your phone and in your browser" },
+      { "hoy": "Three portals: your region's, your insurer's and the lab's", "kuova": "Public, private and what you log yourself, together" },
+      { "hoy": "Ten minutes with the doctor to explain everything", "kuova": "You arrive with your history in view and share what you choose" }
+    ]
+  },
+  "recorrido": {
+    "eyebrow": "How it works",
+    "titulo": "Four steps to",
+    "destacado": "know yourself better",
+    "nota": "Illustrations with example data.",
+    "pasos": [
+      {
+        "id": "mide",
+        "etiqueta": "Measure",
+        "titulo": "What your body does, every day",
+        "texto": "Sleep, heart rate and steps come in on their own from your watch or ring. And when you want to look inside, a lab test shows what your watch can't see."
+      },
+      {
+        "id": "registra",
+        "etiqueta": "Record",
+        "titulo": "Your whole health record, in one place",
+        "texto": "Take a photo or upload the PDF of your lab tests, reports and discharge notes, and keep your X-rays and MRIs. Results from Kuova's lab come in on their own."
+      },
+      {
+        "id": "entiende",
+        "etiqueta": "Understand",
+        "titulo": "Every result, in context",
+        "texto": "Your values, explained in plain words with their sources, next to the previous ones. You see what has changed and how it relates to how you sleep, eat or train."
+      },
+      {
+        "id": "actua",
+        "etiqueta": "Act",
+        "titulo": "Your professionals, with your data in front of them",
+        "texto": "You share what you choose with your dietitian, your trainer or your doctor, and they give you back a plan built on your data. You can withdraw it at any time."
+      }
+    ],
+    "paneles": {
+      "mide_reloj": "Your watch · last night",
+      "mide_sueno": "Sleep",
+      "mide_sueno_valor": "7 h 24 min",
+      "mide_pulso": "Resting heart rate",
+      "mide_pulso_valor": "54 bpm",
+      "mide_lab": "Your lab test",
+      "mide_lab_valor": "Results ready",
+      "registra_subir": "Take a photo or upload the PDF",
+      "registra_docs": [
+        { "tipo": "analitica", "titulo": "Blood test · March", "detalle": "Lab" },
+        { "tipo": "informe", "titulo": "Discharge · orthopaedics", "detalle": "PDF" },
+        { "tipo": "imagen", "titulo": "MRI · knee", "detalle": "DICOM" }
+      ],
+      "entiende_marcador": "Ferritin",
+      "entiende_unidad": "µg/L",
+      "entiende_valores": [18, 31, 52],
+      "entiende_rango": "Lab reference range",
+      "entiende_hitos": ["Jan", "May", "Oct"],
+      "actua_titulo": "What each one sees",
+      "actua_profesionales": [
+        { "nombre": "Your dietitian", "ve": "Lab tests and menu", "activo": true },
+        { "nombre": "Your trainer", "ve": "Watch and workouts", "activo": true },
+        { "nombre": "Your doctor", "ve": "Your whole record", "activo": false }
+      ],
+      "actua_plan": "Plan from your dietitian · 4 weeks"
+    },
+    "visor": {
+      "eyebrow": "Medical images",
+      "titulo": "Your MRIs,",
+      "destacado": "without the CD.",
+      "texto": "Keep your X-rays, MRIs and CT scans, open them on your phone or in your browser and share them with your doctor with a link.",
+      "enlace": "How your images are kept",
+      "nota": "Example image",
+      "corte": "Slice",
+      "brillo": "Brightness and contrast",
+      "compartir": "Share"
+    }
+  },
+  "profesionales": {
+    "eyebrow": "With your professionals",
+    "titulo": "What each one gives you back",
+    "texto": "They see what you decide to share. In return, a plan built on your data, nothing generic.",
+    "roles": [
+      { "id": "dietista-nutricionista", "nombre": "Dietitian-nutritionist", "devuelve": "Your weekly menu, built with your blood test in front of them and with the food you like." },
+      { "id": "entrenador", "nombre": "Trainer", "devuelve": "Your programme set by set, with loads adjusted to what you actually did and how you slept." },
+      { "id": "medico", "nombre": "Doctor", "devuelve": "An appointment that starts with your history on the table: lab tests, reports and images, in order." },
+      { "id": "psicologo", "nombre": "Psychologist", "devuelve": "Sessions that start from how your weeks have gone: your sleep and your mood, if you choose to share them." }
+    ]
+  },
+  "mas_lejos": {
+    "eyebrow": "And if you want to go further",
+    "titulo": "A lab test.",
+    "destacado": "And then another.",
+    "texto": "The markers that matter for your goals, at a lab near you. Your results go straight into your health record, with your KUOVA age, and your professionals build your plan with them. When you test again, you see what has changed.",
+    "panel_titulo": "Your KUOVA age",
+    "panel_ejemplo": "Example",
+    "panel_real": "Real age · 38",
+    "panel_valor": "34.2",
+    "panel_nota": "Estimate from 9 values in your blood test. Not a diagnosis.",
+    "enlace": "How biological age is calculated"
+  },
+  "franja_pro": {
+    "texto": "Your patients arrive with their health record in order.",
+    "sub": "For dietitian-nutritionists, trainers, doctors and psychologists.",
+    "enlace": "Kuova for professionals"
+  },
+  "compromisos": {
+    "eyebrow": "Privacy",
+    "titulo": "Four commitments about your data",
+    "puntos": [
+      { "titulo": "You decide who sees it", "texto": "Each professional sees only what you share with them, and you can withdraw it at any time." },
+      { "titulo": "We don't sell your data", "texto": "To anyone. It is stored in the European Union, with restricted access." },
+      { "titulo": "We don't use it for advertising", "texto": "Not to show you ads in Kuova, and not so anyone else can show you ads." },
+      { "titulo": "You can delete it and take it with you", "texto": "Ask us for a copy of everything or delete it, whenever you want." }
+    ],
+    "nota": "Kuova does not diagnose or replace your doctor: it helps you understand your health and arrive at your appointment better prepared."
+  },
+  "quien": {
+    "texto": "Kuova was born in Madrid. Here is how we write every guide, where the figures come from and how to tell us about a mistake.",
+    "enlace": "Who we are and how we work"
+  },
+  "preguntas": {
+    "titulo": "Frequently asked questions",
+    "subtitulo": "Anything else? Write to us at",
+    "email": "hello@kuovahealth.com",
+    "lista": [
+      {
+        "id": "que-es",
+        "pregunta": "What is Kuova?",
+        "respuesta": "A preventive health and longevity platform that helps you know yourself better. It brings together in one health record your lab tests, your medical reports and images, what your watch measures and what you log each day; it explains your results and lets you share them with your professionals. More about [your health record](/historial-de-salud) (in Spanish)."
+      },
+      {
+        "id": "subir",
+        "pregunta": "Can I keep lab tests and reports I already have?",
+        "respuesta": "Yes. Take a photo or upload the PDF: the app extracts the results of your lab tests and you check them before saving. You can also keep reports, discharge notes and your X-rays, MRIs and CT scans."
+      },
+      {
+        "id": "medico",
+        "pregunta": "Does it replace my doctor?",
+        "respuesta": "No. Kuova does not diagnose: it gives you clear information to understand your health and to share it with a professional if you want. Clinical assessment and any medical decision are always for a professional."
+      },
+      {
+        "id": "quien-ve",
+        "pregunta": "Who can see my data?",
+        "respuesta": "Only you, and the professionals you decide to share it with: you choose what each one sees and can withdraw it at any time. It is stored in the European Union and we never sell it or use it for advertising."
+      },
+      {
+        "id": "gratis",
+        "pregunta": "How much does it cost?",
+        "respuesta": "Getting started is free: keeping your health record and logging your day cost you nothing. Lab tests and working with professionals will be by subscription, and we'll tell you the terms before you pay anything."
+      },
+      {
+        "id": "dispositivos",
+        "pregunta": "Which devices can I connect?",
+        "respuesta": "Watches, rings and bands that sync with Health Connect on Android, for example from Google (Fitbit and Pixel Watch), Samsung, Garmin, Oura, Xiaomi or WHOOP. The iPhone app, connected to Apple Health, will come later. We only read the data you authorise."
+      },
+      {
+        "id": "cuando",
+        "pregunta": "When can I start?",
+        "respuesta": "We're preparing the launch in Spain. Join the waitlist and you'll be among the first to know."
+      }
+    ]
+  },
+  "lista": {
+    "titulo": "Know more. Live better.",
+    "texto": "Leave your email and we'll let you know as soon as you can start keeping your health record.",
+    "placeholder": "Your email",
+    "boton": "Count me in",
+    "enviando": "Sending…",
+    "exito_titulo": "You're on the list!",
+    "exito_texto": "We'll write to you as soon as Kuova is ready for you.",
+    "error": "Something went wrong. Please try again.",
+    "nota": "Launch news only, no spam. You can unsubscribe at any time.",
+    "privacidad": "Privacy"
+  }
+}
