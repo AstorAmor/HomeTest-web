@@ -55,8 +55,8 @@ export async function POST(req: Request) {
 
   let res: Response | null;
   let nuevo = false;
+  const profesional = ESTRATEGIA_2027 && body.tipo === "profesional";
   if (ESTRATEGIA_2027) {
-    const profesional = body.tipo === "profesional";
     res = await rpc("join_waitlist", {
       ...base,
       p_origen: typeof body.origen === "string" && /^[a-z0-9-]{1,40}$/.test(body.origen) ? body.origen : null,
@@ -81,7 +81,8 @@ export async function POST(req: Request) {
     console.error("waitlist: Supabase respondió", res.status, await res.text());
     return NextResponse.json({ error: "save_failed" }, { status: 502 });
   }
-  const correo = nuevo ? await bienvenida(email, base.p_lang).catch((e) => (console.error("waitlist: bienvenida", e), false)) : false;
+  // El correo de bienvenida es para personas; a los profesionales les escribimos al abrir su zona
+  const correo = nuevo && !profesional ? await bienvenida(email, base.p_lang).catch((e) => (console.error("waitlist: bienvenida", e), false)) : false;
   return NextResponse.json({ ok: true, bienvenida: correo });
 }
 

@@ -1,0 +1,167 @@
+{
+  "_como_editar": "Páginas /profesionales y /profesionales/<rol> (estrategia 2027). Solo con NEXT_PUBLIC_ESTRATEGIA_2027 encendido (content/README.md). No escribir: precios, cifras de comisión, «0 %», videoconsulta, cobros, facturas, recetas ni ninguna función bloqueada en el portal (Anexo C, apartado 4.2). Primero dietistas-nutricionistas y entrenadores; el médico, sobrio.",
+  "actualizado": "2026-11-27",
+  "titulo_seo": "Kuova para profesionales: tus pacientes, con su historial ordenado",
+  "descripcion": "Para dietistas-nutricionistas, entrenadores, médicos y psicólogos: tus pacientes comparten contigo sus análisis, su evolución y lo que miden, y tú les devuelves un plan.",
+  "eyebrow": "Para profesionales",
+  "titulo": "Tus pacientes llegan con su historial ordenado.",
+  "texto": "Kuova es la plataforma donde tus pacientes guardan su historial y deciden qué compartir contigo: llegan a la consulta con sus análisis ordenados y su evolución a la vista. Tú les devuelves un plan hecho con sus datos.",
+  "cta": "Solicitar acceso",
+  "roles_titulo": "¿Con quién trabajas?",
+  "roles": [
+    {
+      "id": "dietista-nutricionista",
+      "nombre": "Dietista-nutricionista",
+      "corto": "Dietistas-nutricionistas",
+      "beneficios": [
+        "El menú, con la analítica de tu paciente delante",
+        "Su evolución entre consulta y consulta, sin pedírsela por WhatsApp",
+        "Tus pacientes tienen el menú en su app, con su lista de la compra"
+      ]
+    },
+    {
+      "id": "entrenador",
+      "nombre": "Entrenador",
+      "corto": "Entrenadores",
+      "beneficios": [
+        "Lo que pautas y lo que tu cliente hace, serie a serie",
+        "Su sueño y su pulso en reposo, si te los comparte",
+        "El programa en su app, con kilos y descansos"
+      ]
+    },
+    {
+      "id": "medico",
+      "nombre": "Médico",
+      "corto": "Médicos",
+      "beneficios": [
+        "La analítica del paciente, ordenada y con su tendencia",
+        "Sus informes e imágenes, en el mismo sitio",
+        "Él decide qué te enseña"
+      ]
+    },
+    {
+      "id": "psicologo",
+      "nombre": "Psicólogo",
+      "corto": "Psicólogos",
+      "beneficios": [
+        "Cómo ha dormido y cómo ha ido su ánimo entre sesiones",
+        "Solo lo que tu paciente decide compartir",
+        "Tus notas, aparte de las de otros profesionales"
+      ]
+    }
+  ],
+  "unico": {
+    "eyebrow": "Lo que nadie más tiene",
+    "titulo": "El mismo paciente, visto por su médico, su dietista y su entrenador, con su permiso.",
+    "texto": "Cada profesional ve lo que el paciente le abre. Ninguna herramienta de consulta junta hoy esas tres miradas."
+  },
+  "que_no_es": {
+    "eyebrow": "Las reglas",
+    "puntos": [
+      { "titulo": "Sin comisión por paciente", "texto": "Traes a tus pacientes y siguen siendo tuyos." },
+      { "titulo": "Nadie compra posición", "texto": "Kuova no ordena a los profesionales por lo que pagan." },
+      { "titulo": "El criterio clínico es tuyo", "texto": "Kuova ordena los datos. Las decisiones las tomas tú." }
+    ]
+  },
+  "datos": {
+    "eyebrow": "Datos y cumplimiento",
+    "titulo": "Datos de salud, tratados como tales",
+    "puntos": [
+      { "titulo": "Alojados en la Unión Europea", "texto": "Con acceso restringido y registro de quién entra a cada dato." },
+      { "titulo": "Decide el paciente", "texto": "Elige qué ve cada profesional y puede retirarlo cuando quiera." },
+      { "titulo": "Doble factor obligatorio", "texto": "Para entrar al portal del profesional, siempre." }
+    ]
+  },
+  "formulario": {
+    "titulo": "Solicita acceso",
+    "texto": "Abrimos el portal por profesiones y por zonas. Déjanos tus datos y te escribimos.",
+    "nombre": "Nombre y apellidos",
+    "email": "Email profesional",
+    "profesion": "Profesión",
+    "profesion_elige": "Elige tu profesión",
+    "profesiones": [
+      { "id": "dietista-nutricionista", "texto": "Dietista-nutricionista" },
+      { "id": "entrenador", "texto": "Entrenador o entrenadora" },
+      { "id": "medico", "texto": "Médico o médica" },
+      { "id": "psicologo", "texto": "Psicólogo o psicóloga" },
+      { "id": "otra", "texto": "Otra" }
+    ],
+    "comunidad": "Comunidad autónoma",
+    "comunidad_elige": "Elige tu comunidad",
+    "boton": "Solicitar acceso",
+    "enviando": "Enviando…",
+    "exito_titulo": "Gracias. Ya tenemos tu solicitud.",
+    "exito_texto": "Te escribimos en cuanto abramos el portal a tu profesión en tu zona.",
+    "error": "Algo ha fallado. Inténtalo de nuevo.",
+    "nota": "Usamos estos datos solo para darte acceso al portal y escribirte sobre él.",
+    "privacidad": "Privacidad"
+  },
+  "paginas": {
+    "dietista-nutricionista": {
+      "titulo_seo": "Kuova para dietistas-nutricionistas: el menú, con la analítica delante",
+      "descripcion": "Tus pacientes comparten contigo su analítica y su evolución, y tú les devuelves un menú hecho con sus datos, que ven en su app con su lista de la compra.",
+      "titulo": "El menú, con la analítica de tu paciente delante.",
+      "texto": "Tus pacientes guardan sus análisis en Kuova y te los comparten. Tú preparas su menú con esos datos y ellos lo tienen en su app, con su lista de la compra.",
+      "bloques": [
+        { "titulo": "Lo que ves", "texto": "Los análisis que tu paciente comparte, ordenados por fecha y con sus valores anteriores al lado. Ves qué ha cambiado desde la última consulta antes de empezarla." },
+        { "titulo": "Lo que devuelves", "texto": "Un menú semanal con sus macros: desayunos, comidas y cenas. Partes de tus plantillas y lo ajustas a sus análisis, a lo que le gusta y al tiempo que tiene." },
+        { "titulo": "Entre consultas", "texto": "Tu paciente tiene el menú en su app y te escribe por la bandeja de Kuova cuando le surge una duda. Lo tienes todo en un sitio, sin buscar en WhatsApp." },
+        { "titulo": "Cómo empiezas", "texto": "Invitas a tus pacientes con un enlace o un código QR. Ellos crean su cuenta y deciden qué compartir contigo." }
+      ],
+      "preguntas": [
+        { "id": "ya-uso", "pregunta": "Ya uso otro programa para los menús. ¿Tengo que dejarlo?", "respuesta": "No. Kuova está pensada para lo que tu programa no tiene: la analítica y la evolución de tu paciente, compartidas por él. Empieza con algunos pacientes y decide tú." },
+        { "id": "que-ve", "pregunta": "¿Qué datos de mi paciente veo?", "respuesta": "Los que tu paciente decide compartir contigo. Puede abrirte sus análisis y no su reloj, por ejemplo, y retirarlo cuando quiera." },
+        { "id": "otros", "pregunta": "¿Y si mi paciente también va al médico o a un entrenador?", "respuesta": "Cada profesional ve lo que el paciente le abre. Si os lo abre a los dos, los dos trabajáis con los mismos datos." }
+      ]
+    },
+    "entrenador": {
+      "titulo_seo": "Kuova para entrenadores: lo que pautas y lo que hace, serie a serie",
+      "descripcion": "Programa con series, kilos y descansos, lo pautado frente a lo hecho serie a serie, y el sueño y el pulso de tu cliente si te los comparte. En su app.",
+      "titulo": "Lo que pautas y lo que tu cliente hace, serie a serie.",
+      "texto": "Tu cliente entrena con tu programa en su app y apunta cada serie. Tú ves lo pautado frente a lo hecho y, si te lo comparte, cómo ha dormido y su pulso en reposo.",
+      "bloques": [
+        { "titulo": "Lo que pautas", "texto": "Un programa con ejercicios, series, kilos y descanso entre series. Lo ordenas a tu manera y tu cliente lo tiene en su app." },
+        { "titulo": "Lo que hace", "texto": "Cada serie que apunta, al lado de la que pautaste: kilos y repeticiones, sesión a sesión. Ves dónde se queda corto y dónde le sobra." },
+        { "titulo": "Lo que no ves en el gimnasio", "texto": "Su sueño y su pulso en reposo desde su reloj, y su analítica, si te los comparte. Ajustas la carga con algo más que su cara al llegar." },
+        { "titulo": "Cómo empiezas", "texto": "Invitas a tus clientes con un enlace o un código QR. Ellos crean su cuenta y deciden qué compartir contigo." }
+      ],
+      "preguntas": [
+        { "id": "ya-uso", "pregunta": "Ya uso una app de entrenamiento. ¿Qué me aporta Kuova?", "respuesta": "Lo que hace tu cliente fuera del gimnasio: su sueño, su pulso en reposo y sus análisis, compartidos por él, junto a lo pautado y lo hecho." },
+        { "id": "que-ve", "pregunta": "¿Qué datos de mi cliente veo?", "respuesta": "Los que tu cliente decide compartir contigo, y puede retirarlos cuando quiera." },
+        { "id": "apunta", "pregunta": "¿Mi cliente tiene que apuntar cada serie?", "respuesta": "Si quiere que veas lo hecho frente a lo pautado, sí: en su app marca cada serie con sus kilos y repeticiones." }
+      ]
+    },
+    "medico": {
+      "titulo_seo": "Kuova para médicos: el paciente llega con su analítica ordenada",
+      "descripcion": "Tus pacientes comparten contigo su analítica con su tendencia, sus informes y sus imágenes médicas. Ellos deciden qué enseñan.",
+      "titulo": "El paciente llega con su analítica ordenada.",
+      "texto": "Tus pacientes guardan en Kuova sus análisis, informes e imágenes médicas y deciden qué te enseñan. Llegan a la consulta con su evolución a la vista.",
+      "bloques": [
+        { "titulo": "Lo que ves", "texto": "Los análisis que el paciente comparte, con la tendencia de cada valor, y sus informes e imágenes médicas en el mismo sitio." },
+        { "titulo": "Lo que decide el paciente", "texto": "Qué te enseña y hasta cuándo. Puede abrirte sus análisis y no su registro diario, y retirarlo cuando quiera." },
+        { "titulo": "Tus notas", "texto": "Escribes tus notas de cada consulta en el portal, con tus plantillas, y las exportas en PDF." }
+      ],
+      "preguntas": [
+        { "id": "historia", "pregunta": "¿Sustituye a mi programa de historia clínica?", "respuesta": "No. Kuova añade lo que tu programa no tiene: los datos que el paciente trae y decide compartir contigo, ordenados." },
+        { "id": "que-ve", "pregunta": "¿Qué datos del paciente veo?", "respuesta": "Los que el paciente decide compartir contigo, y puede retirarlos cuando quiera." },
+        { "id": "seguridad", "pregunta": "¿Cómo se protege el acceso?", "respuesta": "Los datos se alojan en la Unión Europea, cada acceso queda registrado y el portal pide siempre doble factor." }
+      ]
+    },
+    "psicologo": {
+      "titulo_seo": "Kuova para psicólogos: cómo han ido las semanas de tu paciente",
+      "descripcion": "Si tu paciente lo comparte, ves cómo ha dormido y cómo ha ido su ánimo y su energía entre sesiones. Él decide qué te enseña.",
+      "titulo": "Cómo han ido las semanas de tu paciente, si él quiere.",
+      "texto": "Tus pacientes apuntan en Kuova en unos segundos su ánimo y su energía, y su reloj mide su sueño. Si te lo comparten, empiezas cada sesión sabiendo cómo han ido sus semanas.",
+      "bloques": [
+        { "titulo": "Lo que ves", "texto": "Su sueño, su ánimo y su energía día a día, solo si tu paciente te los comparte." },
+        { "titulo": "Lo que se queda fuera", "texto": "Lo que tu paciente no te abre. Y tus notas no las ven sus otros profesionales." },
+        { "titulo": "Cómo empiezas", "texto": "Invitas a tus pacientes con un enlace o un código QR. Ellos crean su cuenta y deciden qué compartir contigo." }
+      ],
+      "preguntas": [
+        { "id": "que-ve", "pregunta": "¿Qué datos de mi paciente veo?", "respuesta": "Solo los que tu paciente decide compartir contigo, y puede retirarlos cuando quiera." },
+        { "id": "notas", "pregunta": "¿Quién ve mis notas?", "respuesta": "Tú. Las notas de cada profesional son suyas." },
+        { "id": "seguridad", "pregunta": "¿Cómo se protege el acceso?", "respuesta": "Los datos se alojan en la Unión Europea, cada acceso queda registrado y el portal pide siempre doble factor." }
+      ]
+    }
+  }
+}
