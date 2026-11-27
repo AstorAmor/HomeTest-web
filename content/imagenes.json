@@ -1,0 +1,75 @@
+{
+  "_como_editar": "Página /imagenes-medicas (estrategia 2027). Solo con NEXT_PUBLIC_ESTRATEGIA_2027 encendido (content/README.md). Regla del encargo: de las imágenes médicas solo se dice guardar, ver y compartir. Nunca «medir», «analizar», «interpretar», «diagnóstico» ni «IA», ni «gratis» junto a ellas, ni precios.",
+  "actualizado": "2026-11-27",
+  "titulo_seo": "Guarda y ve tus resonancias y radiografías sin CD (DICOM)",
+  "descripcion": "Guarda tus radiografías, resonancias y TAC, ábrelas en el móvil o en el navegador y compártelas con tu médico con un enlace. Sin CD y sin instalar nada.",
+  "eyebrow": "Imágenes médicas",
+  "titulo": "Tus resonancias, sin CD.",
+  "texto": "Guardas tus radiografías, resonancias y TAC, las ves en el navegador o en el móvil y las compartes con tu médico con un enlace.",
+  "pasos": [
+    { "titulo": "Guárdalas", "texto": "Sube la carpeta del CD o el archivo ZIP que te dio la clínica. Las imágenes van en formato DICOM, el de cualquier hospital." },
+    { "titulo": "Velas donde estés", "texto": "En el navegador o en el móvil: pasas los cortes, acercas la imagen y ajustas el brillo y el contraste." },
+    { "titulo": "Compártelas", "texto": "Con tu médico, con un enlace. Ve el estudio entero, con todos sus cortes, sin descargar nada." }
+  ],
+  "porque": {
+    "eyebrow": "Por qué",
+    "titulo": "El CD era la forma de llevarte tus imágenes. Ya no sirve.",
+    "puntos": [
+      { "titulo": "Los portátiles ya no traen lector", "texto": "Y sin lector, el CD no se abre." },
+      { "titulo": "El CD se raya y se pierde", "texto": "Se presta, se queda en un cajón y aparece cuando ya no hace falta." },
+      { "titulo": "Cada clínica graba su visor", "texto": "Distinto en cada centro, y muchos solo funcionan en Windows." }
+    ]
+  },
+  "limite": {
+    "titulo": "Lo que hace Kuova, y lo que no",
+    "texto": "Kuova guarda tus imágenes y te las enseña tal cual. Su lectura y su informe son cosa de tu radiólogo y de tu médico."
+  },
+  "historial": {
+    "titulo": "Junto al resto de tu historial",
+    "texto": "Cada estudio, con su informe al lado y con los análisis de esas fechas. Cuando vuelvas al especialista, lo tienes todo en un sitio.",
+    "enlace": "Tu historial de salud"
+  },
+  "guia": {
+    "titulo": "¿Tienes el CD delante y no se abre?",
+    "texto": "Qué hay dentro del disco, cómo verlo en Windows, en Mac y en el móvil, y qué hacer si tu ordenador no tiene lector.",
+    "enlace": "Cómo abrir el CD de una resonancia",
+    "href": "/abrir-cd-resonancia"
+  },
+  "preguntas": {
+    "titulo": "Preguntas sobre tus imágenes",
+    "lista": [
+      {
+        "id": "tipos",
+        "pregunta": "¿Qué imágenes puedo guardar?",
+        "respuesta": "Radiografías, resonancias y TAC en formato DICOM, el estándar de los hospitales y las clínicas. Puedes subir la carpeta que viene en el CD o el archivo ZIP que te mande el centro."
+      },
+      {
+        "id": "compartir",
+        "pregunta": "¿Cómo se las enseño a mi médico?",
+        "respuesta": "Con un enlace: tu médico ve el estudio entero en su navegador, con todos los cortes, y tú decides cuándo deja de verlo."
+      },
+      {
+        "id": "quien-ve",
+        "pregunta": "¿Quién puede ver mis imágenes?",
+        "respuesta": "Solo tú y quien tú autorices. Se guardan en la Unión Europea, con acceso restringido, y puedes borrarlas cuando quieras."
+      },
+      {
+        "id": "sin-lector",
+        "pregunta": "¿Y si mi ordenador no tiene lector de CD?",
+        "respuesta": "Pide una copia al centro en USB o por descarga, o usa un lector externo. Te lo explicamos paso a paso en [cómo abrir el CD de una resonancia](/abrir-cd-resonancia)."
+      }
+    ]
+  },
+  "lista": {
+    "titulo": "Guarda tus imágenes en Kuova",
+    "texto": "Te avisamos en cuanto puedas subir tus radiografías, resonancias y TAC.",
+    "placeholder": "Tu email",
+    "boton": "Avisadme",
+    "enviando": "Enviando…",
+    "exito_titulo": "¡Ya estás en la lista!",
+    "exito_texto": "Te escribiremos en cuanto Kuova esté lista para ti.",
+    "error": "Algo ha fallado. Inténtalo de nuevo.",
+    "nota": "Solo novedades del lanzamiento, sin spam. Puedes darte de baja cuando quieras.",
+    "privacidad": "Privacidad"
+  }
+}

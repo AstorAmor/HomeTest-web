@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { KNOWLEDGE } from "./launch";
+import { ESTRATEGIA_2027, KNOWLEDGE } from "./launch";
 import { parseRegla, reglaEnMarkdown, type Regla } from "./regla";
 
 // Textos largos de la web, un archivo .md por página (el nombre del archivo es la dirección):
@@ -187,6 +187,9 @@ export function getArticles(coleccion: Coleccion = "conocimiento"): Article[] {
       if (esNumero(a) && fs.existsSync(graficos)) a.graficos = JSON.parse(fs.readFileSync(graficos, "utf8"));
       return a;
     })
+    // «interruptor: estrategia-2027» en la cabecera: el texto solo existe con ESTRATEGIA_2027 encendido
+    // (lib/launch.ts); apagado, no hay página, ni sale en /aprende, el sitemap o llms.txt
+    .filter((a) => a.meta.interruptor !== "estrategia-2027" || ESTRATEGIA_2027)
     .sort((a, b) => (a.orden ?? 999) - (b.orden ?? 999) || b.fecha.localeCompare(a.fecha));
 }
 
