@@ -25,12 +25,9 @@ const SECCIONES: Record<string, { titulo: string; ancla?: string }> = {
   marca: { titulo: "Marca" },
   nav: { titulo: "Menú de arriba", ancla: "" },
   seo: { titulo: "Títulos y descripciones para Google y redes" },
-  home: { titulo: "Página /como-funciona y resumen para buscadores con IA" },
+  home: { titulo: "Resumen para buscadores con IA" },
   footer: { titulo: "Pie de página", ancla: "lista-de-espera" },
-  pagina_como_funciona: { titulo: "Página /como-funciona" },
-  pagina_catalogo: { titulo: "Página /catalogo" },
-  pagina_faq: { titulo: "Página /faq" },
-  pagina_contacto: { titulo: "Página /contacto" },
+  pagina_contacto: { titulo: "Email de contacto (datos para Google)" },
   ui: { titulo: "Textos pequeños (botones, formularios, menú del móvil)" },
 };
 

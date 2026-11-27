@@ -33,22 +33,6 @@
       "title": "Kuova Health · Preventive health and longevity, with your data",
       "description": "Know yourself better: understand your lab results and follow how you change, with your medical reports and images in one health record you share with your professionals."
     },
-    "como_funciona": {
-      "title": "How it works — Kuova Health",
-      "description": "Tell us about yourself, get tested twice a year, connect your devices and get your plan. How Kuova works, step by step."
-    },
-    "catalogo": {
-      "title": "Biomarkers: the full panel — Kuova Health",
-      "description": "The 110+ blood and urine biomarkers Kuova analyses, grouped by body system: metabolism, heart, hormones, thyroid, nutrients, liver, kidney and more."
-    },
-    "faq": {
-      "title": "Frequently asked questions — Kuova Health",
-      "description": "What the blood test includes, how often you get tested, which devices you can connect, how your data is protected and more."
-    },
-    "contacto": {
-      "title": "Contact — Kuova Health",
-      "description": "Questions? Write to us or join the waitlist to be among the first to try Kuova."
-    },
     "privacy": {
       "title": "Privacy Policy — Kuova Health",
       "description": "How Kuova processes your personal and health data. Versión en español incluida."
@@ -59,37 +43,6 @@
     }
   },
   "home": {
-    "como_funciona": {
-      "eyebrow": "How it works",
-      "titulo": "A system that stays with you all year",
-      "subtitulo": "You start in minutes, and every step adds to what we know about you.",
-      "pasos": [
-        {
-          "titulo": "Tell us about yourself and upload your data",
-          "texto": "Your goals, your habits and your history. If you already have blood tests, upload them as a PDF or photo: we read them for you.",
-          "imagen": "/images/photos/mindfulness.jpg",
-          "imagen_alt": "Person meditating in a bright living room"
-        },
-        {
-          "titulo": "Get tested, twice a year",
-          "texto": "110+ biomarkers at a partner lab near you. The second test, six months later, measures your progress.",
-          "imagen": "/images/photos/heart.jpg",
-          "imagen_alt": "Heart drawn with a red thread that continues as a heartbeat"
-        },
-        {
-          "titulo": "Connect your devices",
-          "texto": "Your watch or ring adds sleep, activity and recovery, with nothing else to do.",
-          "imagen": "/images/photos/sleep.jpg",
-          "imagen_alt": "Calm bedroom at dusk"
-        },
-        {
-          "titulo": "Understand and act",
-          "texto": "Get your report explained and your plan and, if you like, talk to a professional by video or message.",
-          "imagen": "/images/photos/nutrition.jpg",
-          "imagen_alt": "Healthy plate with fish and salad"
-        }
-      ]
-    },
     "en_breve": {
       "titulo": "Kuova in a nutshell",
       "parrafo": "Kuova Health is a preventive health and longevity platform based in Madrid, Spain. It helps you know yourself better so you can live better: you understand your lab results, see how your health changes and what effect your habits have, and share it with your professionals. To do that it brings together in one health record your lab tests, your medical reports and images (X-rays, MRI and CT scans), what your watch measures and what you log each day. It does not diagnose or replace your doctor: it helps you understand your health and arrive at your appointment better informed.",
@@ -215,22 +168,6 @@
     ],
     "texto_copyright": "Kuova Health. All rights reserved.",
     "nota_legal": "This service does not provide medical diagnoses or replace the assessment of a healthcare professional."
-  },
-  "pagina_como_funciona": {
-    "titulo_hero": "How it works",
-    "subtitulo_hero": "From knowing yourself to taking action, in four steps.",
-    "nota_final": "Your results are always a starting point to talk to your doctor, not a diagnosis."
-  },
-  "pagina_catalogo": {
-    "titulo_hero": "Biomarkers",
-    "subtitulo_hero": "The full panel we analyse, grouped by body system.",
-    "panel_nota": "Every result is explained in the app. The exact panel may vary slightly depending on the lab.",
-    "packs_titulo": "Goal-focused packs",
-    "packs_subtitulo": "Tests focused on something specific."
-  },
-  "pagina_faq": {
-    "titulo_hero": "Frequently asked questions",
-    "subtitulo_hero": "Everything you need to know before joining the waitlist."
   },
   "pagina_contacto": {
     "titulo_hero": "Contact",

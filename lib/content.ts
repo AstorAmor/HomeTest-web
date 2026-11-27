@@ -2,8 +2,6 @@ import bloque1 from "@/content/biomarcadores/bloque-1-general.json";
 import bloque2 from "@/content/biomarcadores/bloque-2-rendimiento.json";
 import bloque3 from "@/content/biomarcadores/bloque-3-its.json";
 import bloque5 from "@/content/biomarcadores/bloque-5-reproductiva.json";
-import faqEs from "@/content/faq.json";
-import faqEn from "@/content/en/faq.json";
 import siteCopyEs from "@/content/site-copy.json";
 import siteCopyEn from "@/content/en/site-copy.json";
 import inicioEs from "@/content/inicio.json";
@@ -87,7 +85,6 @@ const panelFor = (lang: Lang): PanelSystem[] =>
 
 export function getContent(lang: Lang) {
   const isEn = lang === "en";
-  const faq = (isEn ? faqEn : faqEs) as { preguntas: FaqItem[] };
   const bloques = isEn ? bloquesEn : bloquesEs;
   const panel = panelFor(lang);
   return {
@@ -95,7 +92,6 @@ export function getContent(lang: Lang) {
     siteCopy: (isEn ? siteCopyEn : siteCopyEs) as SiteCopy,
     inicio: (isEn ? inicioEn : inicioEs) as Inicio,
     portada: (isEn ? portadaEn : portadaEs) as Portada,
-    faq: { preguntas: faq.preguntas.filter((p) => !isPending(p.respuesta)) },
     bloquesBiomarcadores: bloques,
     panel,
     panelTotal: panelData.total,

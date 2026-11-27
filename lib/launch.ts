@@ -6,9 +6,8 @@
 // (Production) y volver a publicar.
 export const PRELAUNCH = process.env.NEXT_PUBLIC_PRELAUNCH !== "false";
 
-// Páginas de la web antigua que siguen ocultas también con la web completa: sus textos no están al
-// día (dos analíticas al año, vídeo con profesionales) y el formulario de contacto no envía nada.
-// Cada una lleva a su sección de la portada nueva (middleware.ts) y no salen en el sitemap.
+// Páginas de la web antigua, borradas del repositorio el 27/11/2026 (encargo web, W12): sus enlaces
+// viejos llevan a su sección de la portada (middleware.ts). No salen en el sitemap.
 export const RETIRADAS: Record<string, string> = {
   "/como-funciona": "como-funciona",
   "/catalogo": "como-funciona",

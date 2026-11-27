@@ -33,22 +33,6 @@
       "title": "Kuova Health · Salud preventiva y longevidad, con tus datos",
       "description": "Conócete mejor: entiende tus análisis y sigue tu evolución, con tus informes e imágenes médicas en un mismo historial que compartes con tus profesionales."
     },
-    "como_funciona": {
-      "title": "Cómo funciona — Kuova Health",
-      "description": "Cuéntanos sobre ti, hazte la analítica dos veces al año, conecta tus dispositivos y recibe tu plan. Así funciona Kuova, paso a paso."
-    },
-    "catalogo": {
-      "title": "Biomarcadores: el panel completo — Kuova Health",
-      "description": "Los más de 110 biomarcadores en sangre y orina que analiza Kuova, agrupados por sistemas: metabolismo, corazón, hormonas, tiroides, nutrientes, hígado, riñón y más."
-    },
-    "faq": {
-      "title": "Preguntas frecuentes — Kuova Health",
-      "description": "Qué incluye la analítica, cada cuánto se hace, qué dispositivos puedes conectar, cómo se protegen tus datos y más."
-    },
-    "contacto": {
-      "title": "Contacto — Kuova Health",
-      "description": "¿Tienes dudas? Escríbenos o únete a la lista de espera para ser de los primeros en probar Kuova."
-    },
     "privacy": {
       "title": "Política de privacidad — Kuova Health",
       "description": "Cómo trata Kuova tus datos personales y de salud. English version included."
@@ -59,37 +43,6 @@
     }
   },
   "home": {
-    "como_funciona": {
-      "eyebrow": "Cómo funciona",
-      "titulo": "Un sistema que te acompaña todo el año",
-      "subtitulo": "Empiezas en minutos y cada paso suma información sobre ti.",
-      "pasos": [
-        {
-          "titulo": "Cuéntanos sobre ti y sube tus datos",
-          "texto": "Tus objetivos, tus hábitos y tu historial. Si ya tienes analíticas, súbelas en PDF o foto: las leemos por ti.",
-          "imagen": "/images/photos/mindfulness.jpg",
-          "imagen_alt": "Persona meditando en un salón luminoso"
-        },
-        {
-          "titulo": "Hazte la analítica, dos veces al año",
-          "texto": "Más de 110 biomarcadores en un laboratorio colaborador cerca de ti. La segunda, a los seis meses, mide tu progreso.",
-          "imagen": "/images/photos/heart.jpg",
-          "imagen_alt": "Corazón dibujado con un hilo rojo que continúa como un latido"
-        },
-        {
-          "titulo": "Conecta tus dispositivos",
-          "texto": "Tu reloj o tu anillo aportan sueño, actividad y recuperación, sin que tengas que hacer nada más.",
-          "imagen": "/images/photos/sleep.jpg",
-          "imagen_alt": "Dormitorio tranquilo al anochecer"
-        },
-        {
-          "titulo": "Entiende y actúa",
-          "texto": "Recibe tu informe explicado y tu plan y, si quieres, habla con un profesional por vídeo o por mensaje.",
-          "imagen": "/images/photos/nutrition.jpg",
-          "imagen_alt": "Plato saludable con pescado y ensalada"
-        }
-      ]
-    },
     "en_breve": {
       "titulo": "Kuova en pocas palabras",
       "parrafo": "Kuova Health es una plataforma de salud preventiva y longevidad con sede en Madrid. Te ayuda a conocerte mejor para vivir mejor: entiendes tus análisis, ves cómo evoluciona tu salud y qué efecto tiene lo que haces, y lo compartes con tus profesionales. Para eso reúne en un mismo historial tus análisis, tus informes e imágenes médicas (radiografías, resonancias y TAC), lo que mide tu reloj y lo que apuntas cada día. No diagnostica ni sustituye a tu médico: te ayuda a entender tu salud y a llegar a la consulta con más información.",
@@ -215,22 +168,6 @@
     ],
     "texto_copyright": "Kuova Health. Todos los derechos reservados.",
     "nota_legal": "Este servicio no proporciona diagnósticos médicos ni sustituye la valoración de un profesional sanitario."
-  },
-  "pagina_como_funciona": {
-    "titulo_hero": "Cómo funciona",
-    "subtitulo_hero": "De conocerte a pasar a la acción, en cuatro pasos.",
-    "nota_final": "En todo momento tus resultados son un punto de partida para hablar con tu médico, no un diagnóstico."
-  },
-  "pagina_catalogo": {
-    "titulo_hero": "Biomarcadores",
-    "subtitulo_hero": "El panel completo que analizamos, agrupado por sistemas del cuerpo.",
-    "panel_nota": "Cada resultado se explica en la app. El panel exacto puede variar ligeramente según el laboratorio.",
-    "packs_titulo": "Packs por objetivo",
-    "packs_subtitulo": "Pruebas centradas en algo concreto."
-  },
-  "pagina_faq": {
-    "titulo_hero": "Preguntas frecuentes",
-    "subtitulo_hero": "Todo lo que necesitas saber antes de unirte a la lista de espera."
   },
   "pagina_contacto": {
     "titulo_hero": "Contacto",
