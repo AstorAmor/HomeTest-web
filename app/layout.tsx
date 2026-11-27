@@ -9,7 +9,7 @@ import Medicion from "@/components/inicio/Medicion";
 import PrelaunchBar from "@/components/prelaunch/PrelaunchBar";
 import { getContent } from "@/lib/content";
 import { getLang } from "@/lib/i18n";
-import { PRELAUNCH } from "@/lib/launch";
+import { ESTRATEGIA_2027, PRELAUNCH } from "@/lib/launch";
 import { SITE_URL, organizationJsonLd, pageMetadata } from "@/lib/seo";
 
 // Tipografías de la marca Kuova Health: Inter (texto), Playfair Display (titulares y claim)
@@ -54,7 +54,11 @@ export default function RootLayout({
   // La cabecera es de cliente: recibe solo sus textos (ver HeaderCopy en components/layout/Header.tsx)
   const headerCopy: HeaderCopy = {
     marca: { nombre: marca.nombre },
-    nav,
+    // Estrategia 2027 (encargo web, W6): «Profesionales» ocupa el sitio de «Privacidad», que sigue en la portada y el pie
+    nav:
+      ESTRATEGIA_2027 && lang === "es"
+        ? { ...nav, enlaces: nav.enlaces.map((e) => (e.href === "/#privacidad" ? { label: "Profesionales", href: "/profesionales" } : e)) }
+        : nav,
     ui: { idioma_cambiar: ui.idioma_cambiar, idioma_cambiar_codigo: ui.idioma_cambiar_codigo, abrir_menu: ui.abrir_menu },
   };
   return (
