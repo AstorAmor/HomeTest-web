@@ -1,0 +1,50 @@
+{
+  "_como_editar": "Página /quienes-somos (estrategia 2027). Solo con NEXT_PUBLIC_ESTRATEGIA_2027 encendido (content/README.md). Sin el nombre del fundador (Astor, 27/11). El revisor médico sale solo cuando Astor lo confirme: se rellena en lib/autoria.ts ([PENDIENTE: revisor]); mientras, la página no lo menciona. No escribir «revisado por médicos».",
+  "actualizado": "2026-11-27",
+  "titulo_seo": "Quiénes somos y cómo trabajamos",
+  "descripcion": "Por qué existe Kuova Health, cómo escribimos y revisamos cada guía y ficha, de qué fuentes sacamos las cifras y cómo avisarnos de un error.",
+  "eyebrow": "Quiénes somos",
+  "titulo": "Quiénes somos y cómo trabajamos",
+  "texto": "Kuova Health es una empresa española de salud preventiva. Hacemos una app para que conozcas tu salud y vivas mejor, y escribimos guías para entender tus análisis.",
+  "porque": {
+    "eyebrow": "Por qué existe Kuova",
+    "titulo": "Tu salud está repartida en papeles, portales y apps que no se hablan.",
+    "parrafos": [
+      "Los análisis de un laboratorio, los informes del especialista, las imágenes en un CD, lo que mide tu reloj. Cada cosa vive en un sitio, y casi nunca ves cómo cambia con los años.",
+      "Kuova lo junta en un historial que es tuyo. Ves tu evolución, entiendes cada valor con fuentes y decides con qué profesional lo compartes."
+    ]
+  },
+  "como": {
+    "eyebrow": "Cómo escribimos",
+    "titulo": "Cada guía y cada ficha, con su fuente",
+    "puntos": [
+      { "titulo": "Cada cifra lleva su cita", "texto": "Rangos, umbrales y tiempos salen de una fuente numerada al final del texto. Si no encontramos fuente, la cifra no se publica." },
+      { "titulo": "Lo general, no tu caso", "texto": "Contamos qué mide cada prueba y qué suele significar un valor fuera de rango. Lo que significa en tu caso te lo dice tu médico." },
+      { "titulo": "Fecha de revisión a la vista", "texto": "Bajo el título de cada texto va la fecha en que comprobamos sus cifras con sus fuentes. Cambia cada vez que las volvemos a comprobar." },
+      { "titulo": "Comparativas con datos públicos", "texto": "Cuando comparamos marcas o servicios, usamos solo lo que cada una publica, con la fecha en que lo consultamos." }
+    ]
+  },
+  "fuentes": {
+    "eyebrow": "Política de fuentes",
+    "titulo": "De dónde sacamos las cifras",
+    "texto": "Por orden de preferencia:",
+    "lista": [
+      "Guías de práctica clínica de sociedades científicas (ESC/EAS, ADA, NICE y sus equivalentes españolas).",
+      "Organismos oficiales: Ministerio de Sanidad, OMS, NIH, NHS y MedlinePlus.",
+      "Artículos revisados por pares, enlazados desde PubMed.",
+      "Para lo legal, el texto de la norma en el BOE."
+    ],
+    "nota": "Los rangos de referencia cambian de un laboratorio a otro. Cuando un texto da un rango, dice de dónde sale, y el que manda es el de tu informe."
+  },
+  "error": {
+    "eyebrow": "¿Has visto un error?",
+    "titulo": "Avísanos y lo corregimos",
+    "texto": "Escríbenos con el enlace del texto y lo que crees que está mal. Lo comprobamos con sus fuentes y, si hay que corregirlo, cambiamos la fecha de revisión.",
+    "email": "hello@kuovahealth.com"
+  },
+  "empresa": {
+    "eyebrow": "La empresa",
+    "texto": "Kuova Health es la marca de Pulse Health, S.L. (en constitución), con sede en Madrid. Los datos de tu historial se alojan en la Unión Europea.",
+    "enlace": "Cómo tratamos tus datos"
+  }
+}

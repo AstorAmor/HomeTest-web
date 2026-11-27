@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ArticleLayout from "@/components/knowledge/ArticleLayout";
 import Relacionados from "@/components/knowledge/Relacionados";
+import { revisadoPor } from "@/lib/autoria";
 import { faqsOf, getArticle, getArticles, guiasQueEnlazan, hrefOf, plain } from "@/lib/knowledge";
 import { SITE_URL, tituloSeo } from "@/lib/seo";
 
@@ -59,6 +60,7 @@ export default function BiomarcadorPage({ params }: { params: { slug: string } }
             ...(a.meta.otros_nombres ? { alternateName: a.meta.otros_nombres.split(",").map((s) => s.trim()) } : {}),
           },
           author: { "@id": `${SITE_URL}/#organization` },
+          ...revisadoPor(),
           publisher: { "@id": `${SITE_URL}/#organization` },
           citation: a.refs.map((r) => plain(r.text)),
         },

@@ -3,7 +3,9 @@ import type { ReactNode } from "react";
 import ArticleBody from "./ArticleBody";
 import JsonLd from "@/components/seo/JsonLd";
 import Container from "@/components/ui/Container";
+import { REVISOR } from "@/lib/autoria";
 import type { Article } from "@/lib/knowledge";
+import { ESTRATEGIA_2027 } from "@/lib/launch";
 
 // Página de un texto largo (artículo, comparativa o ficha de biomarcador): cabecera con la sección,
 // título, subtítulo y fechas; el cuerpo con sus referencias; y, debajo, lo que la página añada
@@ -48,6 +50,16 @@ export default function ArticleLayout({
             </h1>
             {a.subtitulo && <p className="mt-5 text-balance text-lg leading-relaxed text-text-muted sm:text-xl">{a.subtitulo}</p>}
             <p className="mt-6 text-sm text-text-muted">
+              {ESTRATEGIA_2027 && (
+                // Firma (encargo web, W7): la organización, nunca el fundador; el revisor, solo si está confirmado (lib/autoria.ts)
+                <>
+                  Por{" "}
+                  <Link href="/quienes-somos" className="font-medium text-text underline decoration-border underline-offset-4 hover:decoration-accent">
+                    Kuova Health
+                  </Link>
+                  {REVISOR && <> · Revisión médica: {REVISOR.nombre}, {REVISOR.cargo}</>} ·{" "}
+                </>
+              )}
               {a.revisado ? <>Revisado el {longDate(a.revisado)} con sus fuentes</> : longDate(a.fecha)}
               {a.lectura && <> · {a.lectura} de lectura</>}
             </p>

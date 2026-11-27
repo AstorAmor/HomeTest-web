@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import ArticleLayout from "@/components/knowledge/ArticleLayout";
 import Relacionados from "@/components/knowledge/Relacionados";
 import FormularioNewsletter from "@/components/newsletter/FormularioNewsletter";
+import { revisadoPor } from "@/lib/autoria";
 import { faqsOf, getArticle, getArticles, hrefOf, plain } from "@/lib/knowledge";
 import { getLang } from "@/lib/i18n";
 import { NEWSLETTER, PRELAUNCH } from "@/lib/launch";
@@ -87,6 +88,7 @@ export default function GuiaPage({ params }: { params: { guia: string } }) {
             : {}),
           isPartOf: { "@id": `${SITE_URL}/#website` },
           author: { "@id": `${SITE_URL}/#organization` },
+          ...revisadoPor(),
           publisher: { "@id": `${SITE_URL}/#organization` },
           citation: a.refs.map((r) => plain(r.text)),
         },

@@ -3,11 +3,25 @@ import Container from "../ui/Container";
 import Logo from "../ui/Logo";
 import { getContent } from "@/lib/content";
 import { getLang, localePath } from "@/lib/i18n";
-import { NEWSLETTER } from "@/lib/launch";
+import { ESTRATEGIA_2027, NEWSLETTER } from "@/lib/launch";
+
+// Estrategia 2027 (encargo web, W4-W7): las páginas nuevas, solo en español y con el interruptor encendido
+const NUEVAS: Record<string, { label: string; href: string }[]> = {
+  Producto: [
+    { label: "Historial de salud", href: "/historial-de-salud" },
+    { label: "Imágenes médicas", href: "/imagenes-medicas" },
+    { label: "Para profesionales", href: "/profesionales" },
+  ],
+  Empresa: [{ label: "Quiénes somos", href: "/quienes-somos" }],
+};
 
 export default function Footer() {
   const lang = getLang();
-  const { marca, footer } = getContent(lang).siteCopy;
+  const { marca, footer: textos } = getContent(lang).siteCopy;
+  const footer =
+    ESTRATEGIA_2027 && lang === "es"
+      ? { ...textos, columnas: textos.columnas.map((c) => ({ ...c, enlaces: c.titulo === "Empresa" ? [...(NUEVAS[c.titulo] ?? []), ...c.enlaces] : [...c.enlaces, ...(NUEVAS[c.titulo] ?? [])] })) }
+      : textos;
 
   return (
     <footer className="border-t border-border bg-bg-soft">
