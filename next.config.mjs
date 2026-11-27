@@ -10,6 +10,16 @@ const nextConfig = {
   // Carpeta de compilación aparte para un segundo servidor local (p. ej. la web completa en otro
   // puerto) sin pisar la del que ya esté en marcha. Por defecto, la normal (.next).
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Encargo web 27/11, W13: los vídeos y las fotos de la portada no cambian nunca con el mismo nombre
+  // (si cambia un vídeo, cambia su nombre: content/README.md), así que el navegador y la red de Vercel
+  // pueden guardarlos un año sin volver a preguntar.
+  async headers() {
+    const unAno = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+    return [
+      { source: "/videos/:ruta*", headers: unAno },
+      { source: "/images/inicio/:ruta*", headers: unAno },
+    ];
+  },
   // Las páginas legales viven en inglés (/privacy, /terms); las rutas antiguas redirigen.
   async redirects() {
     return [

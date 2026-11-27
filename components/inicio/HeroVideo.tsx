@@ -58,7 +58,16 @@ export default function HeroVideo({ src, bucle, planos = 0 }: { src: string; buc
     return () => v.removeEventListener("timeupdate", mirar);
   }, [movil, menos, bucle, planos]);
 
-  if (menos || movil === null) return null;
+  // Encargo web 27/11, W13: el vídeo solo se monta tras cargar la página (hace falta saber si es un
+  // móvil), así que se pide antes con un preload, cada recorte solo en su tamaño de pantalla y nunca
+  // con «reducir movimiento». Va en el HTML del servidor; React lo sube al <head>.
+  const precarga = (
+    <>
+      <link rel="preload" as="video" type="video/mp4" href={recorteMovil(src)} media="(max-width: 639px) and (prefers-reduced-motion: no-preference)" />
+      <link rel="preload" as="video" type="video/mp4" href={src} media="(min-width: 640px) and (prefers-reduced-motion: no-preference)" />
+    </>
+  );
+  if (menos || movil === null) return precarga;
   const elegir = (s: string) => (movil ? recorteMovil(s) : s);
   // El recorte del móvil ya va centrado en el sujeto; en pantallas anchas, el mismo encuadre que la foto
   const clase = `absolute inset-0 h-full w-full object-cover ${movil ? "object-center" : "object-[60%_60%]"}`;
@@ -79,6 +88,7 @@ export default function HeroVideo({ src, bucle, planos = 0 }: { src: string; buc
 
   return (
     <>
+      {precarga}
       {bucle && (
         <video
           ref={refBucle}
