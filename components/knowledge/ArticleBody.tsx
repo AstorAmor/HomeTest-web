@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 import type { Article, Block } from "@/lib/knowledge";
+import { ESTRATEGIA_2027 } from "@/lib/launch";
+import FormularioArticulo from "./FormularioArticulo";
 import GraficoKuova from "./GraficoKuova";
 import Inline from "./Inline";
 import Rangos from "./Rangos";
@@ -20,13 +22,35 @@ const CHARTS: Record<string, ComponentType> = {
   tiempos: KineticsChart,
 };
 
-export default function ArticleBody({ article }: { article: Article }) {
+export default function ArticleBody({ article, formulario }: { article: Article; formulario?: "ficha" | "guia" }) {
+  const corte = formulario && ESTRATEGIA_2027 ? dondeVaElFormulario(article.blocks) : -1;
   return (
     <div className="text-[1.0625rem] leading-[1.75] text-text/90">
-      <Bloques blocks={article.blocks} article={article} />
+      {corte < 0 ? (
+        <Bloques blocks={article.blocks} article={article} />
+      ) : (
+        <>
+          <Bloques blocks={article.blocks.slice(0, corte)} article={article} />
+          <FormularioArticulo origen={formulario!} />
+          <Bloques blocks={article.blocks.slice(corte)} article={article} />
+        </>
+      )}
       {article.refs.length > 0 && <Referencias refs={article.refs} />}
     </div>
   );
+}
+
+// Lista de espera dentro del texto (encargo web, W8): al acabar «Cómo se interpreta»; si no existe esa
+// sección, antes de las preguntas frecuentes; si tampoco, al final del texto
+function dondeVaElFormulario(blocks: Block[]) {
+  const h2 = (b: Block, t?: string) => b.type === "h2" && (!t || b.text.trim().toLowerCase() === t);
+  const interpreta = blocks.findIndex((b) => h2(b, "cómo se interpreta"));
+  if (interpreta >= 0) {
+    const siguiente = blocks.findIndex((b, i) => i > interpreta && h2(b));
+    return siguiente >= 0 ? siguiente : blocks.length;
+  }
+  const preguntas = blocks.findIndex((b) => h2(b, "preguntas frecuentes"));
+  return preguntas >= 0 ? preguntas : blocks.length;
 }
 
 // Los bloques de un texto, uno tras otro (Kuova Letter los usa por secciones: NumeroLayout)

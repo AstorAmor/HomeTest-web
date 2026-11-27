@@ -6,7 +6,7 @@ import FormularioNewsletter from "@/components/newsletter/FormularioNewsletter";
 import { revisadoPor } from "@/lib/autoria";
 import { faqsOf, getArticle, getArticles, hrefOf, plain } from "@/lib/knowledge";
 import { getLang } from "@/lib/i18n";
-import { NEWSLETTER, PRELAUNCH } from "@/lib/launch";
+import { ESTRATEGIA_2027, NEWSLETTER, PRELAUNCH } from "@/lib/launch";
 import { SITE_URL, tituloSeo } from "@/lib/seo";
 
 // Guía larga en la raíz de la web (/longevidad, /salud-preventiva...), con el texto en
@@ -62,6 +62,7 @@ export default function GuiaPage({ params }: { params: { guia: string } }) {
   return (
     <ArticleLayout
       article={a}
+      formulario="guia"
       section={{ label: "Guías", href: "/aprende" }}
       jsonLd={[
         {
@@ -121,10 +122,16 @@ export default function GuiaPage({ params }: { params: { guia: string } }) {
           titulo: "Fichas de biomarcadores citadas",
           items: fichas.map((f) => ({ href: hrefOf("biomarcadores", f.slug), label: f.titulo, texto: f.categoria })),
         }}
-        cierre={{
-          titulo: "Mide lo que haces. Mira lo que cambia.",
-          texto: "Kuova junta tus análisis, tu reloj y tu día a día, y te dice qué está funcionando. Apúntate y te avisamos del lanzamiento en España.",
-        }}
+        // Con ESTRATEGIA_2027 la lista de espera ya va dentro del texto (FormularioArticulo): al final queda
+        // un solo formulario, el de la newsletter (encargo web, W8)
+        cierre={
+          ESTRATEGIA_2027
+            ? undefined
+            : {
+                titulo: "Mide lo que haces. Mira lo que cambia.",
+                texto: "Kuova junta tus análisis, tu reloj y tu día a día, y te dice qué está funcionando. Apúntate y te avisamos del lanzamiento en España.",
+              }
+        }
       />
     </ArticleLayout>
   );

@@ -41,6 +41,7 @@ export default function BiomarcadorPage({ params }: { params: { slug: string } }
   return (
     <ArticleLayout
       article={a}
+      formulario="ficha"
       section={{ label: "Biomarcadores", href: "/biomarcadores" }}
       jsonLd={[
         {
