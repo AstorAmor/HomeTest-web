@@ -6,6 +6,7 @@ import Relacionados from "@/components/knowledge/Relacionados";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
 import { revisadoPor } from "@/lib/autoria";
 import { faqsOf, getArticle, getArticles, guiasQueEnlazan, hrefOf, plain } from "@/lib/knowledge";
+import { imagenOg } from "@/lib/og";
 import { SITE_URL, tituloSeo } from "@/lib/seo";
 
 // Ficha de un biomarcador (texto en content/biomarcadores/<slug>.md): qué es, cómo se interpreta,
@@ -20,7 +21,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const a = getArticle(params.slug, "biomarcadores");
   if (!a) return {};
   const url = `/biomarcadores/${a.slug}`;
-  const image = `${SITE_URL}/images/kuova-og.jpg`;
+  // Con ESTRATEGIA_2027, su imagen propia (encargo web, W10: lib/og.ts)
+  const image = imagenOg(url)?.url ?? `${SITE_URL}/images/kuova-og.jpg`;
   return {
     title: tituloSeo(a.meta.titulo_seo ?? `${a.titulo}: qué es y valores normales · Kuova Health`),
     description: a.descripcion,

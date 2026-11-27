@@ -8,6 +8,7 @@ import Container from "@/components/ui/Container";
 import c from "@/content/historial.json";
 import portada from "@/content/portada.json";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { imagenOg } from "@/lib/og";
 import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 // /historial-de-salud (encargo web 27/11, W4): qué cabe en el historial, cómo se sube, la diferencia
@@ -17,7 +18,7 @@ import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
   const title = tituloSeo(c.titulo_seo);
-  return { title, description: c.descripcion, alternates: { canonical: "/historial-de-salud" }, ...tarjetaSocial(title, c.descripcion, "/historial-de-salud") };
+  return { title, description: c.descripcion, alternates: { canonical: "/historial-de-salud" }, ...tarjetaSocial(title, c.descripcion, "/historial-de-salud", imagenOg("/historial-de-salud")?.url) };
 }
 
 export default function HistorialDeSalud() {

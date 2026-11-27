@@ -8,6 +8,7 @@ import Solicitar from "@/components/estrategia/Solicitar";
 import Container from "@/components/ui/Container";
 import c from "@/content/profesionales.json";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { imagenOg } from "@/lib/og";
 import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 // /profesionales/<rol> (encargo web 27/11, W6): dietista-nutricionista, entrenador, médico y psicólogo.
@@ -32,7 +33,7 @@ export function generateMetadata({ params }: { params: { rol: string } }): Metad
   if (!d) return {};
   const title = tituloSeo(d.p.titulo_seo);
   const url = `/profesionales/${params.rol}`;
-  return { title, description: d.p.descripcion, alternates: { canonical: url }, ...tarjetaSocial(title, d.p.descripcion, url) };
+  return { title, description: d.p.descripcion, alternates: { canonical: url }, ...tarjetaSocial(title, d.p.descripcion, url, imagenOg(url)?.url) };
 }
 
 export default function PaginaRol({ params }: { params: { rol: string } }) {

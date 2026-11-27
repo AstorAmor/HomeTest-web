@@ -7,6 +7,7 @@ import { revisadoPor } from "@/lib/autoria";
 import { faqsOf, getArticle, getArticles, hrefOf, plain } from "@/lib/knowledge";
 import { getLang } from "@/lib/i18n";
 import { ESTRATEGIA_2027, NEWSLETTER, PRELAUNCH } from "@/lib/launch";
+import { imagenOg } from "@/lib/og";
 import { SITE_URL, tituloSeo } from "@/lib/seo";
 
 // Guía larga en la raíz de la web (/longevidad, /salud-preventiva...), con el texto en
@@ -22,7 +23,8 @@ export function generateMetadata({ params }: { params: { guia: string } }): Meta
   const a = getArticle(params.guia, "guias");
   if (!a) return {};
   const url = hrefOf("guias", a.slug);
-  const image = `${SITE_URL}${a.meta.imagen ?? "/images/kuova-og.jpg"}`;
+  // Con ESTRATEGIA_2027, su imagen propia (encargo web, W10: lib/og.ts)
+  const image = imagenOg(url)?.url ?? `${SITE_URL}${a.meta.imagen ?? "/images/kuova-og.jpg"}`;
   return {
     title: tituloSeo(a.meta.titulo_seo ?? `${a.titulo} · Kuova Health`),
     description: a.descripcion,

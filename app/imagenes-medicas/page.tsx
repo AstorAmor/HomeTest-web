@@ -8,6 +8,7 @@ import Container from "@/components/ui/Container";
 import c from "@/content/imagenes.json";
 import portada from "@/content/portada.json";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { imagenOg } from "@/lib/og";
 import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 // /imagenes-medicas (encargo web 27/11, W5): guardar, ver y compartir radiografías, resonancias y TAC.
@@ -18,7 +19,7 @@ import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
   const title = tituloSeo(c.titulo_seo);
-  return { title, description: c.descripcion, alternates: { canonical: "/imagenes-medicas" }, ...tarjetaSocial(title, c.descripcion, "/imagenes-medicas") };
+  return { title, description: c.descripcion, alternates: { canonical: "/imagenes-medicas" }, ...tarjetaSocial(title, c.descripcion, "/imagenes-medicas", imagenOg("/imagenes-medicas")?.url) };
 }
 
 export default function ImagenesMedicas() {

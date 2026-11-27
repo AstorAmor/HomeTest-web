@@ -8,6 +8,7 @@ import Solicitar from "@/components/estrategia/Solicitar";
 import Container from "@/components/ui/Container";
 import c from "@/content/profesionales.json";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { imagenOg } from "@/lib/og";
 import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 // /profesionales (encargo web 27/11, W6): un bloque por profesión, en este orden: dietista-nutricionista,
@@ -18,7 +19,7 @@ import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
   const title = tituloSeo(c.titulo_seo);
-  return { title, description: c.descripcion, alternates: { canonical: "/profesionales" }, ...tarjetaSocial(title, c.descripcion, "/profesionales") };
+  return { title, description: c.descripcion, alternates: { canonical: "/profesionales" }, ...tarjetaSocial(title, c.descripcion, "/profesionales", imagenOg("/profesionales")?.url) };
 }
 
 export default function Profesionales() {

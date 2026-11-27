@@ -7,7 +7,8 @@ import Container from "@/components/ui/Container";
 import textos from "@/content/newsletter.json";
 import { getLang } from "@/lib/i18n";
 import { NEWSLETTER, PRELAUNCH } from "@/lib/launch";
-import { SITE_URL } from "@/lib/seo";
+import { imagenOg } from "@/lib/og";
+import { SITE_URL, tarjetaSocial } from "@/lib/seo";
 
 // kuovahealth.com/newsletter: qué es Kuova Letter, qué temas trae y el alta (el mismo formulario que
 // al final de las guías). Para enlazarla desde redes, la firma o el pie de la web. Solo en español:
@@ -20,7 +21,8 @@ export function generateMetadata(): Metadata {
     title: p.titulo_seo,
     description: p.descripcion,
     alternates: { canonical: "/newsletter" },
-    openGraph: { type: "website", siteName: "Kuova Health", title: p.titulo_seo, description: p.descripcion, url: "/newsletter", locale: "es_ES" },
+    // og:image (encargo web, W10): la propia con ESTRATEGIA_2027 (lib/og.ts); si no, la general
+    ...tarjetaSocial(p.titulo_seo, p.descripcion, "/newsletter", imagenOg("/newsletter")?.url),
   };
 }
 

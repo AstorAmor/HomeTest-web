@@ -8,6 +8,7 @@ import Container from "@/components/ui/Container";
 import c from "@/content/quienes-somos.json";
 import { REVISOR } from "@/lib/autoria";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { imagenOg } from "@/lib/og";
 import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 // /quienes-somos (encargo web 27/11, W7): por qué existe Kuova, cómo se escribe y se revisa cada
@@ -17,7 +18,7 @@ import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
   const title = tituloSeo(`${c.titulo_seo} · Kuova Health`);
-  return { title, description: c.descripcion, alternates: { canonical: "/quienes-somos" }, ...tarjetaSocial(title, c.descripcion, "/quienes-somos") };
+  return { title, description: c.descripcion, alternates: { canonical: "/quienes-somos" }, ...tarjetaSocial(title, c.descripcion, "/quienes-somos", imagenOg("/quienes-somos")?.url) };
 }
 
 export default function QuienesSomos() {

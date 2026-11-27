@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ArticleLayout from "@/components/knowledge/ArticleLayout";
 import Relacionados from "@/components/knowledge/Relacionados";
 import { faqsOf, getArticle, getArticles, hrefOf, plain } from "@/lib/knowledge";
+import { imagenOg } from "@/lib/og";
 import { SITE_URL, tituloSeo } from "@/lib/seo";
 
 // Una comparativa: Kuova frente a otra app o marca (texto en content/comparativas/<slug>.md).
@@ -16,7 +17,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const a = getArticle(params.slug, "comparativas");
   if (!a) return {};
   const url = `/comparativas/${a.slug}`;
-  const image = `${SITE_URL}/images/kuova-og.jpg`;
+  // Con ESTRATEGIA_2027, su imagen propia (encargo web, W10: lib/og.ts)
+  const image = imagenOg(url)?.url ?? `${SITE_URL}/images/kuova-og.jpg`;
   return {
     title: tituloSeo(a.meta.titulo_seo ?? `${a.titulo} · Kuova Health`),
     description: a.descripcion,
