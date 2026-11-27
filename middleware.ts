@@ -8,7 +8,18 @@ import { localePath } from "@/lib/locale";
 // El botón de idioma enlaza directamente a la URL del otro idioma. El español es el idioma
 // principal: nadie se redirige a /en automáticamente.
 // Las redirecciones que no van a cambiar son permanentes (308): así Google se queda con la nueva.
-const SOLO_ES = ["/conocimiento", "/comparativas", "/biomarcadores", "/aprende", "/conoce-tus-raices"];
+// Las páginas de la estrategia 2027 (lib/launch.ts) también van solo en español.
+const SOLO_ES = [
+  "/conocimiento",
+  "/comparativas",
+  "/biomarcadores",
+  "/aprende",
+  "/conoce-tus-raices",
+  "/historial-de-salud",
+  "/imagenes-medicas",
+  "/profesionales",
+  "/quienes-somos",
+];
 
 export function middleware(req: NextRequest) {
   const { pathname, searchParams } = req.nextUrl;

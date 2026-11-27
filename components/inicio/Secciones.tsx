@@ -99,7 +99,7 @@ export function Preguntas({ copy }: { copy: Inicio["preguntas"] }) {
 }
 
 // Cierre con la lista de espera, sobre las capas verdes de la marca en movimiento
-export function ListaEspera({ copy, lang }: { copy: Inicio["lista"]; lang: Lang }) {
+export function ListaEspera({ copy, lang, origen }: { copy: Inicio["lista"]; lang: Lang; origen?: string }) {
   return (
     <section id="lista-de-espera" className="relative isolate scroll-mt-20 overflow-hidden bg-ink py-24 text-on-accent sm:py-32">
       <div className="absolute inset-0 -z-10">
@@ -110,7 +110,7 @@ export function ListaEspera({ copy, lang }: { copy: Inicio["lista"]; lang: Lang 
           <h2 className="text-balance font-display text-4xl font-normal tracking-tight sm:text-6xl">{copy.titulo}</h2>
           <p className="mx-auto mt-5 max-w-md text-balance text-lg text-on-accent/75">{copy.texto}</p>
           <div className="mt-10 text-left">
-            <FormularioEspera copy={copy} lang={lang} />
+            <FormularioEspera copy={copy} lang={lang} origen={origen} />
           </div>
         </div>
       </Container>

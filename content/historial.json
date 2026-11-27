@@ -1,0 +1,95 @@
+{
+  "_como_editar": "Página /historial-de-salud (estrategia 2027). Solo se ve con NEXT_PUBLIC_ESTRATEGIA_2027 encendido (content/README.md). Nada de precios ni del tope del plan gratuito, y nunca «gratis» junto a las imágenes médicas (decisión de Astor, 27/11).",
+  "actualizado": "2026-11-27",
+  "titulo_seo": "Historial de salud personal: tus análisis e informes en un sitio",
+  "descripcion": "Guarda tus análisis, informes, altas e imágenes médicas en un mismo historial, entiende cómo evolucionan y compártelos con tus profesionales. Empieza gratis.",
+  "eyebrow": "Tu historial de salud",
+  "titulo": "Tus análisis, informes e imágenes médicas, ordenados y a mano.",
+  "texto": "Kuova reúne tu historial en un mismo sitio para que veas cómo evoluciona tu salud y lo compartas con quien tú decidas. Lo tienes en el móvil y en el navegador.",
+  "que_cabe": {
+    "eyebrow": "Qué cabe",
+    "titulo": "Todo lo que ya tienes, y lo que vas sumando",
+    "lista": [
+      { "tipo": "analitica", "titulo": "Analíticas", "texto": "En PDF o en foto, de cualquier laboratorio y de cualquier año." },
+      { "tipo": "informe", "titulo": "Informes y altas", "texto": "De tu médico de cabecera, del especialista o del hospital." },
+      { "tipo": "imagen", "titulo": "Imágenes médicas", "texto": "Radiografías, resonancias y TAC, con su informe al lado." },
+      { "tipo": "informe", "titulo": "Vacunas", "texto": "Cuáles te has puesto y cuándo." },
+      { "tipo": "analitica", "titulo": "Medicación y suplementos", "texto": "Lo que tomas, con su dosis y su hora." },
+      { "tipo": "informe", "titulo": "Lo que apuntas cada día", "texto": "Energía, ánimo, sueño, tensión arterial o tu ciclo, en unos segundos." },
+      { "tipo": "reloj", "titulo": "Los datos de tu reloj", "texto": "Sueño, pulso y actividad, desde tu reloj o tu anillo." }
+    ]
+  },
+  "subir": {
+    "eyebrow": "Cómo se sube",
+    "titulo": "Haz una foto o sube el PDF.",
+    "puntos": [
+      "En tus análisis, la app extrae cada resultado y tú lo revisas antes de guardarlo.",
+      "Los informes se guardan tal cual, ordenados por fecha y por especialidad.",
+      "Las imágenes médicas se suben desde la carpeta o el archivo ZIP que te dio la clínica.",
+      "Si te haces un análisis con Kuova, los resultados llegan solos."
+    ]
+  },
+  "publico": {
+    "eyebrow": "Lo público, lo privado y lo tuyo",
+    "titulo": "La carpeta de salud de tu comunidad guarda lo público. Aquí lo juntas todo.",
+    "texto": "Lo que se hace en la sanidad pública lo ves en la carpeta de salud de tu comunidad autónoma. Lo de tu seguro privado, tu clínica o tu laboratorio queda fuera, y lo que mides tú también. En Kuova juntas las tres cosas en un mismo historial.",
+    "columnas": [
+      { "titulo": "Lo público", "texto": "Los análisis e informes de tu centro de salud y tu hospital, que descargas de la carpeta de salud de tu comunidad." },
+      { "titulo": "Lo privado", "texto": "Lo de tu seguro privado, tu clínica o el laboratorio al que fuiste por tu cuenta." },
+      { "titulo": "Lo tuyo", "texto": "Tu reloj, tu registro diario y lo que te pide tu dietista o tu entrenador." }
+    ]
+  },
+  "compartir": {
+    "eyebrow": "Compartir",
+    "titulo": "Tú eliges qué ve cada profesional.",
+    "texto": "Tus análisis, a tu dietista. Tus entrenos y tu sueño, a tu entrenador. Todo, a tu médico. Cada uno ve solo lo que le abres, y lo retiras cuando quieras.",
+    "enlace": "Kuova para profesionales"
+  },
+  "precio": {
+    "eyebrow": "Qué cuesta",
+    "titulo": "Empieza gratis.",
+    "texto": "Guardar tu historial y apuntar tu día a día no te cuesta nada para empezar. Los análisis de laboratorio y el trabajo con profesionales irán por suscripción, y te contaremos sus condiciones antes de que pagues nada."
+  },
+  "preguntas": {
+    "titulo": "Preguntas sobre tu historial",
+    "lista": [
+      {
+        "id": "donde-guardar",
+        "pregunta": "¿Dónde guardo mis informes médicos?",
+        "respuesta": "En tu historial de Kuova, junto a tus análisis y tus imágenes médicas: haz una foto o sube el PDF y queda ordenado por fecha. Así lo tienes a mano en el móvil y lo compartes con tu médico cuando haga falta."
+      },
+      {
+        "id": "seguro",
+        "pregunta": "¿Es seguro guardar mis informes en Kuova?",
+        "respuesta": "Tus datos se guardan en servidores de la Unión Europea, con acceso restringido. Solo los ve quien tú autorices, nunca los vendemos ni los usamos para publicidad, y puedes borrarlos cuando quieras. Lo detallamos en la [política de privacidad](/privacy)."
+      },
+      {
+        "id": "carpeta-salud",
+        "pregunta": "¿Qué diferencia hay con Mi Carpeta de Salud?",
+        "respuesta": "Mi Carpeta de Salud (y la carpeta de salud de cada comunidad) enseña lo que se ha hecho en la sanidad pública. Kuova se suma a ella: juntas lo público con lo privado (tu seguro privado, tu clínica, tu laboratorio) y con lo que mides tú, en un mismo historial que compartes con tus profesionales."
+      },
+      {
+        "id": "antiguos",
+        "pregunta": "¿Puedo subir análisis antiguos?",
+        "respuesta": "Sí, de cualquier fecha y de cualquier laboratorio. Cada análisis se ordena por su fecha, así que ves cómo ha cambiado cada valor a lo largo de los años."
+      },
+      {
+        "id": "quien-ve",
+        "pregunta": "¿Quién puede ver mi historial?",
+        "respuesta": "Solo tú. Si quieres, lo compartes con un profesional y eliges qué parte ve; puedes retirarlo cuando quieras."
+      }
+    ]
+  },
+  "lista": {
+    "titulo": "Empieza a guardar tu historial",
+    "texto": "Te avisamos en cuanto puedas subir tus análisis, informes e imágenes.",
+    "placeholder": "Tu email",
+    "boton": "Avisadme",
+    "enviando": "Enviando…",
+    "exito_titulo": "¡Ya estás en la lista!",
+    "exito_texto": "Te escribiremos en cuanto Kuova esté lista para ti.",
+    "error": "Algo ha fallado. Inténtalo de nuevo.",
+    "nota": "Solo novedades del lanzamiento, sin spam. Puedes darte de baja cuando quieras.",
+    "privacidad": "Privacidad"
+  }
+}

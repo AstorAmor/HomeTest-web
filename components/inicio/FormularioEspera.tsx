@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import textosNewsletter from "@/content/newsletter.json";
+import textosEspera from "@/content/espera.json";
 import type { Inicio } from "@/lib/content";
-import { NEWSLETTER } from "@/lib/launch";
+import { ESTRATEGIA_2027, NEWSLETTER } from "@/lib/launch";
 import { localePath, type Lang } from "@/lib/locale";
 import { datosDeLlegada, medir } from "@/lib/medicion";
 import { recordarNewsletter, yaApuntado } from "@/lib/newsletter-navegador";
@@ -16,7 +18,11 @@ type Estado = "idle" | "sending" | "done" | "error";
 // (lib/medicion.ts). Textos en content/inicio.json → "lista". Con la newsletter activa (lib/launch.ts),
 // una casilla aparte y sin marcar apunta también a Kuova Letter (doble confirmación por email); no
 // sale si este navegador ya se apuntó (lib/newsletter-navegador.ts).
-export default function FormularioEspera({ copy, lang }: { copy: Inicio["lista"]; lang: Lang }) {
+// Con ESTRATEGIA_2027 (lib/launch.ts): pregunta opcional «¿Qué te interesa?» (content/espera.json), la
+// página del formulario como `origen` y, al apuntarse, la página de gracias /lista-de-espera/gracias.
+export default function FormularioEspera({ copy, lang, origen = "portada" }: { copy: Inicio["lista"]; lang: Lang; origen?: string }) {
+  const router = useRouter();
+  const te = textosEspera[lang];
   const [estado, setEstado] = useState<Estado>("idle");
   const [newsletter, setNewsletter] = useState(false);
   const [apuntado, setApuntado] = useState(false);
@@ -32,8 +38,9 @@ export default function FormularioEspera({ copy, lang }: { copy: Inicio["lista"]
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.get("email"), website: form.get("website"), lang, ...datosDeLlegada() }),
+        body: JSON.stringify({ email: form.get("email"), website: form.get("website"), lang, origen, interes: form.get("interes") || undefined, ...datosDeLlegada() }),
       });
+      const datos = res.ok ? await res.json().catch(() => ({})) : {};
       setEstado(res.ok ? "done" : "error");
       medir(res.ok ? "registro_ok" : "registro_error", res.ok ? undefined : String(res.status));
       const quiere = NEWSLETTER && form.get("newsletter") === "si";
@@ -47,6 +54,7 @@ export default function FormularioEspera({ copy, lang }: { copy: Inicio["lista"]
           .then((r) => r.ok && recordarNewsletter("pendiente"))
           .catch(() => {});
       }
+      if (res.ok && ESTRATEGIA_2027) router.push(localePath(lang, `/lista-de-espera/gracias${datos.bienvenida ? "?correo=1" : ""}`));
     } catch {
       setEstado("error");
       medir("registro_error", "red");
@@ -86,6 +94,22 @@ export default function FormularioEspera({ copy, lang }: { copy: Inicio["lista"]
           {estado === "sending" ? copy.enviando : copy.boton}
         </button>
       </div>
+
+      {ESTRATEGIA_2027 && (
+        <fieldset className="mt-4 text-center">
+          <legend className="mx-auto text-xs text-on-accent/70">{te.interes_titulo}</legend>
+          <div className="mt-2 flex flex-wrap justify-center gap-2">
+            {te.intereses.map((o) => (
+              <label key={o.id} className="cursor-pointer">
+                <input type="radio" name="interes" value={o.id} className="peer sr-only" />
+                <span className="inline-flex rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-on-accent/80 transition-colors peer-checked:border-gold peer-checked:text-gold peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-gold">
+                  {o.texto}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
       {/* Trampa para bots: invisible para las personas; si llega rellena, no se guarda nada */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />

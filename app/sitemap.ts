@@ -5,7 +5,7 @@ import { privacyEn, privacyEs, termsEn, termsEs } from "@/content/legal";
 import raices from "@/content/raices.json";
 import { localePath } from "@/lib/i18n";
 import { esNumero, getArticles, hrefOf, type Coleccion } from "@/lib/knowledge";
-import { KNOWLEDGE, NEWSLETTER, PRELAUNCH } from "@/lib/launch";
+import { ESTRATEGIA_2027, KNOWLEDGE, NEWSLETTER, PRELAUNCH } from "@/lib/launch";
 import { SITE_URL } from "@/lib/seo";
 
 // Todas las páginas en los dos idiomas, cada una con su alternativa (hreflang). Las de la web
@@ -53,6 +53,17 @@ function section(coleccion: Coleccion, priority: number): MetadataRoute.Sitemap 
     ...published.map((a) => ({ url: `${SITE_URL}${hrefOf(coleccion, a.slug)}`, lastModified: dia(fechaDe(a)), priority })),
   ];
 }
+const ESTRATEGIA_PAGINAS = [
+  "/historial-de-salud",
+  "/imagenes-medicas",
+  "/profesionales",
+  "/profesionales/dietista-nutricionista",
+  "/profesionales/entrenador",
+  "/profesionales/medico",
+  "/profesionales/psicologo",
+  "/quienes-somos",
+];
+
 const knowledge = (): MetadataRoute.Sitemap => [
   ...section("guias", 0.8),
   // La página de Kuova Letter, solo en español y con la newsletter activa. Sin fecha: sus textos no
@@ -60,6 +71,8 @@ const knowledge = (): MetadataRoute.Sitemap => [
   ...(NEWSLETTER ? [{ url: `${SITE_URL}/newsletter`, priority: 0.5 }] : []),
   // «Conoce tus raíces», solo en español; su fecha, el «actualizado» de content/raices.json
   { url: `${SITE_URL}/conoce-tus-raices`, lastModified: dia(raices.actualizado), priority: 0.5 },
+  // Páginas de la estrategia 2027, solo en español y solo con el interruptor encendido (lib/launch.ts)
+  ...(ESTRATEGIA_2027 ? ESTRATEGIA_PAGINAS.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: dia("2026-11-27"), priority: 0.7 })) : []),
   // Con /conocimiento apagado, los números publicados de Kuova Letter siguen en la web (el email
   // enlaza a ellos: paginaVisible en lib/knowledge.ts), así que van sin el índice
   ...(KNOWLEDGE
