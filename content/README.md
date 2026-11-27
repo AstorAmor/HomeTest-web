@@ -48,6 +48,32 @@ Los textos viven en GitHub (repositorio `AstorAmor/HomeTest-web`). Cuando un cam
 - **Con GitHub Desktop**: abre el repositorio HomeTest-web, verás los archivos cambiados; escribe un resumen abajo a la izquierda → «Commit to master» → «Push origin».
 - **Ojo**: mientras esté activo el pre-lanzamiento (`lib/launch.ts`), kuovahealth.com solo enseña la página de pre-lanzamiento. Publicar textos de la portada completa **no la hace visible**: para eso hay que poner `NEXT_PUBLIC_PRELAUNCH=false` en Vercel y volver a publicar. Los cambios en `prelaunch.json`, en cambio, sí se ven en cuanto se publican.
 
+## Estrategia 2027: el interruptor `NEXT_PUBLIC_ESTRATEGIA_2027`
+
+La web nueva del encargo del 27/11/2026 (`Revisión integral 2026-11-27/01 Encargo web.md`, en el vault) está en el repositorio, pero apagada en kuovahealth.com hasta que Astor apruebe los textos. La decide `ESTRATEGIA_2027` en `lib/launch.ts`:
+
+- **Encenderla en kuovahealth.com:** Vercel → proyecto HomeTest-web → Settings → Environment Variables → `NEXT_PUBLIC_ESTRATEGIA_2027` = `true` (Production) y volver a publicar. Para apagarla, quitar la variable (o ponerla a `false`) y volver a publicar.
+- **En local** está encendida por defecto (`npm run dev`); con `NEXT_PUBLIC_ESTRATEGIA_2027=false` se ve la web de hoy. En `proyectos/.claude/launch.json`, la configuración «hometest-web-estrategia» (puerto 3003) la sirve encendida y sin pre-lanzamiento.
+- **Antes de encenderla:** aplicar en Supabase `supabase/pendiente/20261127120000_waitlist_interes_profesionales.sql` (sin ella la lista de espera guarda solo el email, sin origen, interés ni los datos del profesional); crear en Brevo la plantilla de bienvenida (`content/correo-bienvenida.md`) y poner su número en `BREVO_PLANTILLA_BIENVENIDA` (sin ella no se envía nada); y, si hay revisor médico confirmado, rellenarlo en `lib/autoria.ts`.
+
+Qué depende del interruptor (con él apagado, las páginas nuevas dan 404 y no salen en el sitemap):
+
+| Qué | Dónde |
+|---|---|
+| Portada nueva («Conócete mejor. Vive mejor.», Mide · Registra · Entiende · Actúa, un bloque por profesional) | `/`, `components/portada/Portada2027.tsx`, textos en `portada.json` (y `en/`) |
+| Historial de salud | `/historial-de-salud`, `historial.json` |
+| Imágenes médicas | `/imagenes-medicas`, `imagenes.json` |
+| Guía «Cómo abrir el CD de una resonancia» | `/abrir-cd-resonancia`; cualquier guía con `interruptor: estrategia-2027` en la cabecera se oculta con él apagado |
+| Profesionales y sus cuatro páginas | `/profesionales`, `/profesionales/{dietista-nutricionista,entrenador,medico,psicologo}`, `profesionales.json`; formulario «Solicitar acceso» |
+| Quiénes somos y la firma «Por Kuova Health» en guías y fichas | `/quienes-somos`, `quienes-somos.json`, `lib/autoria.ts` |
+| Lista de espera: «¿Qué te interesa?», página de gracias, formulario dentro de cada guía y ficha y un solo formulario al final de las guías | `components/inicio/FormularioEspera.tsx`, `/lista-de-espera/gracias`, `components/knowledge/FormularioArticulo.tsx`, `espera.json` |
+| Menú («Profesionales» en lugar de «Privacidad») y enlaces nuevos del pie | `app/layout.tsx`, `components/layout/Footer.tsx` |
+| Imagen en las tarjetas de `/aprende` y cabecera con imagen de las guías (sin foto, el motivo del rango) | `components/knowledge/MotivoRango.tsx`; la foto, en el campo `imagen` de cada guía (WebP, menos de 120 KB) |
+| Fichas: H1 igual al título SEO y gráfico del rango bajo el título | `app/biomarcadores/[slug]/page.tsx`, `components/knowledge/GraficoRango.tsx` |
+| Imagen propia al compartir cada guía, ficha, comparativa, página nueva y `/newsletter` | `/og/<dirección>`, `lib/og.ts` (en Windows, `next build` no dibuja estas imágenes por un fallo de next/og 14; en Vercel sí) |
+
+Lo que **no** depende del interruptor y sale con la siguiente publicación: los textos corregidos de la portada de hoy (sin «muy pronto», sin número de marcadores, sin muestra en casa), la definición nueva en `llms.txt` y en los datos para Google, el favicon, la regla de cifras en hemoglobina, ferritina, TSH, vitamina D y plaquetas, el JSON-LD completo de las fichas, el borrado de las páginas retiradas y de los vídeos sin uso, la región de Vercel en París (`vercel.json`) y la caché de vídeos e imágenes de la portada.
+
 ## Fotos y vídeos de la portada
 
 - Fotos: `public/images/inicio/`. Para cambiar una, copia la nueva con **otro nombre** (si reutilizas el nombre, el navegador puede seguir enseñando la antigua) y pon la nueva ruta en `imagen`.
