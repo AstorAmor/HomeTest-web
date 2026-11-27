@@ -37,15 +37,17 @@ export function GET() {
 
   const body = `# ${marca.nombre}
 
-> ${home.en_breve.parrafo}
+> ${marca.descripcion_corta}
 
-Spanish version: ${es.siteCopy.home.en_breve.parrafo}
+${home.en_breve.parrafo}
+
+Spanish version: ${es.siteCopy.marca.descripcion_corta} ${es.siteCopy.home.en_breve.parrafo}
 
 ## Key facts
 ${facts}
 
 ## Focus
-Preventive health and longevity (living more years in good health), based on lab tests, wearables and daily habits: diet, exercise, sleep and the menstrual cycle.
+Preventive health and longevity (living more years in good health). The way in is a personal health record: lab tests, medical reports, medical images (X-rays, MRI and CT scans, which Kuova stores, shows and lets you share; it does not measure or interpret them), watch data and a daily log, in one place. You understand your results, follow how they change and share what you choose with your doctor, dietitian-nutritionist, trainer or psychologist.
 
 ## Pages
 ${pages}

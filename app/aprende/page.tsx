@@ -6,19 +6,17 @@ import FormularioNewsletter from "@/components/newsletter/FormularioNewsletter";
 import copy from "@/content/aprende.json";
 import { getArticles, hrefOf, leadOf } from "@/lib/knowledge";
 import { NEWSLETTER } from "@/lib/launch";
-import { SITE_URL, tituloSeo } from "@/lib/seo";
+import { SITE_URL, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 // /aprende: el índice de todo lo que se puede leer en la web (guías, fichas de biomarcadores y
 // comparativas), el alta en la newsletter Kuova Letter y los temas que se aprenden dentro de la app.
 // Textos en content/aprende.json.
 
 export function generateMetadata(): Metadata {
-  return {
-    title: tituloSeo("Aprende: guías de salud preventiva, longevidad y análisis · Kuova Health"),
-    description:
-      "Guías con fuentes sobre salud preventiva, longevidad, edad biológica, análisis de sangre, ciclo, alimentación y ejercicio, y fichas de cada biomarcador.",
-    alternates: { canonical: "/aprende" },
-  };
+  const title = tituloSeo("Aprende: guías de salud preventiva, longevidad y análisis · Kuova Health");
+  const description =
+    "Guías con fuentes sobre salud preventiva, longevidad, edad biológica, análisis de sangre, ciclo, alimentación y ejercicio, y fichas de cada biomarcador.";
+  return { title, description, alternates: { canonical: "/aprende" }, ...tarjetaSocial(title, description, "/aprende") };
 }
 
 const tarjeta = "group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent/30";

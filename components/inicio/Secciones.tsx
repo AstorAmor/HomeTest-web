@@ -30,7 +30,7 @@ export function Intro({ copy }: { copy: Inicio["intro"] }) {
       <Container>
         <Reveal className="mx-auto max-w-4xl py-28 text-center sm:py-36">
           <h2 className="text-balance font-display text-4xl font-normal leading-[1.1] tracking-tight text-text sm:text-6xl">
-            {copy.titulo} <span className="italic text-accent-light">{copy.destacado}</span>
+            {copy.titulo} <span className="text-accent-light">{copy.destacado}</span>
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-text-muted sm:text-xl">{copy.texto}</p>
         </Reveal>

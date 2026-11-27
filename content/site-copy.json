@@ -1,7 +1,7 @@
 {
   "marca": {
     "nombre": "Kuova Health",
-    "descripcion_corta": "Salud preventiva y longevidad: tus análisis de laboratorio, tus wearables y tu día a día, en una sola app que te explica cada resultado y te propone un plan. España."
+    "descripcion_corta": "Kuova Health te ayuda a conocerte mejor: entiendes tus análisis y sigues tu evolución, con tus informes e imágenes médicas en un mismo historial que compartes con tus profesionales. España."
   },
   "nav": {
     "enlaces": [
@@ -18,6 +18,10 @@
         "href": "/#preguntas"
       },
       {
+        "label": "Biomarcadores",
+        "href": "/biomarcadores"
+      },
+      {
         "label": "Aprende",
         "href": "/aprende"
       }
@@ -27,7 +31,7 @@
   "seo": {
     "home": {
       "title": "Kuova Health · Salud preventiva y longevidad, con tus datos",
-      "description": "Salud preventiva y longevidad: tus análisis, tu reloj o tu anillo y tu día a día en una app que te explica cada resultado y te propone un plan. Pronto en España."
+      "description": "Conócete mejor: entiende tus análisis y sigue tu evolución, con tus informes e imágenes médicas en un mismo historial que compartes con tus profesionales."
     },
     "como_funciona": {
       "title": "Cómo funciona — Kuova Health",
@@ -88,11 +92,11 @@
     },
     "en_breve": {
       "titulo": "Kuova en pocas palabras",
-      "parrafo": "Kuova Health es una app de salud preventiva y longevidad con sede en Madrid. Une en un solo sitio tus análisis de sangre y orina hechos en laboratorio, los datos de tu reloj, tu anillo o tu pulsera y tu día a día (alimentación, ejercicio, sueño, ciclo menstrual y cómo te sientes); explica cada resultado con fuentes científicas y propone un plan concreto para mejorar, que se comprueba volviendo a medir. No diagnostica ni sustituye a tu médico: te ayuda a entender tu salud y a llegar a la consulta con más información.",
+      "parrafo": "Kuova Health es una plataforma de salud preventiva y longevidad con sede en Madrid. Te ayuda a conocerte mejor para vivir mejor: entiendes tus análisis, ves cómo evoluciona tu salud y qué efecto tiene lo que haces, y lo compartes con tus profesionales. Para eso reúne en un mismo historial tus análisis, tus informes e imágenes médicas (radiografías, resonancias y TAC), lo que mide tu reloj y lo que apuntas cada día. No diagnostica ni sustituye a tu médico: te ayuda a entender tu salud y a llegar a la consulta con más información.",
       "datos": [
         {
           "clave": "Qué es",
-          "valor": "Una membresía de salud preventiva"
+          "valor": "Un historial personal de salud con análisis de laboratorio"
         },
         {
           "clave": "Enfoque",
@@ -103,8 +107,8 @@
           "valor": "España, con sede en Madrid"
         },
         {
-          "clave": "Qué mide",
-          "valor": "Analíticas de sangre y orina en laboratorio, tus wearables y tu registro diario"
+          "clave": "Qué reúne",
+          "valor": "Análisis de sangre y orina, informes y altas, imágenes médicas (radiografías, resonancias y TAC), vacunas, medicación, los datos de tu reloj y tu registro diario"
         },
         {
           "clave": "Seguimiento diario",
@@ -115,8 +119,8 @@
           "valor": "Relojes, anillos y pulseras compatibles con Health Connect (Android); app para iPhone con Apple Salud, próximamente"
         },
         {
-          "clave": "Profesionales",
-          "valor": "Medicina, fisioterapia, nutrición, entrenamiento y matronas"
+          "clave": "Compartir",
+          "valor": "Tú decides qué ve cada profesional (médico, dietista-nutricionista, entrenador o psicólogo) y puedes retirarlo cuando quieras"
         },
         {
           "clave": "Privacidad",

@@ -180,8 +180,7 @@ export default function Regla({ regla: r, ficha }: { regla: DatosRegla; ficha: s
                 </p>
               )}
               <p className="mt-3 text-sm text-text/90">
-                En Kuova tus resultados se guardan en tu historial y ves cómo se mueven de un análisis a otro. Llega muy pronto a
-                España:{" "}
+                En Kuova tus resultados se guardan en tu historial y ves cómo se mueven de un análisis a otro. Si quieres saber cuándo puedes guardar el tuyo,{" "}
                 <a href="/#lista-de-espera" className="font-medium text-accent-light underline decoration-1 underline-offset-2 hover:text-accent">
                   apúntate a la lista de espera
                 </a>

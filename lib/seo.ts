@@ -3,9 +3,9 @@ import { getContent, type FaqItem, type SiteCopy } from "@/lib/content";
 import { getLang, localePath, type Lang } from "@/lib/i18n";
 import { PRELAUNCH } from "@/lib/launch";
 
-// Dirección pública de la web. Cuando haya dominio propio, se cambia en Vercel
-// (variable NEXT_PUBLIC_SITE_URL) y todo lo demás (canonical, sitemap, hreflang) la sigue.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://hometest-web.vercel.app").replace(/\/$/, "");
+// Dirección pública de la web (variable NEXT_PUBLIC_SITE_URL en Vercel); sin ella, kuovahealth.com.
+// Todo lo demás (canonical, sitemap, hreflang) la sigue.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kuovahealth.com").replace(/\/$/, "");
 
 type SeoKey = keyof SiteCopy["seo"];
 
@@ -24,6 +24,25 @@ export function tituloSeo(titulo: string): string {
 // La imagen se genera con scripts/make-og.py; si cambia, cambia también su nombre (OG_IMAGE): WhatsApp
 // y compañía guardan la vista previa por dirección y seguirían enseñando la antigua.
 const OG_IMAGE = `${SITE_URL}/images/kuova-og.jpg`;
+const OG_ALT = { es: "Kuova Health · Conócete mejor. Vive mejor.", en: "Kuova Health · Know more. Live better." } as const;
+
+// Tarjeta para compartir de una página en español sin versión inglesa (índices de /aprende,
+// /biomarcadores, /comparativas, páginas nuevas): su propio título, descripción y dirección, no los
+// de la portada (que es lo que heredan del layout si no la definen).
+export function tarjetaSocial(title: string, description: string, url: string, image = OG_IMAGE): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: {
+      type: "website",
+      siteName: "Kuova Health",
+      title,
+      description,
+      url,
+      locale: "es_ES",
+      images: [{ url: image, width: 1200, height: 630, alt: image === OG_IMAGE ? OG_ALT.es : title }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
+}
 
 export function pageMetadata(key: SeoKey, path: string): Metadata {
   const lang = getLang();
@@ -45,7 +64,7 @@ export function pageMetadata(key: SeoKey, path: string): Metadata {
       url,
       locale: lang === "en" ? "en_GB" : "es_ES",
       alternateLocale: lang === "en" ? "es_ES" : "en_GB",
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Kuova Health — Know more. Live better.", type: "image/jpeg" }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: OG_ALT[lang], type: "image/jpeg" }],
     },
     twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
   };
@@ -103,9 +122,9 @@ export function serviceJsonLd(lang: Lang) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: siteCopy.seo.home.title,
+    name: lang === "en" ? "Kuova Health · Personal health record" : "Kuova Health · Historial personal de salud",
     description: siteCopy.home.en_breve.parrafo,
-    serviceType: lang === "en" ? "Preventive health membership with biomarker testing" : "Membresía de salud preventiva con análisis de biomarcadores",
+    serviceType: lang === "en" ? "Personal health record with lab testing" : "Historial personal de salud con análisis de laboratorio",
     provider: { "@id": `${SITE_URL}/#organization` },
     areaServed: { "@type": "Country", name: "Spain" },
     url: `${SITE_URL}${localePath(lang, "/")}`,

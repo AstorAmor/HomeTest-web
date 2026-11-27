@@ -1,8 +1,8 @@
 {
   "_como_editar": "Textos de la portada completa (la que se verá en kuovahealth.com cuando se quite el pre-lanzamiento). Cambia solo lo que va entre comillas a la derecha de los dos puntos. Fotos en public/images/inicio y vídeos en public/videos/inicio. Las cifras de las animaciones son ejemplos ilustrativos. Si cambias algo de la portada (textos, fotos o vídeos), pon la fecha de ese día en «actualizado» (AAAA-MM-DD): es la que ve Google en el sitemap.",
-  "actualizado": "2026-10-27",
+  "actualizado": "2026-11-27",
   "hero": {
-    "eyebrow": "Salud preventiva · Muy pronto en España",
+    "eyebrow": "Salud preventiva y longevidad · España",
     "titulo": "Conócete mejor.",
     "titulo_2": "Vive mejor.",
     "subtitulo": "Cómo te sientes, lo que hace tu cuerpo cada día y lo que dicen tus análisis, por fin en un mismo sitio. Para que sepas cómo estás y qué hacer para estar mejor.",
@@ -188,13 +188,13 @@
       "id": "mide",
       "etiqueta": "Mide",
       "titulo": "Mide lo que no se ve",
-      "texto": "Una analítica completa de sangre y orina nos dice cómo estás realmente. Empiezas con una primera visita a un laboratorio cerca de ti y los resultados llegan directamente a tu app.",
+      "texto": "Una analítica completa de sangre y orina enseña lo que el reloj no ve. Empiezas con una primera visita a un laboratorio cerca de ti y los resultados llegan directamente a tu app.",
       "puntos": [
-        "Más de 100 marcadores, seleccionados según tus objetivos",
+        "Los marcadores que importan según tus objetivos",
         "Metabolismo, corazón, hormonas, nutrientes y mucho más",
         "¿Ya tienes analíticas? Súbelas en PDF o foto y tenlo todo en un solo sitio"
       ],
-      "proximamente": "Y, muy pronto, podrías tomar la muestra desde casa.",
+      "proximamente": "",
       "cta": "Quiero saber más",
       "imagen": "/images/inicio/laboratorio.jpg",
       "imagen_alt": "Mano con guante pipeteando una muestra en una placa en el laboratorio",
@@ -265,7 +265,7 @@
       "puntos": [
         "Acciones concretas, no consejos genéricos",
         "Pensadas para tus objetivos",
-        "Ves cómo podrían mejorar tus marcadores"
+        "Ves qué cambia en tu siguiente análisis"
       ],
       "cta": null,
       "imagen": "/images/inicio/press-banca.jpg",
@@ -585,7 +585,7 @@
       {
         "id": "donde",
         "pregunta": "¿Dónde me hago la analítica?",
-        "respuesta": "En un laboratorio cerca de ti. Estamos trabajando para que también puedas tomar la muestra desde casa: te avisaremos en cuanto esté disponible."
+        "respuesta": "En un laboratorio cerca de ti."
       },
       {
         "id": "marcadores",

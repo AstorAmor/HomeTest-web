@@ -925,7 +925,7 @@ export default function LaApp({ copy, lang }: { copy: Copy; lang: Lang }) {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{copy.eyebrow}</p>
             <h2 className="mt-4 font-display text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl">
               {copy.titulo}
-              <span className="block italic text-gold">{copy.titulo_2}</span>
+              <span className="block text-gold">{copy.titulo_2}</span>
             </h2>
             <p className="mt-5 max-w-lg text-lg text-on-accent/70">{copy.texto}</p>
           </div>

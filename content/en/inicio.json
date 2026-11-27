@@ -1,8 +1,8 @@
 {
   "_como_editar": "English version of content/inicio.json (same structure; the Spanish file is the main one). Numbers in the animations are illustrative examples. If you change anything on the home page (texts, photos or videos), set «actualizado» to that day (YYYY-MM-DD): it is the date Google sees in the sitemap.",
-  "actualizado": "2026-10-27",
+  "actualizado": "2026-11-27",
   "hero": {
-    "eyebrow": "Preventive health · Coming soon to Spain",
+    "eyebrow": "Preventive health and longevity · Spain",
     "titulo": "Know more.",
     "titulo_2": "Live better.",
     "subtitulo": "How you feel, what your body does every day and what your tests say, finally in one place. So you know where you stand and what to do next.",
@@ -188,13 +188,13 @@
       "id": "mide",
       "etiqueta": "Measure",
       "titulo": "Measure what you can't see",
-      "texto": "A complete blood and urine test tells us how you're really doing. You start with a first visit to a lab near you, and your results go straight to your app.",
+      "texto": "A complete blood and urine test shows what your watch can't see. You start with a first visit to a lab near you, and your results go straight to your app.",
       "puntos": [
-        "Over 100 markers, chosen around your goals",
+        "The markers that matter for your goals",
         "Metabolism, heart, hormones, nutrients and much more",
         "Already have lab results? Upload a PDF or photo and keep everything in one place"
       ],
-      "proximamente": "And soon, you could collect your sample from home.",
+      "proximamente": "",
       "cta": "Tell me more",
       "imagen": "/images/inicio/laboratorio.jpg",
       "imagen_alt": "Gloved hand pipetting a sample into a plate in the lab",
@@ -265,7 +265,7 @@
       "puntos": [
         "Concrete actions, not generic advice",
         "Designed around your goals",
-        "See how your markers could improve"
+        "You see what changes in your next test"
       ],
       "cta": null,
       "imagen": "/images/inicio/press-banca.jpg",
@@ -585,7 +585,7 @@
       {
         "id": "donde",
         "pregunta": "Where do I get tested?",
-        "respuesta": "At a lab near you. We're working on letting you collect your sample from home too: we'll let you know as soon as it's available."
+        "respuesta": "At a lab near you."
       },
       {
         "id": "marcadores",

@@ -1,7 +1,7 @@
 {
   "marca": {
     "nombre": "Kuova Health",
-    "descripcion_corta": "Preventive health and longevity: your lab tests, your wearables and your daily life, in one app that explains every result and suggests a plan. Spain."
+    "descripcion_corta": "Kuova Health helps you know yourself better: you understand your lab results and follow how you change, with your medical reports and images in one health record you share with your professionals. Spain."
   },
   "nav": {
     "enlaces": [
@@ -18,6 +18,10 @@
         "href": "/#preguntas"
       },
       {
+        "label": "Biomarkers",
+        "href": "/biomarcadores"
+      },
+      {
         "label": "Learn",
         "href": "/aprende"
       }
@@ -27,7 +31,7 @@
   "seo": {
     "home": {
       "title": "Kuova Health · Preventive health and longevity, with your data",
-      "description": "Preventive health and longevity: your blood tests, your watch or ring and your daily life in one app that explains every result and suggests a plan. Coming soon to Spain."
+      "description": "Know yourself better: understand your lab results and follow how you change, with your medical reports and images in one health record you share with your professionals."
     },
     "como_funciona": {
       "title": "How it works — Kuova Health",
@@ -88,11 +92,11 @@
     },
     "en_breve": {
       "titulo": "Kuova in a nutshell",
-      "parrafo": "Kuova Health is a preventive-health and longevity app based in Madrid, Spain. It brings together your lab blood and urine tests, the data from your watch, ring or band and your daily life (diet, exercise, sleep, menstrual cycle and how you feel); it explains every result with scientific sources and suggests a concrete plan to improve, checked by measuring again. It does not diagnose or replace your doctor: it helps you understand your health and arrive at your appointment better informed.",
+      "parrafo": "Kuova Health is a preventive health and longevity platform based in Madrid, Spain. It helps you know yourself better so you can live better: you understand your lab results, see how your health changes and what effect your habits have, and share it with your professionals. To do that it brings together in one health record your lab tests, your medical reports and images (X-rays, MRI and CT scans), what your watch measures and what you log each day. It does not diagnose or replace your doctor: it helps you understand your health and arrive at your appointment better informed.",
       "datos": [
         {
           "clave": "What it is",
-          "valor": "A preventive-health membership"
+          "valor": "A personal health record with lab testing"
         },
         {
           "clave": "Focus",
@@ -103,8 +107,8 @@
           "valor": "Spain, based in Madrid"
         },
         {
-          "clave": "What it measures",
-          "valor": "Lab blood and urine tests, your wearables and your daily log"
+          "clave": "What it brings together",
+          "valor": "Blood and urine tests, medical reports and discharge notes, medical images (X-rays, MRI and CT scans), vaccines, medication, your watch data and your daily log"
         },
         {
           "clave": "Daily tracking",
@@ -115,8 +119,8 @@
           "valor": "Watches, rings and bands that sync with Health Connect (Android); iPhone app with Apple Health coming soon"
         },
         {
-          "clave": "Professionals",
-          "valor": "Medicine, physiotherapy, nutrition, training and midwifery"
+          "clave": "Sharing",
+          "valor": "You decide what each professional sees (doctor, dietitian-nutritionist, trainer or psychologist) and can withdraw it at any time"
         },
         {
           "clave": "Privacy",
