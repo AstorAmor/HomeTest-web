@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ArticleLayout from "@/components/knowledge/ArticleLayout";
+import GraficoRango from "@/components/knowledge/GraficoRango";
 import Relacionados from "@/components/knowledge/Relacionados";
+import { ESTRATEGIA_2027 } from "@/lib/launch";
 import { revisadoPor } from "@/lib/autoria";
 import { faqsOf, getArticle, getArticles, guiasQueEnlazan, hrefOf, plain } from "@/lib/knowledge";
 import { SITE_URL, tituloSeo } from "@/lib/seo";
@@ -42,6 +44,7 @@ export default function BiomarcadorPage({ params }: { params: { slug: string } }
     <ArticleLayout
       article={a}
       formulario="ficha"
+      cabecera={ESTRATEGIA_2027 ? <GraficoRango regla={a.regla} /> : undefined}
       section={{ label: "Biomarcadores", href: "/biomarcadores" }}
       jsonLd={[
         {

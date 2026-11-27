@@ -10,7 +10,7 @@ fecha: 2026-10-21
 revisado: 2026-10-21
 lectura: 7 min
 estado: publicado
-imagen: /images/articulos/heces-y-orina/portada.jpg
+imagen: /images/articulos/heces-y-orina/portada.webp
 imagen_alt: Ilustración suave de un río que serpentea entre colinas redondeadas, en crema, verde y dorado
 ---
 

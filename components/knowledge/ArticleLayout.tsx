@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import ArticleBody from "./ArticleBody";
+import MotivoRango from "./MotivoRango";
 import JsonLd from "@/components/seo/JsonLd";
 import Container from "@/components/ui/Container";
 import { REVISOR } from "@/lib/autoria";
@@ -19,6 +20,8 @@ export default function ArticleLayout({
   section,
   jsonLd = [],
   formulario,
+  portada,
+  cabecera,
   children,
 }: {
   article: Article;
@@ -27,14 +30,34 @@ export default function ArticleLayout({
   jsonLd?: object[];
   // Lista de espera dentro del texto (solo guías y fichas, con ESTRATEGIA_2027): ArticleBody
   formulario?: "ficha" | "guia";
+  // Guías con ESTRATEGIA_2027 (encargo web, W9): cabecera con la imagen de fondo (o el motivo del
+  // rango mientras no la tengan) y una capa oscura que asegura el contraste del título
+  portada?: boolean;
+  // Algo más bajo el título (las fichas: su gráfico del rango)
+  cabecera?: ReactNode;
   children?: ReactNode;
 }) {
+  const foto = Boolean(portada && ESTRATEGIA_2027);
+  const c = foto
+    ? { ruta: "text-on-accent/75", seccion: "text-gold hover:text-on-accent", titulo: "text-on-accent", sub: "text-on-accent/85", firma: "text-on-accent/75", enlace: "text-on-accent decoration-on-accent/40" }
+    : { ruta: "text-text-muted", seccion: "text-accent-light hover:text-accent", titulo: "text-text", sub: "text-text-muted", firma: "text-text-muted", enlace: "text-text decoration-border" };
   return (
     <article lang="es" className="bg-bg">
       {jsonLd.map((d, i) => (
         <JsonLd key={i} data={d} />
       ))}
-      <header className="border-b border-border bg-bg-soft">
+      <header className={foto ? "relative isolate overflow-hidden bg-ink" : "border-b border-border bg-bg-soft"}>
+        {foto && (
+          <div className="absolute inset-0 -z-10">
+            {a.meta.imagen ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={a.meta.imagen} alt="" width={1600} height={900} fetchPriority="high" className="h-full w-full object-cover" />
+            ) : (
+              <MotivoRango id={a.slug} className="h-full w-full" />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/50" />
+          </div>
+        )}
         <Container>
           <div className="mx-auto max-w-[44rem] pb-12 pt-28 sm:pb-16 sm:pt-36">
             {a.estado === "borrador" && (
@@ -42,22 +65,22 @@ export default function ArticleLayout({
                 Borrador · pendiente de revisión · no se publica
               </p>
             )}
-            <nav aria-label="Ruta" className="text-sm text-text-muted">
-              <Link href={section.href} className="font-logo font-semibold uppercase tracking-[0.14em] text-accent-light hover:text-accent">
+            <nav aria-label="Ruta" className={`text-sm ${c.ruta}`}>
+              <Link href={section.href} className={`font-logo font-semibold uppercase tracking-[0.14em] ${c.seccion}`}>
                 {section.label}
               </Link>
-              {a.categoria && <span className="ml-2 text-text-muted">· {a.categoria}</span>}
+              {a.categoria && <span className="ml-2">· {a.categoria}</span>}
             </nav>
-            <h1 className="mt-4 text-balance font-display text-4xl font-medium leading-[1.08] tracking-tight text-text sm:text-[3.4rem]">
+            <h1 className={`mt-4 text-balance font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-[3.4rem] ${c.titulo}`}>
               {a.titulo}
             </h1>
-            {a.subtitulo && <p className="mt-5 text-balance text-lg leading-relaxed text-text-muted sm:text-xl">{a.subtitulo}</p>}
-            <p className="mt-6 text-sm text-text-muted">
+            {a.subtitulo && <p className={`mt-5 text-balance text-lg leading-relaxed sm:text-xl ${c.sub}`}>{a.subtitulo}</p>}
+            <p className={`mt-6 text-sm ${c.firma}`}>
               {ESTRATEGIA_2027 && (
                 // Firma (encargo web, W7): la organización, nunca el fundador; el revisor, solo si está confirmado (lib/autoria.ts)
                 <>
                   Por{" "}
-                  <Link href="/quienes-somos" className="font-medium text-text underline decoration-border underline-offset-4 hover:decoration-accent">
+                  <Link href="/quienes-somos" className={`font-medium underline underline-offset-4 hover:decoration-gold ${c.enlace}`}>
                     Kuova Health
                   </Link>
                   {REVISOR && <> · Revisión médica: {REVISOR.nombre}, {REVISOR.cargo}</>} ·{" "}
@@ -66,12 +89,13 @@ export default function ArticleLayout({
               {a.revisado ? <>Revisado el {longDate(a.revisado)} con sus fuentes</> : longDate(a.fecha)}
               {a.lectura && <> · {a.lectura} de lectura</>}
             </p>
+            {cabecera}
           </div>
         </Container>
       </header>
       <Container>
         <div className="mx-auto max-w-[44rem] pb-16 pt-6 sm:pb-20">
-          {a.meta.imagen && (
+          {a.meta.imagen && !foto && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={a.meta.imagen} alt={a.meta.imagen_alt ?? ""} className="mb-4 mt-4 aspect-[16/9] w-full rounded-2xl object-cover sm:mt-8" />
           )}

@@ -5,7 +5,8 @@ import JsonLd from "@/components/seo/JsonLd";
 import FormularioNewsletter from "@/components/newsletter/FormularioNewsletter";
 import copy from "@/content/aprende.json";
 import { getArticles, hrefOf, leadOf } from "@/lib/knowledge";
-import { NEWSLETTER } from "@/lib/launch";
+import MotivoRango from "@/components/knowledge/MotivoRango";
+import { ESTRATEGIA_2027, NEWSLETTER } from "@/lib/launch";
 import { SITE_URL, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 // /aprende: el índice de todo lo que se puede leer en la web (guías, fichas de biomarcadores y
@@ -75,9 +76,22 @@ export default function Aprende() {
             <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {guias.map((a) => (
                 <li key={a.slug}>
-                  <Link href={hrefOf("guias", a.slug)} className={tarjeta}>
+                  <Link href={hrefOf("guias", a.slug)} className={ESTRATEGIA_2027 ? `${tarjeta} overflow-hidden !p-0` : tarjeta}>
+                    {/* Estrategia 2027 (encargo web, W9): imagen 16:9 arriba y el texto debajo, nunca encima */}
+                    {ESTRATEGIA_2027 && (
+                      <span className="block aspect-[16/9] overflow-hidden border-b border-border bg-bg-soft">
+                        {a.meta.imagen ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={a.meta.imagen} alt="" width={640} height={360} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                        ) : (
+                          <MotivoRango id={a.slug} className="h-full w-full" />
+                        )}
+                      </span>
+                    )}
+                    <span className={ESTRATEGIA_2027 ? "flex flex-1 flex-col p-6" : "contents"}>
                     <span className="font-display text-xl leading-snug text-text group-hover:text-accent">{a.titulo}</span>
                     <span className="mt-2 line-clamp-3 text-sm text-text-muted">{leadOf(a)}</span>
+                    </span>
                   </Link>
                 </li>
               ))}

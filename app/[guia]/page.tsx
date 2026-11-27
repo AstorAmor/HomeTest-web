@@ -63,6 +63,7 @@ export default function GuiaPage({ params }: { params: { guia: string } }) {
     <ArticleLayout
       article={a}
       formulario="guia"
+      portada
       section={{ label: "Guías", href: "/aprende" }}
       jsonLd={[
         {
