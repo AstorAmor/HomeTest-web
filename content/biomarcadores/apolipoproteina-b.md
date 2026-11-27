@@ -1,13 +1,13 @@
 ---
 titulo: Apolipoproteína B (ApoB)
 subtitulo: Cuenta las partículas que pueden dañar tus arterias, no solo el colesterol que llevan.
-descripcion: Apolipoproteína B (ApoB): qué mide, por qué afina el riesgo cardiovascular cuando el LDL engaña, objetivos de las guías europeas ESC/EAS por nivel de riesgo y cómo prepararte.
+descripcion: Apolipoproteína B (ApoB): qué mide, por qué afina el riesgo cardiovascular cuando el LDL engaña y objetivos de las guías europeas según tu riesgo.
 titulo_seo: ApoB (apolipoproteína B): qué es y valores recomendados · Kuova Health
 otros_nombres: ApoB, Apo B, apolipoproteína B-100
 categoria: Corazón y lípidos
 orden: 13
 fecha: 2026-10-19
-revisado: 2026-10-19
+revisado: 2026-10-28
 lectura: 3 min
 estado: publicado
 ---
@@ -47,6 +47,10 @@ Muchas veces no: hay que pedirla. Es un análisis de sangre sencillo y estandari
 ### Tengo el LDL bien y la ApoB alta, ¿qué hago?
 
 Coméntalo con tu médico. Es la situación en la que la ApoB aporta información nueva: puede indicar muchas partículas pequeñas, algo frecuente con triglicéridos altos o resistencia a la insulina[^1].
+
+### ¿Qué es mejor, la ApoB o el LDL?
+
+El [LDL](/biomarcadores/colesterol-ldl) sigue siendo el análisis principal de las guías. La ApoB lo afina cuando pueden no coincidir, en aproximadamente una de cada cinco personas, y si el laboratorio la ofrece puede usarse en su lugar[^1]. Lo explicamos en la guía de [lipoproteínas](/lipoproteinas), con el [colesterol no-HDL](/biomarcadores/colesterol-no-hdl), que mide algo parecido sin análisis extra.
 
 *Contenido informativo. No sustituye la valoración de un profesional sanitario.*
 

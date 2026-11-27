@@ -78,17 +78,20 @@ Muchos analizadores imprimen las siglas en inglés aunque el informe esté en es
 
 ### Lípidos: colesterol y triglicéridos
 
+Qué es cada lipoproteína, cuáles dañan las arterias y qué incluye un perfil lipídico completo lo contamos en la guía de [lipoproteínas](/lipoproteinas).
+
 | En tu informe | En inglés | Qué mide |
 |---|---|---|
-| Colesterol total (CT) | TC, CHOL | Todo el colesterol de la sangre, sumando el que va en las LDL, en las HDL y en el resto de lipoproteínas. Por sí solo dice poco: importa cómo se reparte. |
+| [Colesterol total (CT)](/biomarcadores/colesterol-total) | TC, CHOL | Todo el colesterol de la sangre, sumando el que va en las LDL, en las HDL y en el resto de lipoproteínas. Por sí solo dice poco: importa cómo se reparte. |
 | [Colesterol HDL (c-HDL)](/biomarcadores/colesterol-hdl) | HDL-C | El colesterol que va en las lipoproteínas de alta densidad, que se llevan colesterol de los tejidos hacia el hígado. De ahí lo de «colesterol bueno», aunque tenerlo muy alto no protege más. |
 | [Colesterol LDL (c-LDL)](/biomarcadores/colesterol-ldl) | LDL-C | El colesterol que va en las LDL, las lipoproteínas que pueden dejarlo en la pared de las arterias. Es el objetivo principal de las guías para bajar el riesgo cardiovascular. |
-| Colesterol no-HDL | non-HDL-C | Todo el colesterol menos el HDL, es decir, el de todas las lipoproteínas que pueden dañar las arterias. Resulta útil sobre todo cuando los triglicéridos están altos. |
-| Colesterol VLDL | VLDL-C | El colesterol de las lipoproteínas que fabrica el hígado para repartir los triglicéridos. Muchas veces no se mide, sino que se calcula a partir de los triglicéridos. |
+| [Colesterol no-HDL](/biomarcadores/colesterol-no-hdl) | non-HDL-C | Todo el colesterol menos el HDL, es decir, el de todas las lipoproteínas que pueden dañar las arterias. Resulta útil sobre todo cuando los triglicéridos están altos. |
+| [Colesterol VLDL](/biomarcadores/colesterol-vldl) | VLDL-C | El colesterol de las lipoproteínas que fabrica el hígado para repartir los triglicéridos. Muchas veces no se mide, sino que se calcula a partir de los triglicéridos. |
+| [Colesterol remanente](/biomarcadores/colesterol-remanente) | RC, remnant | El colesterol de las lipoproteínas ricas en triglicéridos y de sus restos: el total menos el LDL y el HDL. Con un LDL calculado, suele coincidir con el VLDL. |
 | [Triglicéridos (TG)](/biomarcadores/trigliceridos) | TG, TRIG | La grasa que circula en la sangre y que el cuerpo usa como reserva de energía. Suben después de comer y con el alcohol, así que conviene saber si el análisis era en ayunas. |
 | [Apolipoproteína B](/biomarcadores/apolipoproteina-b) | ApoB | La proteína que lleva cada partícula capaz de dañar las arterias, una por partícula. Por eso dice cuántas partículas hay, algo que puede afinar el riesgo más allá del colesterol. |
 | [Lipoproteína(a)](/biomarcadores/lipoproteina-a) | Lp(a) | Una lipoproteína parecida a la LDL cuya cifra depende casi solo de lo que heredas. Apenas cambia con la dieta o el ejercicio, y las guías europeas aconsejan medirla al menos una vez en la vida. |
-| Índice aterogénico | TC/HDL ratio | El colesterol total dividido entre el HDL. Resume en una cifra cómo se reparte el colesterol, aunque las guías europeas se fijan más en el LDL y el no-HDL. |
+| [Índice aterogénico](/biomarcadores/indice-aterogenico) | TC/HDL ratio | El colesterol total dividido entre el HDL. Resume en una cifra cómo se reparte el colesterol, aunque las guías europeas se fijan más en el LDL y el no-HDL. |
 
 ### Hierro y vitaminas
 

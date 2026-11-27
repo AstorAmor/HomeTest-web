@@ -161,6 +161,17 @@ regla:
 - `mirar`: qué conviene mirar a la vez (sale con el resultado). `ejemplo`: la cifra de muestra del campo.
 - Donde el objetivo depende del riesgo, del sexo o de la edad (LDL, ApoB, ferritina, filtrado), la regla no pinta un único «normal»: dice la condición en cada tramo.
 
+### Rangos por grupo (barras)
+
+Para comparar rangos de dos grupos (por ejemplo, mujeres y hombres), escribe `[[rangos]]` en la línea justo encima de una tabla normal, sin línea en blanco entre medias. La primera columna es la prueba; las siguientes, un rango por grupo («12,0 a 15,0 g/dL», «Más de 1,2 mmol/L» o «Menos de 5 mmol/L»), y si la última columna se llama «Nota», su texto sale en pequeño debajo de las barras de esa fila. Cada fila lleva una barra por grupo, con una escala común para ver cómo se solapan. Si una celda no se entiende como rango, su barra no se pinta y el texto sigue. Ejemplo en la guía `interpretar-analisis-de-sangre.md`:
+
+```
+[[rangos]]
+| Prueba | Mujeres | Hombres | Nota |
+|---|---|---|---|
+| [Hemoglobina](/biomarcadores/hemoglobina) | 12,0 a 15,0 g/dL | 13,0 a 17,0 g/dL | En el embarazo…[^12] |
+```
+
 Reglas para estas páginas:
 - **Cada cifra con su fuente** (`[^n]`): guías clínicas (ESC/EAS, ADA, NICE, OMS…), organismos oficiales (NIH, NHS, MedlinePlus) o artículos de PubMed. Nada de cifras sin cita.
 - **No decir** que las ha revisado un médico mientras no sea verdad (brief de marca), ni prometer diagnosticar, curar o prevenir. «Salud preventiva» y «longevidad» sí (son el enfoque de Kuova); «antienvejecimiento» no. Kuova ayuda a medir, entender y seguir; nunca «alarga la vida».

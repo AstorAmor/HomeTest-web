@@ -20,7 +20,7 @@ Un análisis de sangre completo no es una lista fija. Suele incluir un hemograma
 |---|---|---|
 | Hemograma | Las células de la sangre | [Hemoglobina](/biomarcadores/hemoglobina), [hematocrito](/biomarcadores/hematocrito), hematíes, [volumen corpuscular medio (VCM)](/biomarcadores/vcm), [HCM y CHCM](/biomarcadores/hcm-chcm), [RDW](/biomarcadores/rdw), [leucocitos](/biomarcadores/leucocitos) y [plaquetas](/biomarcadores/plaquetas)[^1] |
 | Bioquímica | El azúcar, el riñón, el hígado y las sales | [Glucosa](/biomarcadores/glucosa), creatinina, urea, sodio, potasio, transaminasas, fosfatasa alcalina, bilirrubina y albúmina[^2] |
-| Perfil lipídico | Las grasas de la sangre | Colesterol total, [LDL](/biomarcadores/colesterol-ldl), [HDL](/biomarcadores/colesterol-hdl) y [triglicéridos](/biomarcadores/trigliceridos)[^3] |
+| Perfil lipídico | Las grasas de la sangre | [Colesterol total](/biomarcadores/colesterol-total), [LDL](/biomarcadores/colesterol-ldl), [HDL](/biomarcadores/colesterol-hdl) y [triglicéridos](/biomarcadores/trigliceridos)[^3]; qué es cada uno, en la guía de [lipoproteínas](/lipoproteinas) |
 
 ## Qué se puede añadir según tus objetivos
 
