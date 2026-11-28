@@ -10,6 +10,8 @@ fecha: 2026-10-20
 revisado: 2026-10-20
 lectura: 7 min
 estado: publicado
+imagen: /images/articulos/longevidad/portada.webp
+imagen_alt: Lago de montaña al amanecer, con niebla y piedras en la orilla
 ---
 
 La longevidad no es solo vivir más años: es vivir más años con salud. La genética explica una parte pequeña de cuánto vivimos[^1]; la mayor parte depende de cosas que se pueden medir y cambiar, como la forma física, la fuerza, el sueño, la tensión arterial, el colesterol y el azúcar en sangre[^2][^3]. Medirlas de vez en cuando y seguir su tendencia es la forma más sensata de saber si vas en buena dirección.

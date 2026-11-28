@@ -10,6 +10,8 @@ fecha: 2026-10-20
 revisado: 2026-10-20
 lectura: 6 min
 estado: publicado
+imagen: /images/articulos/ciclo-menstrual/portada.webp
+imagen_alt: Rama de almendro en flor a contraluz
 ---
 
 El ciclo menstrual es uno de los mejores indicadores de cómo está tu cuerpo: los ginecólogos lo describen como un signo vital, igual que el pulso o la tensión[^1]. Apuntar cuándo empieza cada regla, cuánto dura y cómo te sientes en cada fase te permite saber qué es normal para ti, predecir tu próxima regla y tus días fértiles, y notar a tiempo los cambios que vale la pena comentar con un profesional.

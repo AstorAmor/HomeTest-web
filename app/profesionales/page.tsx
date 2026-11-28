@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/landing/Reveal";
 import { Bloque, Cabecera, etiqueta, jsonLdPagina } from "@/components/estrategia/Pagina";
-import { PanelAgenda, PanelDieta, PanelEntreno } from "@/components/estrategia/PanelesPortal";
+import { PanelAgenda, PanelDieta, PanelEntreno, PanelVideollamada } from "@/components/estrategia/PanelesPortal";
 import Solicitar from "@/components/estrategia/Solicitar";
 import Container from "@/components/ui/Container";
 import c from "@/content/profesionales.json";
@@ -16,7 +16,7 @@ import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 // entrenador, médico, psicólogo. Solo funciones en estado A del Anexo C (4.2): nada de videoconsulta,
 // cobros, facturas, recetas, IA, precios ni cifras de comisión. Detrás de ESTRATEGIA_2027 (lib/launch.ts).
 // Textos en content/profesionales.json. Desde el 28/11, por especialidad (sin género) y con el portal por
-// dentro: agenda, entrenamiento y menú (components/estrategia/PanelesPortal.tsx).
+// dentro: agenda, videollamada, entrenamiento y menú (components/estrategia/PanelesPortal.tsx).
 
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
@@ -73,14 +73,17 @@ export default function Profesionales() {
             <p className={etiqueta}>{c.portal.eyebrow}</p>
             <h2 className="mt-3 font-display text-3xl font-normal tracking-tight text-text sm:text-5xl">{c.portal.titulo}</h2>
           </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
             <Reveal>
               <PanelAgenda />
             </Reveal>
             <Reveal delay={80}>
-              <PanelEntreno />
+              <PanelVideollamada />
             </Reveal>
             <Reveal delay={160}>
+              <PanelEntreno />
+            </Reveal>
+            <Reveal delay={240}>
               <PanelDieta />
             </Reveal>
           </div>

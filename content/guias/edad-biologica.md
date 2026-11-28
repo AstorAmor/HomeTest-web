@@ -10,6 +10,8 @@ fecha: 2026-10-20
 revisado: 2026-10-20
 lectura: 7 min
 estado: publicado
+imagen: /images/articulos/edad-biologica/portada.webp
+imagen_alt: Agujero en el hielo de un lago helado con sol bajo de invierno
 ---
 
 La edad biológica es una estimación de cómo funciona tu cuerpo comparado con lo esperable para tu edad. Se calcula con marcadores medibles: una analítica de sangre, como PhenoAge, que combina nueve marcadores con tu edad[^1][^2]; la metilación del ADN (los relojes epigenéticos)[^3]; o los datos de tu reloj o tu anillo, como la WHOOP Age o la edad cardiovascular de Oura. Las de los wearables miden sobre todo tu forma física, tu corazón y tus hábitos; una analítica completa ve también lo que pasa por dentro, y por eso da la estimación más completa. Todas sirven para ver tendencias, pero ninguna está validada todavía como prueba clínica[^4].

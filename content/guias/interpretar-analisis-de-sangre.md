@@ -10,6 +10,8 @@ fecha: 2026-10-28
 revisado: 2026-10-28
 lectura: 15 min
 estado: publicado
+imagen: /images/articulos/interpretar-analisis-de-sangre/portada.webp
+imagen_alt: Puntas de pipeta sobre una placa de laboratorio con muchos pocillos
 ---
 
 Para interpretar un análisis de sangre, compara cada resultado con el intervalo de referencia que trae tu propio informe, fíjate en las unidades y, sobre todo, en cómo ha cambiado respecto a tus análisis anteriores. Un valor ligeramente fuera de rango es frecuente en personas sanas: el intervalo deja fuera a 1 de cada 20[^1]. Abajo tienes qué significa cada sigla, con enlace a su ficha, y cuándo merece la pena consultar.

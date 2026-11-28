@@ -10,6 +10,8 @@ fecha: 2026-10-28
 revisado: 2026-10-28
 lectura: 10 min
 estado: publicado
+imagen: /images/articulos/lipoproteinas/portada.webp
+imagen_alt: Fonendoscopio dorado sobre una mesa blanca
 ---
 
 Las lipoproteínas son las partículas que transportan el colesterol y los triglicéridos por la sangre, porque las grasas no se disuelven en ella. Hay seis principales: quilomicrones, VLDL, IDL, LDL, HDL y lipoproteína(a)[^1]. Todas menos la HDL llevan una proteína, la apolipoproteína B (ApoB), y son las que pueden quedarse en la pared de las arterias: por eso se llaman aterogénicas[^1]. En un perfil lipídico se mira sobre todo el colesterol LDL; el consenso español de 2023 añade el colesterol no-HDL y medir la Lp(a) una vez en la vida[^2].

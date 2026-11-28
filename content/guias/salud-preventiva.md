@@ -10,6 +10,8 @@ fecha: 2026-10-20
 revisado: 2026-10-28
 lectura: 6 min
 estado: publicado
+imagen: /images/articulos/salud-preventiva/portada.webp
+imagen_alt: Esterilla de yoga verde enrollada sobre un suelo de madera con sombras de persiana
 ---
 
 La salud preventiva consiste en vigilar tu salud cuando todavía estás bien, para conocer a tiempo los factores de riesgo que se pueden cambiar. En adultos sanos, las guías españolas de atención primaria recomiendan sobre todo tomarse la tensión arterial, medir el colesterol, calcular el riesgo cardiovascular a partir de los 40 años y participar en los cribados de cáncer que ofrece la sanidad pública[^1][^2]. Y, una vez medido, ver cómo evolucionan tus valores con el tiempo dice más que un resultado aislado[^3].

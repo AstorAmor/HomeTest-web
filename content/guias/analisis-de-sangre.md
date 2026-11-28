@@ -10,6 +10,8 @@ fecha: 2026-10-20
 revisado: 2026-10-28
 lectura: 5 min
 estado: publicado
+imagen: /images/articulos/analisis-de-sangre/portada.webp
+imagen_alt: Tubos de análisis de sangre con tapones de colores en una gradilla, junto a una centrífuga
 ---
 
 Un análisis de sangre completo no es una lista fija. Suele incluir un hemograma (glóbulos rojos, glóbulos blancos y plaquetas), una bioquímica (glucosa, riñón, hígado y sales) y el perfil de colesterol, y a partir de ahí se añaden marcadores según tu edad, tus objetivos y tus antecedentes[^1][^2]. Para leerlo, compara cada valor con el rango de tu laboratorio y, sobre todo, con tus resultados anteriores; qué significa cada sigla lo explicamos en [cómo interpretar un análisis de sangre](/interpretar-analisis-de-sangre).

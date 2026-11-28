@@ -10,6 +10,8 @@ fecha: 2026-10-20
 revisado: 2026-10-20
 lectura: 5 min
 estado: publicado
+imagen: /images/articulos/ejercicio/portada.webp
+imagen_alt: Barra olímpica con discos sobre una plataforma de madera en un gimnasio
 ---
 
 Para la salud a largo plazo, lo que más cuenta es moverse a menudo, entrenar la fuerza al menos dos días a la semana y mejorar tu forma física cardiorrespiratoria[^1]. Registrar lo que haces y seguir unas pocas señales (pasos, VO2 máx, frecuencia cardiaca en reposo, sueño y cargas) te dice si progresas. Y algunos análisis de sangre ayudan a entrenar mejor y a recuperarte.

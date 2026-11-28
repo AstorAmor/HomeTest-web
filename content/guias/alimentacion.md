@@ -10,6 +10,8 @@ fecha: 2026-10-20
 revisado: 2026-10-20
 lectura: 5 min
 estado: publicado
+imagen: /images/articulos/alimentacion/portada.webp
+imagen_alt: Plato de salmón a la plancha, aguacate, lentejas y espinacas sobre una mesa de madera
 ---
 
 Lo que comes se nota en tus análisis: el colesterol, los triglicéridos, la glucosa y las reservas de hierro y de vitaminas responden a la dieta[^1]. Apuntar lo que comes, aunque sea de forma sencilla, se asocia de manera constante con mejores resultados cuando alguien quiere cambiar su alimentación[^2]. Y volver a medir al cabo de un tiempo es la única forma de saber si ese cambio te está funcionando a ti.

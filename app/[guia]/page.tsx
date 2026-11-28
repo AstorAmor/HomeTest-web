@@ -24,7 +24,8 @@ export function generateMetadata({ params }: { params: { guia: string } }): Meta
   if (!a) return {};
   const url = hrefOf("guias", a.slug);
   // Con ESTRATEGIA_2027, su imagen propia (encargo web, W10: lib/og.ts)
-  const image = imagenOg(url)?.url ?? `${SITE_URL}${a.meta.imagen ?? "/images/kuova-og.jpg"}`;
+  // Las fotos de portada (campo «imagen») son de la estrategia 2027: sin el interruptor, la imagen de siempre
+  const image = imagenOg(url)?.url ?? `${SITE_URL}${(ESTRATEGIA_2027 && a.meta.imagen) || "/images/kuova-og.jpg"}`;
   return {
     title: tituloSeo(a.meta.titulo_seo ?? `${a.titulo} · Kuova Health`),
     description: a.descripcion,
@@ -76,7 +77,7 @@ export default function GuiaPage({ params }: { params: { guia: string } }) {
           description: a.descripcion,
           inLanguage: "es",
           url,
-          ...(a.meta.imagen ? { image: `${SITE_URL}${a.meta.imagen}` } : {}),
+          ...(ESTRATEGIA_2027 && a.meta.imagen ? { image: `${SITE_URL}${a.meta.imagen}` } : {}),
           datePublished: a.fecha,
           dateModified: a.revisado ?? a.fecha,
           lastReviewed: a.revisado ?? a.fecha,

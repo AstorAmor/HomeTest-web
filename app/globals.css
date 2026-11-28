@@ -494,7 +494,7 @@ html:has(.prelaunch-home) body {
   animation: orbita-giro var(--orbita-vuelta, 180s) linear infinite;
 }
 .orbita-lenta {
-  --orbita-vuelta: 150s;
+  --orbita-vuelta: 110s;
 }
 .orbita-mas-lenta {
   --orbita-vuelta: 220s;
@@ -502,13 +502,65 @@ html:has(.prelaunch-home) body {
 .orbita-contra {
   animation-direction: reverse;
 }
+.orbita-media {
+  --orbita-vuelta: 70s;
+}
+.orbita-rapida {
+  --orbita-vuelta: 14s;
+}
+/* En el móvil las píldoras de la órbita no dan la vuelta (girando se pisaban): se mecen 4° a cada lado,
+   que no basta para que se toquen. El destello y los puntos siguen girando. */
+@media (max-width: 639px) {
+  .orbita-movil-quieta {
+    animation: orbita-vaiven 9s ease-in-out infinite alternate;
+  }
+  .orbita-contra.orbita-movil-quieta {
+    animation-direction: alternate-reverse;
+  }
+}
+@keyframes orbita-vaiven {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+/* Cada píldora flota un poco, a destiempo de las demás */
+.orbita-flota {
+  animation: orbita-flota 4.5s ease-in-out infinite alternate;
+}
+@keyframes orbita-flota {
+  from {
+    transform: translateY(-2px);
+  }
+  to {
+    transform: translateY(2px);
+  }
+}
+/* El latido alrededor de la marca: un aro que crece y se apaga, muy despacio */
+.orbita-latido {
+  animation: orbita-latido 6s ease-out infinite;
+}
+@keyframes orbita-latido {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
 @keyframes orbita-giro {
   to {
     transform: rotate(360deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .orbita {
+  .orbita,
+  .orbita-latido,
+  .orbita-flota {
     animation: none;
   }
 }

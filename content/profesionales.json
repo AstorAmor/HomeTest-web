@@ -1,5 +1,5 @@
 {
-  "_como_editar": "Páginas /profesionales y /profesionales/<rol> (estrategia 2027). Solo con NEXT_PUBLIC_ESTRATEGIA_2027 encendido (content/README.md). No escribir: precios, cifras de comisión, «0 %», videoconsulta, cobros, facturas, recetas ni ninguna función bloqueada en el portal (Anexo C, apartado 4.2). Primero dietistas-nutricionistas y entrenadores; el médico, sobrio. Especialidades en vez de profesiones (Medicina, Nutrición, Preparación física, Psicología), sin género (Astor, 28/11). El portal por dentro: agenda, entrenamientos y dietas; la videollamada no se enseña (bloqueada en el encargo web).",
+  "_como_editar": "Páginas /profesionales y /profesionales/<rol> (estrategia 2027). Solo con NEXT_PUBLIC_ESTRATEGIA_2027 encendido (content/README.md). No escribir: precios, cifras de comisión, «0 %», cobros, facturas, recetas ni ninguna función bloqueada en el portal (Anexo C, apartado 4.2). Primero dietistas-nutricionistas y entrenadores; el médico, sobrio. Especialidades en vez de profesiones (Medicina, Nutrición, Preparación física, Psicología), sin género (Astor, 28/11). El portal por dentro: agenda, videollamada, entrenamientos y dietas (la videollamada, desde el 28/11 por decisión de Astor, aunque el encargo web la daba por bloqueada; sin cobros).",
   "actualizado": "2026-11-28",
   "titulo_seo": "Kuova para profesionales: tus pacientes, con su historial ordenado",
   "descripcion": "Para dietistas-nutricionistas, entrenadores, médicos y psicólogos: tus pacientes comparten contigo sus análisis, su evolución y lo que miden, y tú les devuelves un plan.",
@@ -309,9 +309,24 @@
           "hora": "12:30",
           "paciente": "Marta G.",
           "tipo": "Seguimiento del plan"
+        },
+        {
+          "hora": "16:00",
+          "paciente": "Pablo S.",
+          "tipo": "Videollamada de seguimiento"
         }
       ],
       "solicitud": "1 solicitud nueva"
+    },
+    "videollamada": {
+      "titulo": "Videollamada",
+      "estado": "En curso",
+      "duracion": "18:42",
+      "paciente": "Laura M.",
+      "iniciales": "LM",
+      "tu": "Tú",
+      "compartido_titulo": "Compartido en la llamada",
+      "compartido": "Analítica de octubre"
     },
     "entreno": {
       "titulo": "Entrenamiento",
