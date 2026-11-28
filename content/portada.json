@@ -1,6 +1,6 @@
 {
   "_como_editar": "Portada nueva (estrategia 2027, revisión integral del 27/11/2026). Solo se ve con el interruptor NEXT_PUBLIC_ESTRATEGIA_2027 encendido (ver content/README.md); mientras tanto kuovahealth.com sigue con content/inicio.json. Cambia solo lo que va entre comillas a la derecha de los dos puntos. Los paneles son ilustraciones con datos de ejemplo, no capturas de la app.",
-  "actualizado": "2026-11-27",
+  "actualizado": "2026-11-28",
   "seo": {
     "title": "Kuova Health · Tu historial de salud, para conocerte mejor",
     "description": "Conócete mejor: entiende tus análisis y sigue tu evolución, con tus informes e imágenes médicas en un mismo historial que compartes con tus profesionales."
@@ -9,7 +9,7 @@
     "eyebrow": "Salud preventiva y longevidad · España",
     "titulo": "Conócete mejor.",
     "titulo_2": "Vive mejor.",
-    "subtitulo": "Análisis, informes, imágenes médicas y los datos de tu reloj, en un solo historial. Entiende cada valor, sigue su evolución y compártelo con tus profesionales.",
+    "subtitulo": "Tu salud al completo, en un único lugar. Para pasar a la acción, compartirla con tus profesionales de confianza y ver cómo evoluciona.",
     "cta": "Únete a la lista de espera",
     "cta_2": "Soy profesional",
     "imagen": "/images/inicio/portada-carrusel.jpg",
@@ -20,12 +20,67 @@
       "titulo": "Tu historial",
       "nota": "Ejemplo",
       "filas": [
-        { "tipo": "analitica", "titulo": "Análisis de sangre", "detalle": "Marzo · 3 valores han cambiado" },
-        { "tipo": "imagen", "titulo": "Resonancia de rodilla", "detalle": "147 imágenes" },
-        { "tipo": "informe", "titulo": "Informe de cardiología", "detalle": "PDF · 2 páginas" },
-        { "tipo": "reloj", "titulo": "Sueño, esta semana", "detalle": "7 h 12 min de media" }
+        {
+          "tipo": "analitica",
+          "titulo": "Análisis de sangre",
+          "detalle": "Marzo · 3 valores han cambiado"
+        },
+        {
+          "tipo": "imagen",
+          "titulo": "Resonancia de rodilla",
+          "detalle": "147 imágenes"
+        },
+        {
+          "tipo": "informe",
+          "titulo": "Informe de cardiología",
+          "detalle": "PDF · 2 páginas"
+        },
+        {
+          "tipo": "reloj",
+          "titulo": "Sueño, esta semana",
+          "detalle": "7 h 12 min de media"
+        }
       ],
       "compartido": "Compartido con tu dietista"
+    },
+    "orbita": {
+      "alt": "Lo que reúne Kuova: análisis de sangre, imágenes médicas, sueño, estado de ánimo, ciclo, ritmo cardíaco, pasos y calorías",
+      "dentro": [
+        {
+          "icono": "sangre",
+          "texto": "Análisis de sangre"
+        },
+        {
+          "icono": "imagen",
+          "texto": "Imágenes médicas"
+        },
+        {
+          "icono": "sueno",
+          "texto": "Sueño"
+        }
+      ],
+      "fuera": [
+        {
+          "icono": "animo",
+          "texto": "Estado de ánimo"
+        },
+        {
+          "icono": "ciclo",
+          "texto": "Ciclo"
+        },
+        {
+          "icono": "corazon",
+          "texto": "Ritmo cardíaco"
+        },
+        {
+          "icono": "pasos",
+          "texto": "Pasos"
+        },
+        {
+          "icono": "calorias",
+          "texto": "Calorías"
+        }
+      ]
     }
   },
   "problema": {
@@ -34,77 +89,200 @@
     "col_hoy": "Hoy",
     "col_kuova": "Con Kuova",
     "filas": [
-      { "hoy": "El PDF de la analítica, perdido en el correo", "kuova": "Cada análisis en tu historial, junto a los anteriores" },
-      { "hoy": "La resonancia, en un CD que tu portátil ya no lee", "kuova": "Tus imágenes médicas, en el móvil y en el navegador" },
-      { "hoy": "Tres portales: el de tu comunidad, el de tu seguro y el del laboratorio", "kuova": "Lo público, lo privado y lo que apuntas tú, juntos" },
-      { "hoy": "Diez minutos de consulta para contarlo todo", "kuova": "Llegas con tu evolución a la vista y compartes lo que eliges" }
+      {
+        "hoy": "El PDF de la analítica, perdido en el correo",
+        "kuova": "Cada análisis en tu historial, junto a los anteriores"
+      },
+      {
+        "hoy": "La resonancia, en un CD que tu portátil ya no lee",
+        "kuova": "Tus imágenes médicas, en el móvil y en el navegador"
+      },
+      {
+        "hoy": "Tres portales: el de tu comunidad, el de tu seguro y el del laboratorio",
+        "kuova": "Lo público, lo privado y lo que apuntas tú, juntos"
+      },
+      {
+        "hoy": "Diez minutos de consulta para contarlo todo",
+        "kuova": "Llegas con tu evolución a la vista y compartes lo que eliges"
+      }
     ]
   },
   "recorrido": {
     "eyebrow": "Cómo funciona",
     "titulo": "Cuatro pasos para",
     "destacado": "conocerte mejor",
+    "paso": "Paso",
     "nota": "Ilustraciones con datos de ejemplo.",
     "pasos": [
       {
         "id": "mide",
         "etiqueta": "Mide",
         "titulo": "Lo que hace tu cuerpo, cada día",
-        "texto": "Sueño, pulso y pasos llegan solos desde tu reloj o tu anillo. Y cuando quieras ver por dentro, un análisis de laboratorio enseña lo que el reloj no ve."
+        "texto": "Conecta tu reloj o tu anillo: tu sueño con sus fases, tu pulso y tus pasos llegan solos, sin apuntar nada.",
+        "puntos": [
+          "Fases del sueño, pulso en reposo, variabilidad y pasos",
+          "Health Connect en Android; Apple Salud, próximamente",
+          "Solo leemos lo que tú autorizas"
+        ],
+        "imagen": "/images/inicio/teclado-reloj.jpg",
+        "imagen_alt": "Mano tecleando en un portátil con un reloj deportivo en la muñeca",
+        "encuadre": "30% 50%",
+        "escena": {
+          "tipo": "sueno",
+          "lado": "derecha",
+          "estado": "Sincronizado · tu reloj",
+          "titulo": "Sueño · anoche",
+          "total": "7 h 24 min",
+          "fases": [
+            {
+              "nombre": "Profundo",
+              "duracion": "1 h 42 min"
+            },
+            {
+              "nombre": "REM",
+              "duracion": "1 h 36 min"
+            },
+            {
+              "nombre": "Ligero",
+              "duracion": "3 h 51 min"
+            },
+            {
+              "nombre": "Despierto",
+              "duracion": "15 min"
+            }
+          ],
+          "pasos": "Pasos · hoy",
+          "pasos_valor": "8412",
+          "dias": [
+            "L",
+            "M",
+            "X",
+            "J",
+            "V",
+            "S",
+            "D"
+          ],
+          "pulso": "Pulso en reposo",
+          "pulso_valor": "54 lpm"
+        }
       },
       {
         "id": "registra",
         "etiqueta": "Registra",
-        "titulo": "Todo tu historial, en un mismo sitio",
-        "texto": "Haz una foto o sube el PDF de tus análisis, informes y altas, y guarda tus radiografías y resonancias. Los resultados del laboratorio de Kuova llegan solos."
+        "titulo": "Tu día a día, junto a tu historial",
+        "texto": "Un check-in de unos segundos: energía, ánimo, digestión y ciclo. Y a su lado, tus análisis, informes e imágenes médicas: haz una foto o sube el PDF.",
+        "puntos": [
+          "Unos segundos al día, cuando te venga bien",
+          "Cada analítica, con sus valores en rango y fuera de rango",
+          "Radiografías, resonancias e informes, en el mismo sitio"
+        ],
+        "imagen": "/images/inicio/registro.jpg",
+        "imagen_alt": "Atleta sudada recuperando el aliento en una pista de atletismo al atardecer",
+        "encuadre": "70% 30%",
+        "escena": {
+          "tipo": "registro",
+          "lado": "izquierda",
+          "titulo": "Check-in de hoy",
+          "hora": "21:10",
+          "energia": "Energía",
+          "animo": "Ánimo",
+          "digestion": "Digestión",
+          "digestion_valor": "Ligera",
+          "ciclo_fase": "Fase folicular",
+          "ciclo_valor": "Día 12 de 28",
+          "historial": "Tu historial",
+          "analitica": "Analítica · marzo",
+          "analitica_detalle": "Laboratorio",
+          "en_rango": 21,
+          "fuera": 3,
+          "en_rango_texto": "en rango",
+          "fuera_texto": "fuera de rango",
+          "resonancia": "Resonancia de rodilla",
+          "resonancia_detalle": "147 imágenes · DICOM",
+          "resonancia_imagen": "/images/portada/visor-rodilla.webp",
+          "informe": "Informe de traumatología",
+          "informe_detalle": "PDF · 2 páginas"
+        }
       },
       {
         "id": "entiende",
         "etiqueta": "Entiende",
-        "titulo": "Cada resultado, con su contexto",
-        "texto": "Tus valores, explicados con palabras claras y sus fuentes, junto a los anteriores. Ves qué ha cambiado y qué tiene que ver con cómo duermes, comes o entrenas."
+        "titulo": "Cada resultado tiene un significado",
+        "texto": "Tus valores, en contexto: con tu histórico, el rango de referencia de tu laboratorio y el rango saludable que marcan las guías.",
+        "puntos": [
+          "Explicados con palabras claras y con sus fuentes",
+          "Qué ha cambiado desde tu último análisis",
+          "Cruzados con cómo duermes, comes o entrenas"
+        ],
+        "imagen": "/images/inicio/microscopio.jpg",
+        "imagen_alt": "Objetivos de un microscopio sobre fondo verde oscuro",
+        "encuadre": "60% 50%",
+        "escena": {
+          "tipo": "valores",
+          "lado": "izquierda",
+          "ejemplo": "Ejemplo",
+          "marcador": "Ferritina",
+          "unidad": "µg/L",
+          "valores": [
+            18,
+            31,
+            52
+          ],
+          "hitos": [
+            "Ene",
+            "May",
+            "Oct"
+          ],
+          "rango_lab": "Rango de referencia del laboratorio",
+          "rango_saludable": "Rango saludable",
+          "estado": "Ha subido desde enero y ya está en los dos rangos.",
+          "relacion_titulo": "Lo cruzas con",
+          "relaciones": [
+            {
+              "texto": "Más energía por la tarde",
+              "fuente": "Tu check-in"
+            },
+            {
+              "texto": "Sueño más profundo",
+              "fuente": "Tu reloj"
+            }
+          ]
+        }
       },
       {
         "id": "actua",
         "etiqueta": "Actúa",
-        "titulo": "Tus profesionales, con tus datos delante",
-        "texto": "Compartes lo que eliges con tu dietista, tu entrenador o tu médico, y te devuelven un plan hecho con tus datos. Lo retiras cuando quieras."
+        "titulo": "Toma las riendas de tu salud",
+        "texto": "Fija tus objetivos y actúa con un plan personalizado, con el apoyo de profesionales que ven solo los datos que decides compartir con ellos.",
+        "puntos": [
+          "Tus objetivos, en pocas acciones concretas",
+          "Tu nutricionista o tu preparador físico, con tus datos delante",
+          "En tu siguiente análisis, ves qué ha cambiado"
+        ],
+        "imagen": "/images/inicio/press-banca.jpg",
+        "imagen_alt": "Hombre haciendo press de banca con mancuernas en un gimnasio",
+        "encuadre": "25% 50%",
+        "escena": {
+          "tipo": "plan",
+          "lado": "derecha",
+          "titulo": "Tu plan",
+          "subtitulo": "Con tu nutricionista",
+          "acciones": [
+            "Legumbres tres veces por semana",
+            "Fuerza, dos días por semana",
+            "Luz natural antes de las 10",
+            "Nueva analítica en 12 semanas"
+          ],
+          "proyeccion": "Tu objetivo · Ferritina"
+        }
       }
     ],
-    "paneles": {
-      "mide_reloj": "Tu reloj · anoche",
-      "mide_sueno": "Sueño",
-      "mide_sueno_valor": "7 h 24 min",
-      "mide_pulso": "Pulso en reposo",
-      "mide_pulso_valor": "54 lpm",
-      "mide_lab": "Tu análisis",
-      "mide_lab_valor": "Resultados listos",
-      "registra_subir": "Haz una foto o sube el PDF",
-      "registra_docs": [
-        { "tipo": "analitica", "titulo": "Analítica · marzo", "detalle": "Laboratorio" },
-        { "tipo": "informe", "titulo": "Alta · traumatología", "detalle": "PDF" },
-        { "tipo": "imagen", "titulo": "Resonancia · rodilla", "detalle": "DICOM" }
-      ],
-      "entiende_marcador": "Ferritina",
-      "entiende_unidad": "µg/L",
-      "entiende_valores": [18, 31, 52],
-      "entiende_rango": "Rango del laboratorio",
-      "entiende_hitos": ["Ene", "May", "Oct"],
-      "actua_titulo": "Qué ve cada uno",
-      "actua_profesionales": [
-        { "nombre": "Tu dietista", "ve": "Análisis y menú", "activo": true },
-        { "nombre": "Tu entrenador", "ve": "Reloj y entrenos", "activo": true },
-        { "nombre": "Tu médico", "ve": "Todo tu historial", "activo": false }
-      ],
-      "actua_plan": "Plan de tu dietista · 4 semanas"
-    },
     "visor": {
       "eyebrow": "Imágenes médicas",
-      "titulo": "Todos tus informes e imágenes médicas,",
-      "destacado": "en un único sitio.",
-      "texto": "Radiografías, resonancias y TAC, junto a sus informes y a tus análisis. Se abren en el móvil o en el navegador y se comparten con un enlace. Adiós al CD.",
+      "titulo": "Todos tus informes e imágenes médicas, en un único sitio.",
+      "destacado": "",
+      "texto": "Radiografías, resonancias y TAC, junto a tus informes. Accesibles desde la app y el navegador, y fáciles de compartir con tus profesionales de confianza.",
       "enlace": "Cómo se guardan tus imágenes",
-      "nota": "Imagen de ejemplo",
       "imagen": "/images/portada/visor-rodilla.webp",
       "imagen_alt": "Resonancia de rodilla de ejemplo, corte sagital",
       "credito": "Imagen: Ptrump16 · CC BY-SA 4.0",
@@ -116,20 +294,40 @@
   },
   "profesionales": {
     "eyebrow": "Con tus profesionales",
-    "titulo": "Menos suposiciones. Mejores planes.",
+    "titulo": "Una imagen completa para un plan personalizado.",
     "texto": "Cada profesional ve solo lo que eliges compartir, y trabaja con tus datos reales delante.",
     "roles": [
-      { "id": "dietista-nutricionista", "nombre": "Dietista-nutricionista", "devuelve": "Un menú semanal construido sobre tu analítica y lo que te gusta comer." },
-      { "id": "entrenador", "nombre": "Entrenador", "devuelve": "Cargas que se ajustan a lo que entrenaste de verdad y a cómo dormiste." },
-      { "id": "medico", "nombre": "Médico", "devuelve": "Llegas a consulta con tu evolución ordenada. Los diez minutos dan para más." },
-      { "id": "psicologo", "nombre": "Psicólogo", "devuelve": "Tus semanas de sueño y ánimo, sobre la mesa desde la primera sesión. Si decides compartirlas." }
+      {
+        "id": "dietista-nutricionista",
+        "icono": "nutricion",
+        "nombre": "Nutricionista",
+        "devuelve": "Un plan de alimentación construido sobre tus analíticas, que encaja con tu estilo de vida."
+      },
+      {
+        "id": "entrenador",
+        "icono": "entreno",
+        "nombre": "Preparador físico",
+        "devuelve": "Un entrenamiento que se adapta a tus objetivos y a cómo estás cada día."
+      },
+      {
+        "id": "medico",
+        "icono": "medicina",
+        "nombre": "Médico",
+        "devuelve": "Una explicación clara a partir de tu historial, sin repetir tu caso en cada consulta."
+      },
+      {
+        "id": "psicologo",
+        "icono": "psicologia",
+        "nombre": "Psicólogo",
+        "devuelve": "Un apoyo que tiene en cuenta tu sueño, tu actividad y tu estado físico, para ayudarte de forma integral."
+      }
     ]
   },
   "mas_lejos": {
     "eyebrow": "Y si quieres ir más lejos",
-    "titulo": "Un análisis de laboratorio.",
-    "destacado": "Y después, otro.",
-    "texto": "Los marcadores que importan según tus objetivos, en un laboratorio cerca de ti. Tus resultados entran solos en tu historial, con tu edad KUOVA, y tus profesionales preparan el plan con ellos. Al volver a medir, ves qué ha cambiado.",
+    "titulo": "La salud que no se ve",
+    "destacado": "se lee en la sangre.",
+    "texto": "Un seguimiento exhaustivo, en laboratorios especializados: tu salud merece un análisis riguroso. Eliges los marcadores que importan según tus objetivos, tus resultados entran solos en tu historial, con tu edad KUOVA, y tus profesionales preparan el plan con ellos. Al volver a medir, ves qué ha cambiado.",
     "panel_titulo": "Tu edad KUOVA",
     "panel_ejemplo": "Ejemplo",
     "panel_real": "Edad real · 38",
@@ -138,23 +336,35 @@
     "enlace": "Cómo se calcula la edad biológica"
   },
   "franja_pro": {
-    "texto": "Tus pacientes llegan con su historial ordenado.",
-    "sub": "Para dietistas-nutricionistas, entrenadores, médicos y psicólogos.",
+    "texto": "Un único punto de acceso para entender a tus pacientes y darles la mejor atención.",
+    "sub": "Historial estandarizado y centralizado, agenda y asistentes para preparar dietas y planes de entrenamiento. Todo en un único sitio.",
     "enlace": "Kuova para profesionales"
   },
   "compromisos": {
     "eyebrow": "Privacidad",
-    "titulo": "Cuatro compromisos con tus datos",
+    "titulo": "Comprometidos con tus datos",
     "puntos": [
-      { "titulo": "Tú decides quién lo ve", "texto": "Cada profesional ve solo lo que compartes con él, y lo retiras cuando quieras." },
-      { "titulo": "No vendemos tus datos", "texto": "A nadie. Se guardan en la Unión Europea, con acceso restringido." },
-      { "titulo": "No los usamos para publicidad", "texto": "Ni para enseñarte anuncios en Kuova ni para que te los enseñe nadie fuera." },
-      { "titulo": "Puedes borrarlos y llevártelos", "texto": "Pídenos una copia de todo o bórralo, cuando quieras." }
+      {
+        "titulo": "Tus datos son tuyos",
+        "texto": "Puedes borrarlos o llevártelos a donde quieras, cuando quieras."
+      },
+      {
+        "titulo": "Tú decides quién los ve",
+        "texto": "Cada profesional ve solo lo que compartes con él, y lo retiras cuando quieras."
+      },
+      {
+        "titulo": "No vendemos tus datos",
+        "texto": "A nadie. Se guardan en la Unión Europea, con acceso restringido."
+      },
+      {
+        "titulo": "No los usamos para publicidad",
+        "texto": "Ni para enseñarte anuncios en Kuova ni para que te los enseñe nadie fuera."
+      }
     ],
     "nota": "Kuova no diagnostica ni sustituye a tu médico: te ayuda a entender tu salud y a llegar mejor a la consulta."
   },
   "quien": {
-    "texto": "Kuova nace en Madrid. Te contamos cómo escribimos cada guía, de dónde salen las cifras y cómo avisarnos de un error.",
+    "texto": "Kuova nace en Madrid. Te contamos por qué existe, cómo escribimos cada guía y de dónde salen las cifras.",
     "enlace": "Quiénes somos y cómo trabajamos"
   },
   "preguntas": {

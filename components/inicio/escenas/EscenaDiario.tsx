@@ -32,11 +32,11 @@ const ENERGIA = 4;
 const DIGESTION = 0;
 
 // Colores de las fases del ciclo, los del prototipo de la app nueva (más apagados que los de antes)
-const COLOR_FASE = { menstrual: "#B96F7B", folicular: "#5CC7C9", ovulacion: "#D8B978", lutea: "#83D6B4" };
+export const COLOR_FASE = { menstrual: "#B96F7B", folicular: "#5CC7C9", ovulacion: "#D8B978", lutea: "#83D6B4" };
 
 // La regla del check-in de la app, en pequeño: la línea, el tramo hecho en jade y el punto de luz, que se
 // desliza desde el centro (sin marcar, gris) hasta lo marcado (1 a 5)
-function ReglaMini({ valor, on }: { valor: number; on: boolean }) {
+export function ReglaMini({ valor, on }: { valor: number; on: boolean }) {
   const p = on ? (valor - 1) / 4 : 0.5;
   const espera = on ? "0ms" : "650ms";
   return (
@@ -64,7 +64,7 @@ function ReglaMini({ valor, on }: { valor: number; on: boolean }) {
 
 // El ánimo: una cara a línea como las de la app (components/checkin/MoodFaces.tsx). Sin marcar, la neutra y
 // apagada; al marcarse, «Contento» en jade
-function Cara({ on }: { on: boolean }) {
+export function Cara({ on }: { on: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -87,7 +87,7 @@ function Cara({ on }: { on: boolean }) {
 
 // Barra del ciclo con las cuatro fases (misma aproximación que la app: ovulación unos 14 días
 // antes del siguiente periodo) y un marcador en el día actual.
-function BarraCiclo({ dia, duracion, on }: { dia: number; duracion: number; on: boolean }) {
+export function BarraCiclo({ dia, duracion, on }: { dia: number; duracion: number; on: boolean }) {
   const ovulacion = Math.max(10, duracion - 14);
   const tramos = [
     { color: COLOR_FASE.menstrual, dias: 5 },

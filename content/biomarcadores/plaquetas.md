@@ -20,14 +20,11 @@ regla:
   equivalencia: 250 ×10³/µL son 250.000 plaquetas por microlitro[^1].
   extremos: 0 | 600
   posible: 1 | 3000
-  normal: 4
+  normal: 2
   ejemplo: 230
-  tramo: - | Muy bajas | Por debajo de 20 ×10³/µL (20.000 por microlitro) es motivo de ir a urgencias sin esperar[^7][^10].
-  tramo: 20 | Bajas | De 20 a 49 ×10³/µL conviene verlo con un médico en unos días; el sangrado espontáneo es raro por encima de 20[^10]. Antes, si sangras o te salen manchas rojas pequeñas en la piel.
-  tramo: 50 | Algo bajas | De 50 a 149 ×10³/µL queda por debajo del rango orientativo, pero por encima de 50 los síntomas son excepcionales[^1][^10]. Sin síntomas, lo habitual es repetir el análisis, a veces con otro tubo[^3][^10].
+  tramo: - | Por debajo del rango | Por debajo de 150 ×10³/µL queda por debajo del rango orientativo de MedlinePlus[^1]. Entre 50 y 149, los síntomas son excepcionales y lo habitual, sin síntomas, es repetir el análisis, a veces con otro tubo[^3][^10]. Con menos de 50 conviene verlo con un médico en unos días, y con menos de 20 (20.000 por microlitro), ir a urgencias sin esperar[^7][^10].
   tramo: 150 | Dentro del rango orientativo | De 150 a 400 ×10³/µL es el rango orientativo de MedlinePlus; el del Manual MSD va de 140 a 440[^1][^7].
-  tramo: 401 | Algo altas | De 401 a 450 ×10³/µL, la Sociedad Española de Hematología propone el seguimiento de tu médico de cabecera[^10]. Casi siempre suben por otra cosa, como la falta de hierro o una infección[^4][^8].
-  tramo: 451 | Altas | Por encima de 450 ×10³/µL en dos análisis separados unas 8 semanas y sin una causa, la Sociedad Española de Hematología propone verlas en Hematología[^10].
+  tramo: 401 | Por encima del rango | Por encima de 400 ×10³/µL queda por encima del rango orientativo[^1]. Casi siempre suben por otra cosa, como la falta de hierro o una infección[^4][^8]. Si pasan de 450 en dos análisis separados unas 8 semanas y sin una causa, la Sociedad Española de Hematología propone verlas en Hematología; entre 401 y 450, el seguimiento de tu médico de cabecera[^10].
   mirar: El resto del hemograma, si tienes síntomas (sangrado, moratones sin golpe, fiebre) y tu [ferritina](/biomarcadores/ferritina) si salen altas.
 ---
 

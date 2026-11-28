@@ -1,6 +1,6 @@
 {
   "_como_editar": "New home page (2027 strategy, 27/11/2026 review), English version of content/portada.json. Same structure: change only the text in quotes. Only shown with NEXT_PUBLIC_ESTRATEGIA_2027 on (see content/README.md).",
-  "actualizado": "2026-11-27",
+  "actualizado": "2026-11-28",
   "seo": {
     "title": "Kuova Health · Your health record, to know yourself better",
     "description": "Know yourself better: understand your lab results and follow how you change, with your medical reports and images in one health record you share with your professionals."
@@ -9,7 +9,7 @@
     "eyebrow": "Preventive health and longevity · Spain",
     "titulo": "Know more.",
     "titulo_2": "Live better.",
-    "subtitulo": "Lab tests, reports, medical images and your watch data, in one health record. Understand every value, follow how it changes and share it with your professionals.",
+    "subtitulo": "Your whole health, in one place. So you can act on it, share it with the professionals you trust and see how it changes.",
     "cta": "Join the waitlist",
     "cta_2": "I'm a professional",
     "imagen": "/images/inicio/portada-carrusel.jpg",
@@ -20,12 +20,67 @@
       "titulo": "Your health record",
       "nota": "Example",
       "filas": [
-        { "tipo": "analitica", "titulo": "Blood test", "detalle": "March · 3 values have changed" },
-        { "tipo": "imagen", "titulo": "Knee MRI", "detalle": "147 images" },
-        { "tipo": "informe", "titulo": "Cardiology report", "detalle": "PDF · 2 pages" },
-        { "tipo": "reloj", "titulo": "Sleep, this week", "detalle": "7 h 12 min on average" }
+        {
+          "tipo": "analitica",
+          "titulo": "Blood test",
+          "detalle": "March · 3 values have changed"
+        },
+        {
+          "tipo": "imagen",
+          "titulo": "Knee MRI",
+          "detalle": "147 images"
+        },
+        {
+          "tipo": "informe",
+          "titulo": "Cardiology report",
+          "detalle": "PDF · 2 pages"
+        },
+        {
+          "tipo": "reloj",
+          "titulo": "Sleep, this week",
+          "detalle": "7 h 12 min on average"
+        }
       ],
       "compartido": "Shared with your dietitian"
+    },
+    "orbita": {
+      "alt": "What Kuova brings together: blood tests, medical images, sleep, mood, cycle, heart rate, steps and calories",
+      "dentro": [
+        {
+          "icono": "sangre",
+          "texto": "Blood tests"
+        },
+        {
+          "icono": "imagen",
+          "texto": "Medical images"
+        },
+        {
+          "icono": "sueno",
+          "texto": "Sleep"
+        }
+      ],
+      "fuera": [
+        {
+          "icono": "animo",
+          "texto": "Mood"
+        },
+        {
+          "icono": "ciclo",
+          "texto": "Cycle"
+        },
+        {
+          "icono": "corazon",
+          "texto": "Heart rate"
+        },
+        {
+          "icono": "pasos",
+          "texto": "Steps"
+        },
+        {
+          "icono": "calorias",
+          "texto": "Calories"
+        }
+      ]
     }
   },
   "problema": {
@@ -34,77 +89,200 @@
     "col_hoy": "Today",
     "col_kuova": "With Kuova",
     "filas": [
-      { "hoy": "The lab results PDF, lost in your inbox", "kuova": "Every test in your record, next to the previous ones" },
-      { "hoy": "The MRI on a CD your laptop can no longer read", "kuova": "Your medical images on your phone and in your browser" },
-      { "hoy": "Three portals: your region's, your insurer's and the lab's", "kuova": "Public, private and what you log yourself, together" },
-      { "hoy": "Ten minutes with the doctor to explain everything", "kuova": "You arrive with your history in view and share what you choose" }
+      {
+        "hoy": "The lab results PDF, lost in your inbox",
+        "kuova": "Every test in your record, next to the previous ones"
+      },
+      {
+        "hoy": "The MRI on a CD your laptop can no longer read",
+        "kuova": "Your medical images on your phone and in your browser"
+      },
+      {
+        "hoy": "Three portals: your region's, your insurer's and the lab's",
+        "kuova": "Public, private and what you log yourself, together"
+      },
+      {
+        "hoy": "Ten minutes with the doctor to explain everything",
+        "kuova": "You arrive with your history in view and share what you choose"
+      }
     ]
   },
   "recorrido": {
     "eyebrow": "How it works",
     "titulo": "Four steps to",
     "destacado": "know yourself better",
-    "nota": "Illustrations with example data.",
+    "paso": "Step",
+    "nota": "Illustrations with sample data.",
     "pasos": [
       {
         "id": "mide",
         "etiqueta": "Measure",
         "titulo": "What your body does, every day",
-        "texto": "Sleep, heart rate and steps come in on their own from your watch or ring. And when you want to look inside, a lab test shows what your watch can't see."
+        "texto": "Connect your watch or ring: your sleep and its stages, your heart rate and your steps come in on their own, with nothing to log.",
+        "puntos": [
+          "Sleep stages, resting heart rate, variability and steps",
+          "Health Connect on Android; Apple Health, coming soon",
+          "We only read what you authorise"
+        ],
+        "imagen": "/images/inicio/teclado-reloj.jpg",
+        "imagen_alt": "Hand typing on a laptop with a sports watch on the wrist",
+        "encuadre": "30% 50%",
+        "escena": {
+          "tipo": "sueno",
+          "lado": "derecha",
+          "estado": "Synced · your watch",
+          "titulo": "Sleep · last night",
+          "total": "7 h 24 min",
+          "fases": [
+            {
+              "nombre": "Deep",
+              "duracion": "1 h 42 min"
+            },
+            {
+              "nombre": "REM",
+              "duracion": "1 h 36 min"
+            },
+            {
+              "nombre": "Light",
+              "duracion": "3 h 51 min"
+            },
+            {
+              "nombre": "Awake",
+              "duracion": "15 min"
+            }
+          ],
+          "pasos": "Steps · today",
+          "pasos_valor": "8,412",
+          "dias": [
+            "M",
+            "T",
+            "W",
+            "T",
+            "F",
+            "S",
+            "S"
+          ],
+          "pulso": "Resting heart rate",
+          "pulso_valor": "54 bpm"
+        }
       },
       {
         "id": "registra",
-        "etiqueta": "Record",
-        "titulo": "Your whole health record, in one place",
-        "texto": "Take a photo or upload the PDF of your lab tests, reports and discharge notes, and keep your X-rays and MRIs. Results from Kuova's lab come in on their own."
+        "etiqueta": "Log",
+        "titulo": "Your daily life, next to your health record",
+        "texto": "A check-in that takes seconds: energy, mood, digestion and cycle. And next to it, your lab tests, reports and medical images: take a photo or upload the PDF.",
+        "puntos": [
+          "A few seconds a day, whenever suits you",
+          "Every lab test, with its values in and out of range",
+          "X-rays, MRIs and reports, in the same place"
+        ],
+        "imagen": "/images/inicio/registro.jpg",
+        "imagen_alt": "Sweaty athlete catching her breath on a running track at sunset",
+        "encuadre": "70% 30%",
+        "escena": {
+          "tipo": "registro",
+          "lado": "izquierda",
+          "titulo": "Today's check-in",
+          "hora": "21:10",
+          "energia": "Energy",
+          "animo": "Mood",
+          "digestion": "Digestion",
+          "digestion_valor": "Light",
+          "ciclo_fase": "Follicular phase",
+          "ciclo_valor": "Day 12 of 28",
+          "historial": "Your health record",
+          "analitica": "Blood test · March",
+          "analitica_detalle": "Lab",
+          "en_rango": 21,
+          "fuera": 3,
+          "en_rango_texto": "in range",
+          "fuera_texto": "out of range",
+          "resonancia": "Knee MRI",
+          "resonancia_detalle": "147 images · DICOM",
+          "resonancia_imagen": "/images/portada/visor-rodilla.webp",
+          "informe": "Orthopaedics report",
+          "informe_detalle": "PDF · 2 pages"
+        }
       },
       {
         "id": "entiende",
         "etiqueta": "Understand",
-        "titulo": "Every result, in context",
-        "texto": "Your values, explained in plain words with their sources, next to the previous ones. You see what has changed and how it relates to how you sleep, eat or train."
+        "titulo": "Every result means something",
+        "texto": "Your values in context: with your history, your lab's reference range and the healthy range set by the guidelines.",
+        "puntos": [
+          "Explained in plain words, with their sources",
+          "What has changed since your last test",
+          "Cross-checked with how you sleep, eat or train"
+        ],
+        "imagen": "/images/inicio/microscopio.jpg",
+        "imagen_alt": "Microscope objectives against a dark green background",
+        "encuadre": "60% 50%",
+        "escena": {
+          "tipo": "valores",
+          "lado": "izquierda",
+          "ejemplo": "Example",
+          "marcador": "Ferritin",
+          "unidad": "µg/L",
+          "valores": [
+            18,
+            31,
+            52
+          ],
+          "hitos": [
+            "Jan",
+            "May",
+            "Oct"
+          ],
+          "rango_lab": "Lab reference range",
+          "rango_saludable": "Healthy range",
+          "estado": "Up since January and now within both ranges.",
+          "relacion_titulo": "Cross-checked with",
+          "relaciones": [
+            {
+              "texto": "More energy in the afternoon",
+              "fuente": "Your check-in"
+            },
+            {
+              "texto": "Deeper sleep",
+              "fuente": "Your watch"
+            }
+          ]
+        }
       },
       {
         "id": "actua",
         "etiqueta": "Act",
-        "titulo": "Your professionals, with your data in front of them",
-        "texto": "You share what you choose with your dietitian, your trainer or your doctor, and they give you back a plan built on your data. You can withdraw it at any time."
+        "titulo": "Take charge of your health",
+        "texto": "Set your goals and act on them with a personalised plan, backed by professionals who see only the data you choose to share with them.",
+        "puntos": [
+          "Your goals, in a few concrete actions",
+          "Your nutritionist or your trainer, with your data in front of them",
+          "At your next test, you see what has changed"
+        ],
+        "imagen": "/images/inicio/press-banca.jpg",
+        "imagen_alt": "Man doing a dumbbell bench press in a gym",
+        "encuadre": "25% 50%",
+        "escena": {
+          "tipo": "plan",
+          "lado": "derecha",
+          "titulo": "Your plan",
+          "subtitulo": "With your nutritionist",
+          "acciones": [
+            "Pulses three times a week",
+            "Strength, two days a week",
+            "Daylight before 10 am",
+            "Next blood test in 12 weeks"
+          ],
+          "proyeccion": "Your goal · Ferritin"
+        }
       }
     ],
-    "paneles": {
-      "mide_reloj": "Your watch · last night",
-      "mide_sueno": "Sleep",
-      "mide_sueno_valor": "7 h 24 min",
-      "mide_pulso": "Resting heart rate",
-      "mide_pulso_valor": "54 bpm",
-      "mide_lab": "Your lab test",
-      "mide_lab_valor": "Results ready",
-      "registra_subir": "Take a photo or upload the PDF",
-      "registra_docs": [
-        { "tipo": "analitica", "titulo": "Blood test · March", "detalle": "Lab" },
-        { "tipo": "informe", "titulo": "Discharge · orthopaedics", "detalle": "PDF" },
-        { "tipo": "imagen", "titulo": "MRI · knee", "detalle": "DICOM" }
-      ],
-      "entiende_marcador": "Ferritin",
-      "entiende_unidad": "µg/L",
-      "entiende_valores": [18, 31, 52],
-      "entiende_rango": "Lab reference range",
-      "entiende_hitos": ["Jan", "May", "Oct"],
-      "actua_titulo": "What each one sees",
-      "actua_profesionales": [
-        { "nombre": "Your dietitian", "ve": "Lab tests and menu", "activo": true },
-        { "nombre": "Your trainer", "ve": "Watch and workouts", "activo": true },
-        { "nombre": "Your doctor", "ve": "Your whole record", "activo": false }
-      ],
-      "actua_plan": "Plan from your dietitian · 4 weeks"
-    },
     "visor": {
       "eyebrow": "Medical images",
-      "titulo": "All your medical reports and images,",
-      "destacado": "in one place.",
-      "texto": "X-rays, MRIs and CT scans, next to their reports and your lab tests. They open on your phone or in your browser, and you share them with a link. Goodbye, CD.",
+      "titulo": "All your medical reports and images, in one place.",
+      "destacado": "",
+      "texto": "X-rays, MRIs and CT scans, next to your reports. Available in the app and in your browser, and easy to share with the professionals you trust.",
       "enlace": "How your images are kept",
-      "nota": "Example image",
       "imagen": "/images/portada/visor-rodilla.webp",
       "imagen_alt": "Sample knee MRI, sagittal slice",
       "credito": "Image: Ptrump16 · CC BY-SA 4.0",
@@ -116,20 +294,40 @@
   },
   "profesionales": {
     "eyebrow": "With your professionals",
-    "titulo": "Less guesswork. Better plans.",
+    "titulo": "A complete picture for a personalised plan.",
     "texto": "Each professional sees only what you choose to share, and works with your real data in front of them.",
     "roles": [
-      { "id": "dietista-nutricionista", "nombre": "Dietitian-nutritionist", "devuelve": "A weekly menu built on your blood test and the food you like." },
-      { "id": "entrenador", "nombre": "Trainer", "devuelve": "Loads that adjust to what you actually trained and how you slept." },
-      { "id": "medico", "nombre": "Doctor", "devuelve": "You arrive with your history in order. Ten minutes go further." },
-      { "id": "psicologo", "nombre": "Psychologist", "devuelve": "Your weeks of sleep and mood, on the table from the first session. If you choose to share them." }
+      {
+        "id": "dietista-nutricionista",
+        "icono": "nutricion",
+        "nombre": "Nutritionist",
+        "devuelve": "An eating plan built on your blood tests, that fits the way you live."
+      },
+      {
+        "id": "entrenador",
+        "icono": "entreno",
+        "nombre": "Trainer",
+        "devuelve": "Training that adapts to your goals and to how you are each day."
+      },
+      {
+        "id": "medico",
+        "icono": "medicina",
+        "nombre": "Doctor",
+        "devuelve": "A clear explanation based on your history, without retelling your case at every appointment."
+      },
+      {
+        "id": "psicologo",
+        "icono": "psicologia",
+        "nombre": "Psychologist",
+        "devuelve": "Support that takes your sleep, activity and physical state into account, to help you as a whole."
+      }
     ]
   },
   "mas_lejos": {
     "eyebrow": "And if you want to go further",
-    "titulo": "A lab test.",
-    "destacado": "And then another.",
-    "texto": "The markers that matter for your goals, at a lab near you. Your results go straight into your health record, with your KUOVA age, and your professionals build your plan with them. When you test again, you see what has changed.",
+    "titulo": "The health you can't see",
+    "destacado": "shows in your blood.",
+    "texto": "Thorough follow-up, at specialised labs: your health deserves rigorous testing. You choose the markers that matter for your goals, your results go straight into your health record, with your KUOVA age, and your professionals build your plan with them. When you test again, you see what has changed.",
     "panel_titulo": "Your KUOVA age",
     "panel_ejemplo": "Example",
     "panel_real": "Real age · 38",
@@ -138,23 +336,35 @@
     "enlace": "How biological age is calculated"
   },
   "franja_pro": {
-    "texto": "Your patients arrive with their health record in order.",
-    "sub": "For dietitian-nutritionists, trainers, doctors and psychologists.",
+    "texto": "One point of access to understand your patients and give them the best care.",
+    "sub": "A standardised, centralised health record, scheduling and assistants to prepare diets and training plans. All in one place.",
     "enlace": "Kuova for professionals"
   },
   "compromisos": {
     "eyebrow": "Privacy",
-    "titulo": "Four commitments about your data",
+    "titulo": "Committed to your data",
     "puntos": [
-      { "titulo": "You decide who sees it", "texto": "Each professional sees only what you share with them, and you can withdraw it at any time." },
-      { "titulo": "We don't sell your data", "texto": "To anyone. It is stored in the European Union, with restricted access." },
-      { "titulo": "We don't use it for advertising", "texto": "Not to show you ads in Kuova, and not so anyone else can show you ads." },
-      { "titulo": "You can delete it and take it with you", "texto": "Ask us for a copy of everything or delete it, whenever you want." }
+      {
+        "titulo": "Your data is yours",
+        "texto": "You can delete it or take it wherever you like, whenever you like."
+      },
+      {
+        "titulo": "You decide who sees it",
+        "texto": "Each professional sees only what you share with them, and you can withdraw it at any time."
+      },
+      {
+        "titulo": "We don't sell your data",
+        "texto": "To anyone. It is stored in the European Union, with restricted access."
+      },
+      {
+        "titulo": "We don't use it for advertising",
+        "texto": "Not to show you ads in Kuova, and not so anyone else can show you ads."
+      }
     ],
     "nota": "Kuova does not diagnose or replace your doctor: it helps you understand your health and arrive at your appointment better prepared."
   },
   "quien": {
-    "texto": "Kuova was born in Madrid. Here is how we write every guide, where the figures come from and how to tell us about a mistake.",
+    "texto": "Kuova was born in Madrid. Here is why it exists, how we write every guide and where the figures come from.",
     "enlace": "Who we are and how we work"
   },
   "preguntas": {

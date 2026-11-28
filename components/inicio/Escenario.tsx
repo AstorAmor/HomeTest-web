@@ -11,6 +11,9 @@ import EscenaAnalitica, { type DatosAnalitica } from "./escenas/EscenaAnalitica"
 import EscenaEntiende, { type DatosEntiende } from "./escenas/EscenaEntiende";
 import EscenaPlan, { type DatosPlan } from "./escenas/EscenaPlan";
 import EscenaTendencia, { type DatosTendencia } from "./escenas/EscenaTendencia";
+import EscenaSueno, { type DatosSueno } from "../portada/escenas/EscenaSueno";
+import EscenaRegistro, { type DatosRegistro } from "../portada/escenas/EscenaRegistro";
+import EscenaValores, { type DatosValores } from "../portada/escenas/EscenaValores";
 
 // Imagen de cada paso de "Cómo funciona": foto (con un zoom muy lento) o vídeo en bucle, y encima
 // una escena animada de cristal que se reproduce mientras está a la vista. Las escenas no son
@@ -26,7 +29,7 @@ export default function Escenario({
   alt: string;
   video: string | null;
   encuadre: string;
-  escena: Escena;
+  escena: Escena | EscenaLibre;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const activa = useEnPantalla(ref);
@@ -58,7 +61,10 @@ export default function Escenario({
   );
 }
 
-function EscenaSegunTipo({ escena, activa }: { escena: Escena; activa: boolean }) {
+// Las escenas de la portada 2027 (components/portada/escenas) traen sus propios datos
+type EscenaLibre = { tipo: string; lado: string };
+
+function EscenaSegunTipo({ escena, activa }: { escena: Escena | EscenaLibre; activa: boolean }) {
   const datos = escena as unknown;
   switch (escena.tipo) {
     case "contexto":
@@ -75,6 +81,12 @@ function EscenaSegunTipo({ escena, activa }: { escena: Escena; activa: boolean }
       return <EscenaPlan datos={datos as DatosPlan} activa={activa} />;
     case "tendencia":
       return <EscenaTendencia datos={datos as DatosTendencia} activa={activa} />;
+    case "sueno":
+      return <EscenaSueno datos={datos as DatosSueno} activa={activa} />;
+    case "registro":
+      return <EscenaRegistro datos={datos as DatosRegistro} activa={activa} />;
+    case "valores":
+      return <EscenaValores datos={datos as DatosValores} activa={activa} />;
     default:
       return null;
   }

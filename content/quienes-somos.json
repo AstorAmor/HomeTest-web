@@ -1,33 +1,38 @@
 {
-  "_como_editar": "Página /quienes-somos (estrategia 2027). Solo con NEXT_PUBLIC_ESTRATEGIA_2027 encendido (content/README.md). Sin el nombre del fundador (Astor, 27/11). El revisor médico sale solo cuando Astor lo confirme: se rellena en lib/autoria.ts ([PENDIENTE: revisor]); mientras, la página no lo menciona. No escribir «revisado por médicos».",
-  "actualizado": "2026-11-27",
+  "_como_editar": "Página /quienes-somos (estrategia 2027). Solo con NEXT_PUBLIC_ESTRATEGIA_2027 encendido (content/README.md). Sin el nombre del fundador (Astor, 27/11). Sin bloque de «¿Has visto un error?» (Astor, 28/11): quien quiera, escribe a hello@. El revisor médico sale solo cuando Astor lo confirme: se rellena en lib/autoria.ts ([PENDIENTE: revisor]); mientras, la página no lo menciona. No escribir «revisado por médicos».",
+  "actualizado": "2026-11-28",
   "titulo_seo": "Quiénes somos y cómo trabajamos",
-  "descripcion": "Por qué existe Kuova Health, cómo escribimos y revisamos cada guía y ficha, de qué fuentes sacamos las cifras y cómo avisarnos de un error.",
+  "descripcion": "Por qué existe Kuova Health, cómo escribimos cada guía y ficha con rigor científico y de qué fuentes sacamos las cifras.",
   "eyebrow": "Quiénes somos",
   "titulo": "Quiénes somos y cómo trabajamos",
   "texto": "Kuova Health es una empresa española de salud preventiva. Hacemos una app para que conozcas tu salud y vivas mejor, y escribimos guías para entender tus análisis.",
   "porque": {
     "eyebrow": "Por qué existe Kuova",
-    "titulo": "Tu salud está repartida en papeles, portales y apps que no se hablan.",
+    "titulo": "Queremos vivir más y mejor. Nos faltaba la pieza más importante.",
     "parrafos": [
-      "Los análisis de un laboratorio, los informes del especialista, las imágenes en un CD, lo que mide tu reloj. Cada cosa vive en un sitio, y casi nunca ves cómo cambia con los años.",
-      "Kuova lo junta en un historial que es tuyo. Ves tu evolución, entiendes cada valor con fuentes y decides con qué profesional lo compartes."
+      "Cada vez tenemos más datos sobre nuestra salud: calidad del sueño, pasos, calorías, frecuencia cardiaca. Y actuamos para mejorarla: suplementos de vitaminas, entrenamientos de fuerza y de cardio. Pero casi nunca sabemos si de verdad está funcionando.",
+      "Mientras, lo más importante se queda fuera: lo que circula por nuestra sangre. El colesterol, la PCR y otros marcadores están entre los indicadores más importantes de nuestro estado de salud.",
+      "Kuova nace para completar esa visión con las piezas que faltan, porque no se puede mejorar lo que no se mide. Juntamos tus análisis, tu historial y tu día a día para que hagas un seguimiento completo y elijas las acciones que de verdad te funcionan."
     ]
   },
   "como": {
     "eyebrow": "Cómo escribimos",
-    "titulo": "Cada guía y cada ficha, con su fuente",
+    "titulo": "Información con rigor científico",
     "puntos": [
-      { "titulo": "Cada cifra lleva su cita", "texto": "Rangos, umbrales y tiempos salen de una fuente numerada al final del texto. Si no encontramos fuente, la cifra no se publica." },
-      { "titulo": "Lo general, no tu caso", "texto": "Contamos qué mide cada prueba y qué suele significar un valor fuera de rango. Lo que significa en tu caso te lo dice tu médico." },
-      { "titulo": "Fecha de revisión a la vista", "texto": "Bajo el título de cada texto va la fecha en que comprobamos sus cifras con sus fuentes. Cambia cada vez que las volvemos a comprobar." },
-      { "titulo": "Comparativas con datos públicos", "texto": "Cuando comparamos marcas o servicios, usamos solo lo que cada una publica, con la fecha en que lo consultamos." }
+      {
+        "titulo": "Cada cifra, respaldada",
+        "texto": "Rangos, umbrales y tiempos salen de fuentes fiables, citadas al final de cada texto. Si no encontramos fuente, la cifra no se publica."
+      },
+      {
+        "titulo": "Información actualizada",
+        "texto": "Revisamos y actualizamos cada publicación conforme avanza la evidencia. Bajo el título de cada texto va la fecha de su última revisión."
+      }
     ]
   },
   "fuentes": {
     "eyebrow": "Política de fuentes",
-    "titulo": "De dónde sacamos las cifras",
-    "texto": "Por orden de preferencia:",
+    "titulo": "Dónde encontramos la información",
+    "texto": "",
     "lista": [
       "Guías de práctica clínica de sociedades científicas (ESC/EAS, ADA, NICE y sus equivalentes españolas).",
       "Organismos oficiales: Ministerio de Sanidad, OMS, NIH, NHS y MedlinePlus.",
@@ -36,15 +41,9 @@
     ],
     "nota": "Los rangos de referencia cambian de un laboratorio a otro. Cuando un texto da un rango, dice de dónde sale, y el que manda es el de tu informe."
   },
-  "error": {
-    "eyebrow": "¿Has visto un error?",
-    "titulo": "Avísanos y lo corregimos",
-    "texto": "Escríbenos con el enlace del texto y lo que crees que está mal. Lo comprobamos con sus fuentes y, si hay que corregirlo, cambiamos la fecha de revisión.",
-    "email": "hello@kuovahealth.com"
-  },
   "empresa": {
     "eyebrow": "La empresa",
-    "texto": "Kuova Health es la marca de Pulse Health, S.L. (en constitución), con sede en Madrid. Los datos de tu historial se alojan en la Unión Europea.",
+    "texto": "Kuova Health es la marca de Pulse Health, S.L., con sede en Madrid. Los datos de tu historial se alojan en la Unión Europea.",
     "enlace": "Cómo tratamos tus datos"
   }
 }

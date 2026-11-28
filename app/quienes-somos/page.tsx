@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
-import Reveal from "@/components/landing/Reveal";
 import { Bloque, Cabecera, etiqueta, jsonLdPagina } from "@/components/estrategia/Pagina";
 import Container from "@/components/ui/Container";
 import c from "@/content/quienes-somos.json";
@@ -11,9 +10,9 @@ import { ESTRATEGIA_2027 } from "@/lib/launch";
 import { imagenOg } from "@/lib/og";
 import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 
-// /quienes-somos (encargo web 27/11, W7): por qué existe Kuova, cómo se escribe y se revisa cada
-// texto, política de fuentes y cómo avisar de un error. Sin el nombre del fundador. El revisor
-// médico sale solo cuando está en lib/autoria.ts ([PENDIENTE: revisor]). Detrás de ESTRATEGIA_2027.
+// /quienes-somos (encargo web 27/11, W7; textos de Astor del 28/11): por qué existe Kuova, cómo se
+// escribe cada texto y la política de fuentes. Sin el nombre del fundador ni bloque de errores. El
+// revisor médico sale solo cuando está en lib/autoria.ts ([PENDIENTE: revisor]). Detrás de ESTRATEGIA_2027.
 
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
@@ -33,7 +32,7 @@ export default function QuienesSomos() {
       <Cabecera eyebrow={c.eyebrow} titulo={c.titulo} texto={c.texto} />
 
       <Bloque eyebrow={c.porque.eyebrow} titulo={c.porque.titulo}>
-        <div className="grid max-w-4xl gap-5 text-lg text-text-muted md:grid-cols-2">
+        <div className="max-w-3xl space-y-5 text-lg text-text-muted">
           {c.porque.parrafos.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -57,30 +56,18 @@ export default function QuienesSomos() {
       </Bloque>
 
       <Bloque eyebrow={c.fuentes.eyebrow} titulo={c.fuentes.titulo}>
-        <p className="text-lg text-text-muted">{c.fuentes.texto}</p>
-        <ol className="mt-5 max-w-3xl space-y-3">
-          {c.fuentes.lista.map((x, i) => (
+        {c.fuentes.texto && <p className="mb-5 text-lg text-text-muted">{c.fuentes.texto}</p>}
+        {/* Sin números: las fuentes no van por orden de preferencia (Astor, 28/11) */}
+        <ul className="max-w-3xl space-y-3">
+          {c.fuentes.lista.map((x) => (
             <li key={x} className="flex gap-4">
-              <span className="font-display text-2xl leading-none text-gold">{i + 1}</span>
+              <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
               <span className="text-text">{x}</span>
             </li>
           ))}
-        </ol>
+        </ul>
         <p className="mt-6 max-w-3xl border-l-2 border-gold pl-5 text-text-muted">{c.fuentes.nota}</p>
       </Bloque>
-
-      <section className="bg-ink py-12 text-on-accent sm:py-20">
-        <Container>
-          <Reveal className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{c.error.eyebrow}</p>
-            <h2 className="mt-4 font-display text-3xl font-normal tracking-tight sm:text-5xl">{c.error.titulo}</h2>
-            <p className="mt-5 text-lg text-on-accent/80">{c.error.texto}</p>
-            <a href={`mailto:${c.error.email}`} className="mt-7 inline-flex rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-[#d6b47f]">
-              {c.error.email}
-            </a>
-          </Reveal>
-        </Container>
-      </section>
 
       <section className="bg-bg py-12 sm:py-16">
         <Container>

@@ -41,7 +41,7 @@ export default function Relacionados({
           </section>
         ))}
       {cierre && (
-        <section className="rounded-2xl bg-accent px-6 py-8 text-on-accent sm:px-8">
+        <section className="rounded-2xl bg-accent px-6 py-8 text-center text-on-accent sm:px-8">
           <p className="font-display text-2xl leading-snug">{cierre.titulo}</p>
           <p className="mt-2 text-on-accent/80">{cierre.texto}</p>
           <Link

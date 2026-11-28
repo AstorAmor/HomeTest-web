@@ -487,3 +487,28 @@ html:has(.prelaunch-home) body {
 .kuova-letter [data-kg]:not([data-kg-hecho]) {
   min-height: 16rem;
 }
+
+/* Órbita de la portada 2027 (components/portada/Orbita.tsx): cada anillo gira muy despacio y sus
+   píldoras giran al revés a la misma velocidad, para quedar siempre derechas */
+.orbita {
+  animation: orbita-giro var(--orbita-vuelta, 180s) linear infinite;
+}
+.orbita-lenta {
+  --orbita-vuelta: 150s;
+}
+.orbita-mas-lenta {
+  --orbita-vuelta: 220s;
+}
+.orbita-contra {
+  animation-direction: reverse;
+}
+@keyframes orbita-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbita {
+    animation: none;
+  }
+}

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/landing/Reveal";
 import { Bloque, Cabecera, etiqueta, jsonLdPagina } from "@/components/estrategia/Pagina";
+import { PanelAgenda, PanelDieta, PanelEntreno } from "@/components/estrategia/PanelesPortal";
 import Solicitar from "@/components/estrategia/Solicitar";
 import Container from "@/components/ui/Container";
 import c from "@/content/profesionales.json";
@@ -14,7 +15,8 @@ import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 // /profesionales (encargo web 27/11, W6): un bloque por profesión, en este orden: dietista-nutricionista,
 // entrenador, médico, psicólogo. Solo funciones en estado A del Anexo C (4.2): nada de videoconsulta,
 // cobros, facturas, recetas, IA, precios ni cifras de comisión. Detrás de ESTRATEGIA_2027 (lib/launch.ts).
-// Textos en content/profesionales.json.
+// Textos en content/profesionales.json. Desde el 28/11, por especialidad (sin género) y con el portal por
+// dentro: agenda, entrenamiento y menú (components/estrategia/PanelesPortal.tsx).
 
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
@@ -46,7 +48,7 @@ export default function Profesionales() {
                   href={`/profesionales/${r.id}`}
                   className="group flex h-full flex-col rounded-3xl border border-border bg-surface p-7 transition-colors hover:border-gold/60"
                 >
-                  <h3 className="font-display text-3xl font-normal tracking-tight text-text">{r.corto}</h3>
+                  <h3 className="font-display text-3xl font-normal tracking-tight text-text">{r.especialidad}</h3>
                   <ul className="mt-4 flex-1 space-y-2.5">
                     {r.beneficios.map((b) => (
                       <li key={b} className="flex gap-3 text-text-muted">
@@ -56,7 +58,7 @@ export default function Profesionales() {
                     ))}
                   </ul>
                   <span className="mt-6 text-sm font-semibold text-accent">
-                    Kuova para {r.corto.toLowerCase()} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                    Más sobre {r.especialidad.toLowerCase()} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </Link>
               </li>
@@ -64,6 +66,27 @@ export default function Profesionales() {
           ))}
         </ul>
       </Bloque>
+
+      <section className="bg-bg-soft py-12 sm:py-20">
+        <Container>
+          <Reveal className="max-w-2xl">
+            <p className={etiqueta}>{c.portal.eyebrow}</p>
+            <h2 className="mt-3 font-display text-3xl font-normal tracking-tight text-text sm:text-5xl">{c.portal.titulo}</h2>
+          </Reveal>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <Reveal>
+              <PanelAgenda />
+            </Reveal>
+            <Reveal delay={80}>
+              <PanelEntreno />
+            </Reveal>
+            <Reveal delay={160}>
+              <PanelDieta />
+            </Reveal>
+          </div>
+          <p className="mt-4 text-xs text-text-muted">{c.portal.nota}</p>
+        </Container>
+      </section>
 
       <section className="bg-ink py-12 text-on-accent sm:py-20">
         <Container>
@@ -75,7 +98,7 @@ export default function Profesionales() {
         </Container>
       </section>
 
-      <section className="bg-bg-soft py-12 sm:py-20">
+      <section className="bg-bg py-12 sm:py-20">
         <Container>
           <div className="grid gap-12 lg:grid-cols-2">
             <div>

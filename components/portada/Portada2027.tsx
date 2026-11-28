@@ -4,14 +4,17 @@ import Container from "../ui/Container";
 import Reveal from "../landing/Reveal";
 import HeroVideo from "../inicio/HeroVideo";
 import { ListaEspera, Preguntas } from "../inicio/Secciones";
-import { PanelActua, PanelEdad, PanelEntiende, PanelHistorial, PanelMide, PanelRegistra, PanelVisor } from "./Paneles";
+import Escenario from "../inicio/Escenario";
+import Orbita from "./Orbita";
+import { PanelEdad, PanelVisor } from "./Paneles";
 import type { Portada } from "@/lib/content";
 import { localePath, type Lang } from "@/lib/i18n";
 
 // Portada de la estrategia 2027 (encargo web de la revisión integral del 27/11/2026, tarea W3).
-// Orden: promesa · el problema (Hoy / Con Kuova) · Mide · Registra · Entiende · Actúa (con el visor de
-// imágenes) · un bloque por profesional · análisis de laboratorio · franja para profesionales ·
-// cuatro compromisos · quién hay detrás · 7 preguntas · lista de espera, firmada con el lema.
+// Orden (comentarios de Astor del 28/11): promesa con la órbita de datos · el problema (Hoy / Con Kuova) ·
+// Mide · Registra · Entiende · Actúa, con la foto y la escena animada de la portada anterior · análisis
+// de laboratorio · imágenes médicas · un bloque por profesional · franja para profesionales ·
+// compromisos · quién hay detrás · 7 preguntas · lista de espera, firmada con el lema.
 // Cada bloque tiene una forma distinta. Textos en content/portada.json (y content/en/portada.json).
 // Solo se pinta con ESTRATEGIA_2027 (lib/launch.ts); la portada anterior (components/inicio/*) sigue
 // intacta para kuovahealth.com hasta que Astor apruebe esta.
@@ -25,8 +28,9 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
       <Hero copy={copy.hero} lang={lang} />
       <Problema copy={copy.problema} />
       <Recorrido copy={copy.recorrido} />
-      <Profesionales copy={copy.profesionales} />
       <MasLejos copy={copy.mas_lejos} />
+      <Visor copy={copy.recorrido.visor} />
+      <Profesionales copy={copy.profesionales} />
       <FranjaPro copy={copy.franja_pro} />
       <Compromisos copy={copy.compromisos} />
       <Quien copy={copy.quien} />
@@ -36,7 +40,8 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
   );
 }
 
-// 1. La promesa, con el vídeo de la portada de fondo y el historial de ejemplo a la derecha.
+// 1. La promesa, con el vídeo de la portada de fondo y, a la derecha (debajo en el móvil), la órbita
+// con todo lo que reúne Kuova.
 // El velo crema es más denso en el móvil (de arriba abajo) para que el subtítulo se lea sobre el vídeo.
 function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
   return (
@@ -47,7 +52,7 @@ function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-bg/90 via-bg/75 to-bg/20 sm:bg-gradient-to-r sm:from-bg/85 sm:via-bg/45 sm:to-transparent" />
       </div>
       <Container>
-        <div className="grid items-end gap-10 pb-8 pt-24 sm:pb-10 sm:pt-40 lg:grid-cols-[1.25fr_1fr] lg:pb-16">
+        <div className="grid items-center gap-10 pb-8 pt-24 sm:pb-10 sm:pt-40 lg:grid-cols-[1.2fr_1fr] lg:pb-16">
           <div className="max-w-2xl">
             <p className="aparece-arriba inline-flex rounded-full border border-accent/15 bg-white/50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-accent-light backdrop-blur">
               {copy.eyebrow}
@@ -65,8 +70,8 @@ function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
               </Link>
             </div>
           </div>
-          <div className="flex lg:justify-end">
-            <PanelHistorial copy={copy.panel} />
+          <div className="aparece-arriba [animation-delay:480ms]">
+            <Orbita copy={copy.orbita} />
           </div>
         </div>
       </Container>
@@ -107,66 +112,73 @@ function Problema({ copy }: { copy: Portada["problema"] }) {
   );
 }
 
-// 3. Mide · Registra · Entiende · Actúa, en un mosaico: cada paso con su panel, de tamaños distintos.
-// Debajo, el visor de imágenes en una franja oscura.
+// 3. Mide · Registra · Entiende · Actúa: cada paso con su texto a un lado y, al otro, una foto con su
+// escena animada de cristal (Escenario, el de la portada anterior; escenas nuevas en ./escenas).
+// En el móvil, la escena debajo del texto.
 function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
-  const p = copy.paneles;
-  const PANEL: Record<string, JSX.Element> = {
-    mide: <PanelMide p={p} />,
-    registra: <PanelRegistra p={p} />,
-    entiende: <PanelEntiende p={p} />,
-    actua: <PanelActua p={p} />,
-  };
-  // Registra y Actúa, anchos; Mide y Entiende, estrechos (en escritorio)
-  const ANCHO: Record<string, string> = {
-    mide: "lg:col-span-2",
-    registra: "lg:col-span-3",
-    entiende: "lg:col-span-3",
-    actua: "lg:col-span-2",
-  };
   return (
-    <section id="como-funciona" className="scroll-mt-20 bg-bg-soft py-12 sm:py-24">
+    <section id="como-funciona" className="scroll-mt-20 bg-bg-soft">
       <Container>
-        <Reveal className="max-w-2xl">
+        <Reveal className="mx-auto max-w-2xl pb-4 pt-14 text-center sm:pt-24">
           <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
-          <h2 className="mt-4 text-balance font-display text-4xl font-normal tracking-tight text-text sm:text-5xl">
+          <h2 className="mt-4 text-balance font-display text-4xl font-normal tracking-tight text-text sm:text-6xl">
             {copy.titulo} <span className="text-accent-light">{copy.destacado}</span>
           </h2>
         </Reveal>
-        {/* En el móvil, los cuatro pasos se pasan de lado (se ve asomar el siguiente); en escritorio, mosaico */}
-        <ol className="-mx-5 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:snap-none lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
+        <ol>
           {copy.pasos.map((paso, i) => (
-            <li key={paso.id} id={paso.id} className={`w-[86%] max-w-md shrink-0 snap-center scroll-mt-24 lg:w-auto lg:max-w-none ${ANCHO[paso.id] ?? ""}`}>
-              <Reveal delay={(i % 2) * 90} className="h-full">
-                <article className={`flex h-full flex-col gap-5 rounded-3xl border border-border bg-surface p-5 sm:p-7 ${i % 2 ? "lg:flex-col-reverse" : ""}`}>
-                  <div>
-                    <p className={`${etiqueta} text-accent-light`}>
-                      {String(i + 1).padStart(2, "0")} · {paso.etiqueta}
-                    </p>
-                    <h3 className="mt-3 font-display text-2xl font-normal leading-tight tracking-tight text-text sm:text-3xl">{paso.titulo}</h3>
-                    <p className="mt-3 text-[15px] text-text-muted">{paso.texto}</p>
-                  </div>
-                  <div className="text-[15px]">{PANEL[paso.id]}</div>
-                </article>
-              </Reveal>
+            <li key={paso.id} id={paso.id} className="scroll-mt-20 border-b border-border/70 py-12 last:border-0 sm:py-20">
+              <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.12fr] lg:gap-16">
+                <Reveal className={i % 2 ? "lg:order-2" : ""}>
+                  <p className={`${etiqueta} text-accent-light`}>
+                    {copy.paso} {String(i + 1).padStart(2, "0")} <span aria-hidden>·</span> {paso.etiqueta}
+                  </p>
+                  <h3 className="mt-4 text-balance font-display text-4xl font-normal leading-[1.08] tracking-tight text-text sm:text-5xl">{paso.titulo}</h3>
+                  <p className="mt-5 max-w-lg text-lg text-text-muted">{paso.texto}</p>
+                  <ul className="mt-6 space-y-2.5">
+                    {paso.puntos.map((punto) => (
+                      <li key={punto} className="flex items-start gap-3 text-[15px] text-text">
+                        <svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 shrink-0 text-accent-light" aria-hidden>
+                          <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                          <path d="M6.3 10.2l2.4 2.4 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        {punto}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+                <Reveal delay={120}>
+                  <Escenario imagen={paso.imagen} alt={paso.imagen_alt} video={null} encuadre={paso.encuadre} escena={paso.escena} />
+                </Reveal>
+              </div>
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-xs text-text-muted">{copy.nota}</p>
+        <p className="pb-10 text-center text-xs text-text-muted">{copy.nota}</p>
+      </Container>
+    </section>
+  );
+}
 
-        <Reveal className="mt-12">
+// 4 bis. Imágenes médicas: franja oscura con el texto y el visor con la resonancia de ejemplo
+function Visor({ copy }: { copy: Portada["recorrido"]["visor"] }) {
+  return (
+    <section className="bg-bg py-12 sm:py-24">
+      <Container>
+        <Reveal>
           <div className="grid items-center gap-8 rounded-[2rem] bg-ink p-6 text-on-accent sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
             <div>
-              <p className={`${etiqueta} text-gold`}>{copy.visor.eyebrow}</p>
-              <h3 className="mt-4 font-display text-4xl font-normal tracking-tight sm:text-5xl">
-                {copy.visor.titulo} <span className="whitespace-nowrap text-gold">{copy.visor.destacado}</span>
-              </h3>
-              <p className="mt-5 max-w-md text-on-accent/75">{copy.visor.texto}</p>
+              <p className={`${etiqueta} text-gold`}>{copy.eyebrow}</p>
+              <h2 className="mt-4 text-balance font-display text-4xl font-normal tracking-tight sm:text-5xl">
+                {copy.titulo}
+                {copy.destacado && <span className="text-gold"> {copy.destacado}</span>}
+              </h2>
+              <p className="mt-5 max-w-md text-on-accent/75">{copy.texto}</p>
               <Link href="/imagenes-medicas" className="mt-6 inline-flex text-sm font-semibold text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
-                {copy.visor.enlace} →
+                {copy.enlace} →
               </Link>
             </div>
-            <PanelVisor v={copy.visor} />
+            <PanelVisor v={copy} />
           </div>
         </Reveal>
       </Container>
@@ -174,7 +186,31 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
   );
 }
 
-// 3 bis. Un bloque por profesional, como lista con el nombre grande y lo que devuelve
+// Iconos de cada profesional, a línea como los de la app
+const ICONO_PRO: Record<string, JSX.Element> = {
+  nutricion: (
+    <>
+      <path d="M12 7c-2.5-2-7-1.2-7 3.8 0 4.6 3.4 9.7 7 9.7s7-5.1 7-9.7C19 5.8 14.5 5 12 7Z" />
+      <path d="M12 7c0-2 1-3.5 3-4" />
+    </>
+  ),
+  entreno: <path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11" />,
+  medicina: (
+    <>
+      <path d="M6 3.5v5a4 4 0 0 0 8 0v-5" />
+      <path d="M10 12.5v2a4.5 4.5 0 0 0 9 0v-2" />
+      <circle cx="19" cy="10.5" r="2" />
+    </>
+  ),
+  psicologia: (
+    <>
+      <path d="M4 11.5a8 7 0 1 1 3.5 5.8L4 19.5l1-3.6a6.8 6.8 0 0 1-1-4.4Z" />
+      <path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01" strokeWidth="2.2" />
+    </>
+  ),
+};
+
+// 5. Un bloque por profesional: su icono, el nombre grande y lo que te aporta
 function Profesionales({ copy }: { copy: Portada["profesionales"] }) {
   return (
     <section className="bg-bg py-12 sm:py-24">
@@ -188,8 +224,15 @@ function Profesionales({ copy }: { copy: Portada["profesionales"] }) {
           <ul className="border-t border-text/20">
             {copy.roles.map((r, i) => (
               <li key={r.id} className="border-b border-text/20">
-                <Reveal delay={i * 70} className="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6 sm:py-6">
-                  <h3 className="font-display text-2xl font-normal text-accent">{r.nombre}</h3>
+                <Reveal delay={i * 70} className="grid gap-1 py-4 sm:grid-cols-[15rem_1fr] sm:gap-6 sm:py-6">
+                  <h3 className="flex items-center gap-3 font-display text-2xl font-normal text-accent">
+                    <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/20 bg-accent/5">
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        {ICONO_PRO[r.icono]}
+                      </svg>
+                    </span>
+                    {r.nombre}
+                  </h3>
                   <p className="text-text sm:text-lg">{r.devuelve}</p>
                 </Reveal>
               </li>
@@ -201,7 +244,7 @@ function Profesionales({ copy }: { copy: Portada["profesionales"] }) {
   );
 }
 
-// 4. Análisis de laboratorio y plan, resumido: texto a la izquierda, edad KUOVA de ejemplo a la derecha
+// 4. Análisis de laboratorio y plan, resumido (antes de las imágenes médicas: es lo que se vende): texto a la izquierda, edad KUOVA de ejemplo a la derecha
 function MasLejos({ copy }: { copy: Portada["mas_lejos"] }) {
   return (
     <section className="relative isolate overflow-hidden bg-bg-soft py-12 sm:py-24">
@@ -249,7 +292,7 @@ function FranjaPro({ copy }: { copy: Portada["franja_pro"] }) {
   );
 }
 
-// 6. Privacidad: cuatro compromisos numerados, en primera persona
+// 6. Privacidad: cuatro compromisos numerados
 function Compromisos({ copy }: { copy: Portada["compromisos"] }) {
   return (
     <section id="privacidad" className="scroll-mt-20 bg-bg py-12 sm:py-24">

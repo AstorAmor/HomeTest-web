@@ -61,136 +61,14 @@ export function PanelHistorial({ copy }: { copy: Portada["hero"]["panel"] }) {
   );
 }
 
-type Paneles = Portada["recorrido"]["paneles"];
-
-// Mide: el reloj de anoche y el análisis, uno junto al otro
-export function PanelMide({ p }: { p: Paneles }) {
-  return (
-    <div className="vidrio p-5">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-muted">{p.mide_reloj}</p>
-      <div className="mt-3 flex items-center gap-4">
-        <svg viewBox="0 0 60 60" className="h-16 w-16 shrink-0" aria-hidden>
-          <circle cx="30" cy="30" r="25" fill="none" stroke="rgb(240 239 230 / 0.1)" strokeWidth="3" />
-          <circle cx="30" cy="30" r="25" fill="none" stroke="#83D6B4" strokeWidth="3" strokeLinecap="round" strokeDasharray="157" strokeDashoffset="34" transform="rotate(-90 30 30)" />
-        </svg>
-        <dl className="space-y-2 text-sm">
-          <div>
-            <dt className="text-xs text-text-muted">{p.mide_sueno}</dt>
-            <dd className="font-medium tabular-nums">{p.mide_sueno_valor}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-text-muted">{p.mide_pulso}</dt>
-            <dd className="font-medium tabular-nums">{p.mide_pulso_valor}</dd>
-          </div>
-        </dl>
-      </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-text/10 px-3 py-2.5">
-        <span className="flex items-center gap-2 text-sm">
-          <IconoDoc tipo="analitica" className="h-4 w-4 text-gold" />
-          {p.mide_lab}
-        </span>
-        <span className="text-xs font-medium text-accent">{p.mide_lab_valor}</span>
-      </div>
-    </div>
-  );
-}
-
-// Registra: la zona para subir y los documentos que ya están dentro
-export function PanelRegistra({ p }: { p: Paneles }) {
-  return (
-    <div className="vidrio p-5">
-      <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-text/25 px-3 py-3 text-sm text-text-muted">
-        <svg viewBox="0 0 24 24" className="h-4 w-4 text-accent" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-          <path d="M12 16V5m0 0-4 4m4-4 4 4M5 19h14" />
-        </svg>
-        {p.registra_subir}
-      </div>
-      <ul className="mt-3 divide-y divide-text/10">
-        {p.registra_docs.map((d) => (
-          <li key={d.titulo} className="flex items-center justify-between gap-3 py-2.5">
-            <span className="flex items-center gap-2.5 text-sm">
-              <IconoDoc tipo={d.tipo} className="h-4 w-4 text-accent" />
-              {d.titulo}
-            </span>
-            <span className="text-[11px] uppercase tracking-[0.08em] text-text-muted">{d.detalle}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// Entiende: un marcador en tres análisis, con la banda del rango del laboratorio
-export function PanelEntiende({ p }: { p: Paneles }) {
-  const W = 260, H = 96, MAX = 80;
-  const y = (v: number) => H - 8 - (v / MAX) * (H - 16);
-  const xs = p.entiende_valores.map((_, i) => 20 + (i * (W - 40)) / Math.max(1, p.entiende_valores.length - 1));
-  const d = p.entiende_valores.map((v, i) => `${i ? "L" : "M"}${xs[i]} ${y(v)}`).join(" ");
-  const ultimo = p.entiende_valores[p.entiende_valores.length - 1];
-  return (
-    <div className="vidrio max-w-md p-5">
-      <div className="flex items-baseline justify-between">
-        <p className="font-medium">{p.entiende_marcador}</p>
-        <p className="text-2xl font-light tabular-nums">
-          {ultimo}
-          <span className="ml-1 text-xs text-text-muted">{p.entiende_unidad}</span>
-        </p>
-      </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-auto w-full" aria-hidden>
-        <rect x="0" y={y(80)} width={W} height={y(30) - y(80)} rx="6" fill="#83D6B4" opacity="0.12" />
-        <text x={W - 6} y={y(80) + 12} textAnchor="end" fontSize="9" fill="#96A69E">
-          {p.entiende_rango}
-        </text>
-        <path d={d} fill="none" stroke="#F0EFE6" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        {p.entiende_valores.map((v, i) => (
-          <circle key={i} cx={xs[i]} cy={y(v)} r="4" fill={i === p.entiende_valores.length - 1 ? "#83D6B4" : "#F7F3E6"} stroke="#0F2722" strokeWidth="2" />
-        ))}
-      </svg>
-      <div className="mt-1 flex justify-between px-2 text-[11px] text-text-muted">
-        {p.entiende_hitos.map((h) => (
-          <span key={h}>{h}</span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// Actúa: qué ve cada profesional (interruptores) y el plan que vuelve
-export function PanelActua({ p }: { p: Paneles }) {
-  return (
-    <div className="vidrio p-5">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-muted">{p.actua_titulo}</p>
-      <ul className="mt-3 space-y-2.5">
-        {p.actua_profesionales.map((x) => (
-          <li key={x.nombre} className="flex items-center justify-between gap-3">
-            <span>
-              <span className="block text-sm font-medium">{x.nombre}</span>
-              <span className="block text-xs text-text-muted">{x.ve}</span>
-            </span>
-            <span aria-hidden className={`relative h-5 w-9 shrink-0 rounded-full ${x.activo ? "bg-accent/80" : "bg-text/15"}`}>
-              <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-[#F7F3E6] transition-all ${x.activo ? "left-[1.1rem]" : "left-0.5"}`} />
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 flex items-center gap-2 rounded-xl border border-gold/40 px-3 py-2.5 text-sm text-gold">
-        <IconoDoc tipo="informe" className="h-4 w-4" />
-        {p.actua_plan}
-      </p>
-    </div>
-  );
-}
-
-// Visor de imágenes médicas con una imagen de ejemplo dibujada con código (un corte sagital de rodilla
-// estilizado, sin datos de ninguna persona) y la marca Kuova. Solo enseña lo que el visor hace
-// para el paciente: ver, pasar cortes, brillo y contraste y compartir. Ninguna herramienta de medida.
-// Cuando Astor aporte una imagen de ejemplo real con licencia libre, puede sustituir al dibujo.
+// Visor de imágenes médicas: una resonancia real de rodilla con licencia abierta y la marca Kuova. Solo
+// enseña lo que el visor hace para el paciente: ver, pasar cortes, brillo y contraste y compartir.
+// Ninguna herramienta de medida.
 export function PanelVisor({ v }: { v: Portada["recorrido"]["visor"] }) {
   return (
     <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#050b0a] shadow-2xl">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
         <span className="font-logo text-sm tracking-[0.22em] text-[#F0EFE6]">KUOVA</span>
-        <span className="rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/55">{v.nota}</span>
       </div>
       {/* Resonancia real de una rodilla, con licencia abierta (Wikimedia Commons, CC BY-SA 4.0: hay que
           citar al autor, de ahí el crédito de abajo). Recortada a 4:3 y en grises; sin herramientas de medida. */}
