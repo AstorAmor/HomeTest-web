@@ -11,7 +11,8 @@ import type { Portada } from "@/lib/content";
 import { localePath, type Lang } from "@/lib/i18n";
 
 // Portada de la estrategia 2027 (encargo web de la revisión integral del 27/11/2026, tarea W3).
-// Orden (comentarios de Astor del 28/11): promesa con la órbita de datos · el problema (Hoy / Con Kuova) ·
+// Orden (comentarios de Astor del 28/11): promesa · el problema (Hoy / Con Kuova), con la órbita de datos
+// al lado (el 29/11 Astor la quitó de delante del vídeo: «llegado el punto en la página») ·
 // Mide · Registra · Entiende · Actúa, con la foto y la escena animada de la portada anterior · análisis
 // de laboratorio · imágenes médicas · un bloque por profesional · franja para profesionales ·
 // compromisos · quién hay detrás · 7 preguntas · lista de espera, firmada con el lema.
@@ -26,7 +27,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
   return (
     <>
       <Hero copy={copy.hero} lang={lang} />
-      <Problema copy={copy.problema} />
+      <Problema copy={copy.problema} orbita={copy.hero.orbita} />
       <Recorrido copy={copy.recorrido} />
       <MasLejos copy={copy.mas_lejos} />
       <Visor copy={copy.recorrido.visor} />
@@ -40,8 +41,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
   );
 }
 
-// 1. La promesa, con el vídeo de la portada de fondo y, a la derecha (debajo en el móvil), la órbita
-// con todo lo que reúne Kuova.
+// 1. La promesa, con el vídeo de la portada de fondo, sin nada delante.
 // El velo crema es más denso en el móvil (de arriba abajo) para que el subtítulo se lea sobre el vídeo.
 function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
   return (
@@ -70,22 +70,22 @@ function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
               </Link>
             </div>
           </div>
-          <div className="aparece-arriba [animation-delay:480ms]">
-            <Orbita copy={copy.orbita} />
-          </div>
         </div>
       </Container>
     </section>
   );
 }
 
-// 2. El problema, como tabla de dos columnas: lo de hoy, tachado en gris; lo de Kuova, en verde
-function Problema({ copy }: { copy: Portada["problema"] }) {
+// 2. El problema, como tabla de dos columnas: lo de hoy, en gris; lo de Kuova, en verde. Al lado (debajo
+// en el móvil), la órbita con todo lo que Kuova junta en un sitio: es la respuesta a «están repartidos».
+function Problema({ copy, orbita }: { copy: Portada["problema"]; orbita: Portada["hero"]["orbita"] }) {
   return (
     <section className="bg-bg py-12 sm:py-24">
       <Container>
-        <Reveal>
-          <h2 className="max-w-3xl text-balance font-display text-4xl font-normal leading-[1.1] tracking-tight text-text sm:text-5xl">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+          <div>
+            <Reveal>
+              <h2 className="max-w-3xl text-balance font-display text-4xl font-normal leading-[1.1] tracking-tight text-text sm:text-5xl">
             {copy.titulo} <span className="text-accent-light">{copy.destacado}</span>
           </h2>
         </Reveal>
@@ -106,7 +106,12 @@ function Problema({ copy }: { copy: Portada["problema"] }) {
               ))}
             </tbody>
           </table>
-        </Reveal>
+            </Reveal>
+          </div>
+          <Reveal delay={200}>
+            <Orbita copy={orbita} />
+          </Reveal>
+        </div>
       </Container>
     </section>
   );
