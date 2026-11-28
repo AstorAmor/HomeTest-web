@@ -4,7 +4,7 @@
   "titulo_seo": "Guarda y ve tus resonancias y radiografías sin CD (DICOM)",
   "descripcion": "Guarda tus radiografías, resonancias y TAC, ábrelas en el móvil o en el navegador y compártelas con tu médico con un enlace. Sin CD y sin instalar nada.",
   "eyebrow": "Imágenes médicas",
-  "titulo": "Tus resonancias, sin CD.",
+  "titulo": "Todos tus informes e imágenes médicas, en un único sitio.",
   "texto": "Guardas tus radiografías, resonancias y TAC, las ves en el navegador o en el móvil y las compartes con tu médico con un enlace.",
   "pasos": [
     { "titulo": "Guárdalas", "texto": "Sube la carpeta del CD o el archivo ZIP que te dio la clínica. Las imágenes van en formato DICOM, el de cualquier hospital." },

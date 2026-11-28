@@ -9,7 +9,7 @@
     "eyebrow": "Salud preventiva y longevidad · España",
     "titulo": "Conócete mejor.",
     "titulo_2": "Vive mejor.",
-    "subtitulo": "Entiende tus análisis y sigue tu evolución, con todo tu historial a mano: análisis, informes e imágenes médicas, tu reloj y tu día a día. Y compártelo con tus profesionales cuando tú quieras.",
+    "subtitulo": "Análisis, informes, imágenes médicas y los datos de tu reloj, en un solo historial. Entiende cada valor, sigue su evolución y compártelo con tus profesionales.",
     "cta": "Únete a la lista de espera",
     "cta_2": "Soy profesional",
     "imagen": "/images/inicio/portada-carrusel.jpg",
@@ -100,11 +100,15 @@
     },
     "visor": {
       "eyebrow": "Imágenes médicas",
-      "titulo": "Tus resonancias,",
-      "destacado": "sin CD.",
-      "texto": "Guarda tus radiografías, resonancias y TAC, ábrelas en el móvil o en el navegador y compártelas con tu médico con un enlace.",
+      "titulo": "Todos tus informes e imágenes médicas,",
+      "destacado": "en un único sitio.",
+      "texto": "Radiografías, resonancias y TAC, junto a sus informes y a tus análisis. Se abren en el móvil o en el navegador y se comparten con un enlace. Adiós al CD.",
       "enlace": "Cómo se guardan tus imágenes",
       "nota": "Imagen de ejemplo",
+      "imagen": "/images/portada/visor-rodilla.webp",
+      "imagen_alt": "Resonancia de rodilla de ejemplo, corte sagital",
+      "credito": "Imagen: Ptrump16 · CC BY-SA 4.0",
+      "credito_url": "https://commons.wikimedia.org/wiki/File:Knee_MRI_T1_TSE_Sagittal.jpg",
       "corte": "Corte",
       "brillo": "Brillo y contraste",
       "compartir": "Compartir"
@@ -112,13 +116,13 @@
   },
   "profesionales": {
     "eyebrow": "Con tus profesionales",
-    "titulo": "Lo que te devuelve cada uno",
-    "texto": "Ven lo que tú decides compartir. A cambio, un plan hecho con tus datos, nada genérico.",
+    "titulo": "Menos suposiciones. Mejores planes.",
+    "texto": "Cada profesional ve solo lo que eliges compartir, y trabaja con tus datos reales delante.",
     "roles": [
-      { "id": "dietista-nutricionista", "nombre": "Dietista-nutricionista", "devuelve": "Tu menú de la semana, hecho con tu analítica delante y con lo que te gusta comer." },
-      { "id": "entrenador", "nombre": "Entrenador", "devuelve": "Tu programa serie a serie, con las cargas ajustadas a lo que has hecho de verdad y a cómo has dormido." },
-      { "id": "medico", "nombre": "Médico", "devuelve": "Una consulta que empieza con tu evolución sobre la mesa: análisis, informes e imágenes, ordenados." },
-      { "id": "psicologo", "nombre": "Psicólogo", "devuelve": "Sesiones que parten de cómo han ido tus semanas: tu sueño y tu ánimo, si decides compartirlos." }
+      { "id": "dietista-nutricionista", "nombre": "Dietista-nutricionista", "devuelve": "Un menú semanal construido sobre tu analítica y lo que te gusta comer." },
+      { "id": "entrenador", "nombre": "Entrenador", "devuelve": "Cargas que se ajustan a lo que entrenaste de verdad y a cómo dormiste." },
+      { "id": "medico", "nombre": "Médico", "devuelve": "Llegas a consulta con tu evolución ordenada. Los diez minutos dan para más." },
+      { "id": "psicologo", "nombre": "Psicólogo", "devuelve": "Tus semanas de sueño y ánimo, sobre la mesa desde la primera sesión. Si decides compartirlas." }
     ]
   },
   "mas_lejos": {

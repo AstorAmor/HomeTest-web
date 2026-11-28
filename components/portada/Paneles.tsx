@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Portada } from "@/lib/content";
 
 // Paneles de la portada nueva: ilustraciones de la app hechas con código, con datos de ejemplo.
@@ -191,39 +192,20 @@ export function PanelVisor({ v }: { v: Portada["recorrido"]["visor"] }) {
         <span className="font-logo text-sm tracking-[0.22em] text-[#F0EFE6]">KUOVA</span>
         <span className="rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/55">{v.nota}</span>
       </div>
-      <svg viewBox="0 0 320 240" className="block h-auto w-full" role="img" aria-label={v.nota}>
-        <defs>
-          <radialGradient id="hueso" cx="50%" cy="45%" r="60%">
-            <stop offset="0" stopColor="#cfcfcf" />
-            <stop offset="0.7" stopColor="#8d8d8d" />
-            <stop offset="1" stopColor="#3a3a3a" />
-          </radialGradient>
-          <radialGradient id="blando" cx="50%" cy="50%" r="55%">
-            <stop offset="0" stopColor="#5a5a5a" />
-            <stop offset="1" stopColor="#0b0b0b" />
-          </radialGradient>
-          <filter id="grano">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" />
-            <feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.18 0" />
-            <feComposite in2="SourceGraphic" operator="in" />
-          </filter>
-        </defs>
-        <rect width="320" height="240" fill="#000" />
-        <ellipse cx="160" cy="120" rx="118" ry="128" fill="url(#blando)" />
-        {/* Fémur */}
-        <path d="M112 -10 L208 -10 L214 70 C222 96 214 112 186 116 L134 116 C106 112 98 96 106 70 Z" fill="url(#hueso)" />
-        {/* Tibia */}
-        <path d="M118 132 L202 132 C214 140 210 156 200 168 L196 250 L124 250 L120 168 C110 156 106 140 118 132 Z" fill="url(#hueso)" />
-        {/* Cartílago y menisco */}
-        <path d="M106 118 C130 126 190 126 214 118" stroke="#e6e6e6" strokeWidth="2.2" fill="none" opacity="0.8" />
-        <path d="M112 128 C136 122 184 122 208 128" stroke="#9a9a9a" strokeWidth="3" fill="none" opacity="0.7" />
-        {/* Rótula */}
-        <ellipse cx="236" cy="86" rx="14" ry="26" fill="url(#hueso)" />
-        <rect width="320" height="240" filter="url(#grano)" />
-        <text x="10" y="18" fontSize="9" fill="#9fb0a8" fontFamily="ui-sans-serif, system-ui">
-          {v.corte} 12 / 24
-        </text>
-      </svg>
+      {/* Resonancia real de una rodilla, con licencia abierta (Wikimedia Commons, CC BY-SA 4.0: hay que
+          citar al autor, de ahí el crédito de abajo). Recortada a 4:3 y en grises; sin herramientas de medida. */}
+      <div className="relative aspect-[4/3] bg-black">
+        <Image src={v.imagen} alt={v.imagen_alt} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+        <span className="absolute left-3 top-2 text-[11px] text-[#9fb0a8]">{v.corte} 12 / 24</span>
+        <a
+          href={v.credito_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute bottom-1.5 right-2 text-[9px] text-white/45 hover:text-white/75"
+        >
+          {v.credito}
+        </a>
+      </div>
       <div className="flex items-center gap-2 border-t border-white/10 px-4 py-3 text-xs text-white/70">
         <span className="rounded-full border border-white/15 px-3 py-1">‹ ›</span>
         <span className="rounded-full border border-white/15 px-3 py-1">{v.brillo}</span>
