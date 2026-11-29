@@ -8,7 +8,7 @@ import Escenario from "../inicio/Escenario";
 import Orbita from "./Orbita";
 import { PanelEdad, PanelVisor } from "./Paneles";
 import type { Portada } from "@/lib/content";
-import { localePath, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 // Portada de la estrategia 2027 (encargo web de la revisión integral del 27/11/2026, tarea W3).
 // Orden (comentarios de Astor del 28/11): promesa · el problema (Hoy / Con Kuova), con la órbita de datos
@@ -26,7 +26,7 @@ const etiqueta = "text-xs font-semibold uppercase tracking-[0.18em]";
 export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang }) {
   return (
     <>
-      <Hero copy={copy.hero} lang={lang} />
+      <Hero copy={copy.hero} />
       <Problema copy={copy.problema} orbita={copy.hero.orbita} />
       <Recorrido copy={copy.recorrido} />
       <MasLejos copy={copy.mas_lejos} />
@@ -43,7 +43,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
 
 // 1. La promesa, con el vídeo de la portada de fondo, sin nada delante.
 // El velo crema es más denso en el móvil (de arriba abajo) para que el subtítulo se lea sobre el vídeo.
-function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
+function Hero({ copy }: { copy: Portada["hero"] }) {
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-bg-soft">
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -62,9 +62,10 @@ function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
             </h1>
             <p className="aparece-arriba mt-6 max-w-xl text-pretty text-lg text-text/85 [animation-delay:240ms] sm:text-xl">{copy.subtitulo}</p>
             <div className="aparece-arriba mt-9 flex flex-col gap-3 [animation-delay:360ms] sm:flex-row">
-              <Link href={localePath(lang, "/#lista-de-espera")} className={`${boton} bg-accent text-on-accent hover:bg-accent-hover`}>
+              {/* Ancla nativa: con Link, Next salta de golpe; así baja con desplazamiento suave (globals.css) */}
+              <a href="#lista-de-espera" className={`${boton} bg-accent text-on-accent hover:bg-accent-hover`}>
                 {copy.cta}
-              </Link>
+              </a>
               <Link href="/profesionales" className={`${boton} border border-accent/20 bg-white/50 text-accent backdrop-blur hover:bg-white/75`}>
                 {copy.cta_2}
               </Link>
@@ -86,7 +87,7 @@ function Problema({ copy, orbita }: { copy: Portada["problema"]; orbita: Portada
           <div>
             <Reveal>
               <h2 className="max-w-3xl text-balance font-display text-4xl font-normal leading-[1.1] tracking-tight text-text sm:text-5xl">
-            {copy.titulo} <span className="text-accent-light">{copy.destacado}</span>
+            {copy.titulo} <span className="block text-accent-light">{copy.destacado}</span>
           </h2>
         </Reveal>
         <Reveal delay={100}>
@@ -127,7 +128,7 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
         <Reveal className="mx-auto max-w-2xl pb-4 pt-14 text-center sm:pt-24">
           <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
           <h2 className="mt-4 text-balance font-display text-4xl font-normal tracking-tight text-text sm:text-6xl">
-            {copy.titulo} <span className="text-accent-light">{copy.destacado}</span>
+            {copy.titulo}{copy.destacado && <span className="text-accent-light"> {copy.destacado}</span>}
           </h2>
         </Reveal>
         <ol>

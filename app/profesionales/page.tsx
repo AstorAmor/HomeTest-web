@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/landing/Reveal";
 import { Bloque, Cabecera, etiqueta, jsonLdPagina } from "@/components/estrategia/Pagina";
-import { PanelAgenda, PanelDieta, PanelEntreno, PanelVideollamada } from "@/components/estrategia/PanelesPortal";
+import { FichaPaciente, PanelAgenda, PanelDieta, PanelEntreno, PanelVideollamada } from "@/components/estrategia/PanelesPortal";
 import Solicitar from "@/components/estrategia/Solicitar";
 import Container from "@/components/ui/Container";
 import c from "@/content/profesionales.json";
@@ -33,10 +33,17 @@ export default function Profesionales() {
         <JsonLd key={i} data={d} />
       ))}
 
-      <Cabecera eyebrow={c.eyebrow} titulo={c.titulo} texto={c.texto}>
-        <a href="#solicitar" className="rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-light">
-          {c.cta}
-        </a>
+      <Cabecera
+        eyebrow={c.eyebrow}
+        titulo={c.titulo}
+        texto={c.texto}
+        accion={
+          <a href="#solicitar" className="rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-light">
+            {c.cta}
+          </a>
+        }
+      >
+        <FichaPaciente />
       </Cabecera>
 
       <Bloque titulo={c.roles_titulo}>

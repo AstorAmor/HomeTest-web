@@ -27,9 +27,13 @@ export interface DatosRegistro {
 }
 
 // Paso «Registra» de la portada 2027: el check-in del día (energía, ánimo, digestión y ciclo) y, al lado,
-// el historial: la analítica con sus valores en rango y fuera, la resonancia con su miniatura y el
+// el historial: la analítica con el círculo de la app (en rango y fuera), la resonancia con su miniatura y el
 // informe en PDF. Datos de ejemplo (content/portada.json → recorrido.pasos[1].escena).
 const FASES_ESCENA = [700, 800, 700, 700, 900, 700, 700, 700, 3600] as const;
+
+// El círculo de la analítica
+const R = 16;
+const LARGO = 2 * Math.PI * R;
 
 export default function EscenaRegistro({ datos, activa }: { datos: DatosRegistro; activa: boolean }) {
   const { fase } = useFases(activa, FASES_ESCENA);
@@ -72,33 +76,39 @@ export default function EscenaRegistro({ datos, activa }: { datos: DatosRegistro
       <div className="vidrio entra ml-[14%] p-[1em]" data-on={fase >= 5}>
         <p className="etiqueta-escena">{datos.historial}</p>
         <ul className="mt-[0.5em] space-y-[0.6em]">
-          <li className="entra" data-on={fase >= 6}>
-            <div className="flex items-baseline justify-between gap-[0.6em]">
-              <span className="text-[0.88em] font-medium">{datos.analitica}</span>
-              <span className="text-[0.68em] text-text-muted">{datos.analitica_detalle}</span>
-            </div>
-            {/* Un trazo por valor: en jade los que están en rango, en oro los de fuera */}
-            <div className="mt-[0.4em] flex gap-[0.14em]">
-              {Array.from({ length: total }, (_, i) => (
-                <span
-                  key={i}
-                  className="h-[0.75em] flex-1 rounded-[0.1em] transition-opacity duration-300"
-                  style={{
-                    backgroundColor: i < datos.en_rango ? "rgb(131 214 180 / 0.7)" : "#D8B978",
-                    opacity: fase >= 6 ? 1 : 0.15,
-                    transitionDelay: fase >= 6 ? `${i * 25}ms` : "650ms",
-                  }}
+          <li className="entra flex items-center gap-[0.7em]" data-on={fase >= 6}>
+            {/* El círculo de la app: el arco jade son los valores en rango; el oro, los de fuera */}
+            <span className="relative flex h-[2.6em] w-[2.6em] shrink-0 items-center justify-center">
+              <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
+                <circle cx="20" cy="20" r={R} fill="none" stroke="#D8B978" strokeWidth="3.5" />
+                <circle
+                  cx="20"
+                  cy="20"
+                  r={R}
+                  fill="none"
+                  stroke="#83D6B4"
+                  strokeWidth="3.5"
+                  strokeDasharray={LARGO}
+                  strokeDashoffset={fase >= 6 ? LARGO * (1 - datos.en_rango / total) : LARGO}
+                  style={{ transition: fase >= 6 ? "stroke-dashoffset 1100ms ease-out 150ms" : "stroke-dashoffset 0s 650ms" }}
                 />
-              ))}
-            </div>
-            <div className="mt-[0.35em] flex justify-between text-[0.66em] text-text-muted">
-              <span>
-                <b className="font-semibold text-accent">{datos.en_rango}</b> {datos.en_rango_texto}
+              </svg>
+              <span className="text-[0.78em] font-semibold tabular-nums">{total}</span>
+            </span>
+            <span className="flex-1">
+              <span className="flex items-baseline justify-between gap-[0.6em]">
+                <span className="text-[0.88em] font-medium">{datos.analitica}</span>
+                <span className="text-[0.68em] text-text-muted">{datos.analitica_detalle}</span>
               </span>
-              <span>
-                <b className="font-semibold text-gold">{datos.fuera}</b> {datos.fuera_texto}
+              <span className="mt-[0.15em] flex gap-[0.9em] text-[0.68em] text-text-muted">
+                <span>
+                  <b className="font-semibold text-accent">{datos.en_rango}</b> {datos.en_rango_texto}
+                </span>
+                <span>
+                  <b className="font-semibold text-gold">{datos.fuera}</b> {datos.fuera_texto}
+                </span>
               </span>
-            </div>
+            </span>
           </li>
           <li className="entra flex items-center gap-[0.7em]" data-on={fase >= 7} style={escalon(fase >= 7, 0)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -146,3 +146,66 @@ export function PanelDieta() {
     </Tarjeta>
   );
 }
+
+// Cabecera de /profesionales (29/11): lo que un paciente de ejemplo comparte con su profesional. Cinco
+// datos a la vista y uno en gris, «no compartido»: enseña los datos y, a la vez, que decide el paciente.
+const ICONO_FICHA: Record<string, JSX.Element> = {
+  analitica: <path d="M12 3.5c3 3.6 5 6.6 5 9.2a5 5 0 0 1-10 0c0-2.6 2-5.6 5-9.2Z" />,
+  sueno: <path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5Z" />,
+  pasos: <path d="M8 3.5c1.8 0 2.6 2 2.4 4.3-.2 2-1 3-2.4 3s-2.3-1.1-2.4-3C5.4 5.5 6.2 3.5 8 3.5ZM16 9.5c1.8 0 2.6 2 2.4 4.3-.2 2-1 3-2.4 3s-2.3-1.1-2.4-3c-.2-2.3.6-4.3 2.4-4.3ZM6.6 13.5h2.8M14.6 19.5h2.8" />,
+  entreno: <path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11" />,
+  imagen: <path d="M4 4h16v16H4zM9 8v8M12 7v10M15 8v8" />,
+  animo: <path d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM8.8 14.2q3.2 2.6 6.4 0" />,
+};
+
+function IconoFicha({ tipo, apagado }: { tipo: string; apagado?: boolean }) {
+  return (
+    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${apagado ? "border border-dashed border-text/25 text-text-muted" : "bg-accent/15 text-accent"}`}>
+      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        {ICONO_FICHA[tipo]}
+      </svg>
+    </span>
+  );
+}
+
+export function FichaPaciente() {
+  const f = c.ficha;
+  return (
+    <figure className="w-full max-w-sm">
+      <div className="vidrio p-5 text-[14px]">
+        <div className="flex items-center justify-between gap-3">
+          <p className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/20 text-xs font-semibold text-accent ring-1 ring-accent/40">LM</span>
+            <span>
+              <span className="block font-semibold">{f.paciente}</span>
+              <span className="block text-xs text-text-muted">{f.comparte}</span>
+            </span>
+          </p>
+          <span className="text-[11px] uppercase tracking-[0.1em] text-text-muted">{f.nota}</span>
+        </div>
+        <ul className="mt-4 divide-y divide-text/10">
+          {f.filas.map((fila) => (
+            <li key={fila.titulo} className="flex items-center gap-3 py-2.5">
+              <IconoFicha tipo={fila.tipo} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-medium">{fila.titulo}</span>
+                <span className="block truncate text-xs text-text-muted">{fila.detalle}</span>
+              </span>
+              <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M4.5 10.5l3.500 3.500 7.500-8" />
+              </svg>
+            </li>
+          ))}
+          <li className="flex items-center gap-3 py-2.5 opacity-60">
+            <IconoFicha tipo="animo" apagado />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-medium">{f.oculto.titulo}</span>
+              <span className="block truncate text-xs text-text-muted">{f.oculto.detalle}</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <figcaption className="mt-3 text-center text-xs text-text-muted">{f.pie}</figcaption>
+    </figure>
+  );
+}

@@ -9,14 +9,22 @@ export interface DatosSueno {
   fases: { nombre: string; duracion: string }[];
   pasos: string;
   pasos_valor: string;
+  pasos_objetivo: string;
   dias: string[];
   pulso: string;
+  pulso_reposo: string;
   pulso_valor: string;
+  pulso_unidad: string;
+  hrv: string;
+  hrv_valor: string;
+  pulso_dia: string;
 }
 
-// Paso «Mide» de la portada 2027: el reloj sincroniza y se dibuja la noche por fases (profundo, ligero,
-// REM y despierto, de abajo arriba como en las apps de sueño), con su reparto; debajo, los pasos de la
-// semana y el pulso en reposo. Colores de la app, apagados: jade, oro y marfil.
+// Paso «Mide» de la portada 2027, en tres tarjetas (comentarios de Astor del 29/11): el sueño por fases
+// (profundo, ligero, REM y despierto, de abajo arriba como en las apps de sueño); los pasos, con su anillo
+// de objetivo y la semana; y el pulso, más grande: en reposo, HRV, un corazón que late y la curva del día
+// (una curva de pulsaciones, no un electrocardiograma: la app no hace esa prueba).
+// Colores de la app, apagados: jade, oro y marfil.
 const FASES_ESCENA = [700, 1800, 1100, 1100, 3600] as const;
 
 // Nivel de cada fase (0 arriba) y su color
@@ -43,6 +51,17 @@ const SEMANA = [6.2, 8.9, 7.4, 10.1, 5.8, 9.3, 8.4];
 const W = 300;
 const FILA = 15;
 
+// Objetivo de pasos: 8412 de 10 000
+const PROGRESO = 0.84;
+const R = 17;
+const LARGO = 2 * Math.PI * R;
+
+// Pulso de las últimas 24 h (lpm): bajo de noche, picos al moverse
+const DIA = [58, 55, 53, 52, 54, 53, 55, 62, 74, 70, 68, 72, 88, 76, 70, 69, 73, 71, 104, 118, 92, 74, 66, 60];
+const PW = 200;
+const PH = 46;
+const CURVA = DIA.map((v, i) => `${i ? "L" : "M"}${((i / (DIA.length - 1)) * PW).toFixed(1)} ${(PH - 3 - ((v - 48) / 74) * (PH - 6)).toFixed(1)}`).join(" ");
+
 export default function EscenaSueno({ datos, activa }: { datos: DatosSueno; activa: boolean }) {
   const { fase } = useFases(activa, FASES_ESCENA);
   let x = 0;
@@ -53,7 +72,8 @@ export default function EscenaSueno({ datos, activa }: { datos: DatosSueno; acti
   });
 
   return (
-    <div className="vidrio entra w-[80%] p-[1.2em] sm:w-[62%]" data-on={fase >= 1}>
+    <div className="flex w-[88%] flex-col gap-[0.6em] sm:w-[66%]">
+      <div className="vidrio entra p-[1.1em]" data-on={fase >= 1}>
       <span className="inline-flex items-center gap-[0.5em] text-[0.68em] font-semibold uppercase tracking-[0.1em] text-text-muted">
         <span className="latido h-[0.5em] w-[0.5em] rounded-full bg-accent" />
         {datos.estado}
@@ -96,31 +116,82 @@ export default function EscenaSueno({ datos, activa }: { datos: DatosSueno; acti
         })}
       </ul>
 
-      <div className="mt-[0.9em] grid grid-cols-[1.4fr_1fr] gap-[0.9em] border-t border-text/10 pt-[0.8em]">
-        <div className="entra" data-on={fase >= 3}>
-          <div className="flex items-baseline justify-between gap-[0.4em]">
-            <span className="text-[0.76em] text-text-muted">{datos.pasos}</span>
-            <span className="text-[0.95em] font-medium tabular-nums">{datos.pasos_valor}</span>
+      </div>
+
+      <div className="grid grid-cols-[1fr_1.3fr] gap-[0.6em]">
+        {/* Pasos: anillo de objetivo y la semana */}
+        <div className="vidrio entra p-[1em]" data-on={fase >= 3}>
+          <p className="text-[0.95em] font-medium">{datos.pasos}</p>
+          <div className="mt-[0.5em] flex items-center gap-[0.7em]">
+            <svg viewBox="0 0 40 40" className="h-[3.2em] w-[3.2em] shrink-0 -rotate-90" aria-hidden>
+              <circle cx="20" cy="20" r={R} fill="none" stroke="rgb(240 239 230 / 0.12)" strokeWidth="3.5" />
+              <circle
+                cx="20"
+                cy="20"
+                r={R}
+                fill="none"
+                stroke="#83D6B4"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeDasharray={LARGO}
+                strokeDashoffset={fase >= 3 ? LARGO * (1 - PROGRESO) : LARGO}
+                style={{ transition: fase >= 3 ? "stroke-dashoffset 1300ms ease-out 200ms" : "stroke-dashoffset 0s 650ms" }}
+              />
+            </svg>
+            <span>
+              <span className="block text-[1.3em] font-light leading-none tabular-nums">{datos.pasos_valor}</span>
+              <span className="mt-[0.3em] block text-[0.68em] text-text-muted">{datos.pasos_objetivo}</span>
+            </span>
           </div>
-          <div className="mt-[0.45em] flex h-[2.4em] items-end gap-[0.25em]">
+          <div className="mt-[0.7em] flex h-[1.9em] items-end gap-[0.22em]">
             {SEMANA.map((v, i) => (
               <span key={i} className="flex flex-1 flex-col items-center gap-[0.2em]">
                 <span
                   className="w-full rounded-[0.2em] transition-[height] duration-700 ease-out"
                   style={{
-                    height: fase >= 3 ? `${(v / 10.5) * 1.6}em` : "0.15em",
+                    height: fase >= 3 ? `${(v / 10.5) * 1.2}em` : "0.15em",
                     backgroundColor: i === SEMANA.length - 1 ? "#83D6B4" : "rgb(131 214 180 / 0.35)",
                     transitionDelay: fase >= 3 ? `${i * 70}ms` : "650ms",
                   }}
                 />
-                <span className="text-[0.55em] leading-none text-text-muted">{datos.dias[i]}</span>
+                <span className="text-[0.52em] leading-none text-text-muted">{datos.dias[i]}</span>
               </span>
             ))}
           </div>
         </div>
-        <div className="entra flex flex-col justify-between" data-on={fase >= 4}>
-          <span className="text-[0.76em] text-text-muted">{datos.pulso}</span>
-          <span className="text-[1.35em] font-light tabular-nums">{datos.pulso_valor}</span>
+
+        {/* Pulso: en reposo en grande, HRV, un corazón que late y la curva del día */}
+        <div className="vidrio entra flex flex-col p-[1em]" data-on={fase >= 4}>
+          <div className="flex items-center justify-between">
+            <p className="text-[0.95em] font-medium">{datos.pulso}</p>
+            <svg viewBox="0 0 24 24" className="corazon-late h-[1.25em] w-[1.25em] text-[#E58A7B]" fill="currentColor" aria-hidden>
+              <path d="M12 20.5s-8-4.700-8-10.600A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.900c0 5.900-8 10.600-8 10.600Z" />
+            </svg>
+          </div>
+          <div className="mt-[0.35em] flex items-end justify-between gap-[0.6em]">
+            <span>
+              <span className="text-[2.1em] font-light leading-none tabular-nums">{datos.pulso_valor}</span>
+              <span className="ml-[0.3em] text-[0.72em] text-text-muted">{datos.pulso_unidad}</span>
+              <span className="block text-[0.66em] text-text-muted">{datos.pulso_reposo}</span>
+            </span>
+            <span className="text-right">
+              <span className="block text-[1.05em] font-medium leading-none tabular-nums text-accent">{datos.hrv_valor}</span>
+              <span className="mt-[0.25em] block text-[0.66em] text-text-muted">{datos.hrv}</span>
+            </span>
+          </div>
+          <svg
+            viewBox={`0 0 ${PW} ${PH}`}
+            className="mt-[0.5em] h-auto w-full overflow-visible"
+            style={{
+              clipPath: fase >= 4 ? "inset(-10% 0 -10% 0)" : "inset(-10% 100% -10% 0)",
+              transition: fase >= 4 ? "clip-path 1700ms ease-out 250ms" : "clip-path 0s 650ms",
+            }}
+            aria-hidden
+          >
+            <path d={`${CURVA} L${PW} ${PH} L0 ${PH} Z`} fill="rgb(229 138 123 / 0.12)" />
+            <path d={CURVA} fill="none" stroke="#E58A7B" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+          </svg>
+          <p className="mt-[0.3em] text-[0.6em] text-text-muted">{datos.pulso_dia}</p>
         </div>
       </div>
     </div>

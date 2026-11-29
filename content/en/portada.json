@@ -44,29 +44,37 @@
       "compartido": "Shared with your dietitian"
     },
     "orbita": {
-      "alt": "What Kuova brings together: blood tests, medical images, sleep, mood, cycle, heart rate, steps and calories",
+      "alt": "What Kuova brings together: lab tests, medical images, reports, allergies, diet, workouts, sleep, heart rate, steps, calories, mood and cycle",
       "dentro": [
         {
           "icono": "sangre",
-          "texto": "Blood tests"
+          "texto": "Lab tests"
         },
         {
           "icono": "imagen",
-          "texto": "Medical images"
+          "texto": "Images"
         },
         {
-          "icono": "sueno",
-          "texto": "Sleep"
+          "icono": "informe",
+          "texto": "Reports"
+        },
+        {
+          "icono": "alergia",
+          "texto": "Allergies"
+        },
+        {
+          "icono": "dieta",
+          "texto": "Diet"
+        },
+        {
+          "icono": "entreno",
+          "texto": "Workouts"
         }
       ],
       "fuera": [
         {
-          "icono": "animo",
-          "texto": "Mood"
-        },
-        {
-          "icono": "ciclo",
-          "texto": "Cycle"
+          "icono": "sueno",
+          "texto": "Sleep"
         },
         {
           "icono": "corazon",
@@ -79,49 +87,57 @@
         {
           "icono": "calorias",
           "texto": "Calories"
+        },
+        {
+          "icono": "animo",
+          "texto": "Mood"
+        },
+        {
+          "icono": "ciclo",
+          "texto": "Cycle"
         }
       ]
     }
   },
   "problema": {
     "titulo": "Your health data already exists.",
-    "destacado": "It's scattered.",
+    "destacado": "But it's scattered.",
     "col_hoy": "Today",
     "col_kuova": "With Kuova",
     "filas": [
       {
         "hoy": "The lab results PDF, lost in your inbox",
-        "kuova": "Every test in your record, next to the previous ones"
+        "kuova": "Every lab test in your record, next to the previous ones"
       },
       {
         "hoy": "The MRI on a CD your laptop can no longer read",
         "kuova": "Your medical images on your phone and in your browser"
       },
       {
-        "hoy": "Three portals: your region's, your insurer's and the lab's",
-        "kuova": "Public, private and what you log yourself, together"
+        "hoy": "The reports, on websites you no longer remember",
+        "kuova": "Your reports, next to your lab tests and images"
       },
       {
-        "hoy": "Ten minutes with the doctor to explain everything",
-        "kuova": "You arrive with your history in view and share what you choose"
+        "hoy": "Ten minutes with the doctor to tell your story all over again",
+        "kuova": "You arrive with your record and your progress in view. You share only what you choose."
       }
     ]
   },
   "recorrido": {
     "eyebrow": "How it works",
-    "titulo": "Four steps to",
-    "destacado": "know yourself better",
+    "titulo": "Four steps to know yourself better",
+    "destacado": "",
     "paso": "Step",
     "nota": "Illustrations with sample data.",
     "pasos": [
       {
         "id": "mide",
         "etiqueta": "Measure",
-        "titulo": "What your body does, every day",
-        "texto": "Connect your watch or ring: your sleep and its stages, your heart rate and your steps come in on their own, with nothing to log.",
+        "titulo": "The signals your body sends",
+        "texto": "Connect your watch, ring or band. Your sleep, heart rate and activity come in on their own, with nothing to log.",
         "puntos": [
-          "Sleep stages, resting heart rate, variability and steps",
-          "Health Connect on Android; Apple Health, coming soon",
+          "Sleep by stage and steps with a goal",
+          "HRV and resting heart rate",
           "We only read what you authorise"
         ],
         "imagen": "/images/inicio/teclado-reloj.jpg",
@@ -131,7 +147,7 @@
           "tipo": "sueno",
           "lado": "derecha",
           "estado": "Synced · your watch",
-          "titulo": "Sleep · last night",
+          "titulo": "Sleep",
           "total": "7 h 24 min",
           "fases": [
             {
@@ -151,8 +167,9 @@
               "duracion": "15 min"
             }
           ],
-          "pasos": "Steps · today",
+          "pasos": "Steps",
           "pasos_valor": "8,412",
+          "pasos_objetivo": "of 10,000",
           "dias": [
             "M",
             "T",
@@ -162,19 +179,24 @@
             "S",
             "S"
           ],
-          "pulso": "Resting heart rate",
-          "pulso_valor": "54 bpm"
+          "pulso": "Heart rate",
+          "pulso_reposo": "Resting",
+          "pulso_valor": "54",
+          "pulso_unidad": "bpm",
+          "hrv": "HRV",
+          "hrv_valor": "62 ms",
+          "pulso_dia": "Last 24 h"
         }
       },
       {
         "id": "registra",
         "etiqueta": "Log",
-        "titulo": "Your daily life, next to your health record",
-        "texto": "A check-in that takes seconds: energy, mood, digestion and cycle. And next to it, your lab tests, reports and medical images: take a photo or upload the PDF.",
+        "titulo": "What only you can add",
+        "texto": "A check-in that takes seconds: energy, mood, digestion and cycle. And your tests: take a photo or upload the PDF.",
         "puntos": [
-          "A few seconds a day, whenever suits you",
-          "Every lab test, with its values in and out of range",
-          "X-rays, MRIs and reports, in the same place"
+          "A daily check-in, in seconds",
+          "Every lab test, with its values in order",
+          "X-rays, MRIs and reports, in one place"
         ],
         "imagen": "/images/inicio/registro.jpg",
         "imagen_alt": "Sweaty athlete catching her breath on a running track at sunset",
@@ -198,7 +220,7 @@
           "en_rango_texto": "in range",
           "fuera_texto": "out of range",
           "resonancia": "Knee MRI",
-          "resonancia_detalle": "147 images · DICOM",
+          "resonancia_detalle": "147 images",
           "resonancia_imagen": "/images/portada/visor-rodilla.webp",
           "informe": "Orthopaedics report",
           "informe_detalle": "PDF · 2 pages"
@@ -207,73 +229,105 @@
       {
         "id": "entiende",
         "etiqueta": "Understand",
-        "titulo": "Every result means something",
-        "texto": "Your values in context: with your history, your lab's reference range and the healthy range set by the guidelines.",
+        "titulo": "Your data, seen together",
+        "texto": "Every value, with your history and your lab's range. And next to it, how you slept, trained and ate around those dates.",
         "puntos": [
-          "Explained in plain words, with their sources",
+          "Every marker, explained in plain words",
           "What has changed since your last test",
-          "Cross-checked with how you sleep, eat or train"
+          "Next to how you sleep, eat and train"
         ],
         "imagen": "/images/inicio/microscopio.jpg",
         "imagen_alt": "Microscope objectives against a dark green background",
         "encuadre": "60% 50%",
         "escena": {
-          "tipo": "valores",
+          "tipo": "conjunto",
           "lado": "izquierda",
           "ejemplo": "Example",
-          "marcador": "Ferritin",
-          "unidad": "µg/L",
-          "valores": [
-            18,
-            31,
-            52
-          ],
+          "titulo": "Together",
+          "periodo": "January – October",
           "hitos": [
             "Jan",
             "May",
             "Oct"
           ],
-          "rango_lab": "Lab reference range",
-          "rango_saludable": "Healthy range",
-          "estado": "Up since January and now within both ranges.",
-          "relacion_titulo": "Cross-checked with",
-          "relaciones": [
+          "carriles": [
             {
-              "texto": "More energy in the afternoon",
-              "fuente": "Your check-in"
+              "nombre": "Ferritin",
+              "fuente": "Your lab tests",
+              "valor": "52 µg/L"
             },
             {
-              "texto": "Deeper sleep",
-              "fuente": "Your watch"
+              "nombre": "Deep sleep",
+              "fuente": "Your watch",
+              "valor": "1 h 42 min"
+            },
+            {
+              "nombre": "Energy",
+              "fuente": "Your check-in",
+              "valor": "7 of 10"
             }
-          ]
+          ],
+          "rango": "Your lab's range",
+          "frase": "The rise in ferritin coincides with more deep sleep and more energy."
         }
       },
       {
         "id": "actua",
         "etiqueta": "Act",
-        "titulo": "Take charge of your health",
-        "texto": "Set your goals and act on them with a personalised plan, backed by professionals who see only the data you choose to share with them.",
+        "titulo": "A plan that comes from your data",
+        "texto": "Set your goals and follow them day by day. Your nutritionist and your trainer prepare your diet and your training with what you share with them.",
         "puntos": [
-          "Your goals, in a few concrete actions",
-          "Your nutritionist or your trainer, with your data in front of them",
-          "At your next test, you see what has changed"
+          "Weekly menu",
+          "Training, set by set",
+          "At your next lab test, you see what has changed"
         ],
         "imagen": "/images/inicio/press-banca.jpg",
         "imagen_alt": "Man doing a dumbbell bench press in a gym",
         "encuadre": "25% 50%",
         "escena": {
-          "tipo": "plan",
+          "tipo": "plan-pro",
           "lado": "derecha",
-          "titulo": "Your plan",
-          "subtitulo": "With your nutritionist",
-          "acciones": [
-            "Pulses three times a week",
-            "Strength, two days a week",
-            "Daylight before 10 am",
-            "Next blood test in 12 weeks"
-          ],
-          "proyeccion": "Your goal · Ferritin"
+          "dieta": {
+            "titulo": "Weekly menu",
+            "con": "With your nutritionist",
+            "dia": "Monday",
+            "comidas": [
+              {
+                "nombre": "Breakfast",
+                "plato": "Plain yoghurt, oats and berries"
+              },
+              {
+                "nombre": "Lunch",
+                "plato": "Lentils with vegetables and brown rice"
+              },
+              {
+                "nombre": "Dinner",
+                "plato": "Baked hake with salad"
+              }
+            ]
+          },
+          "entreno": {
+            "titulo": "Strength · day A",
+            "con": "With your trainer",
+            "series": "sets",
+            "ejercicios": [
+              {
+                "nombre": "Squat",
+                "pauta": "4 × 6 · 70 kg",
+                "series": 4
+              },
+              {
+                "nombre": "Bench press",
+                "pauta": "4 × 8 · 45 kg",
+                "series": 4
+              },
+              {
+                "nombre": "Barbell row",
+                "pauta": "3 × 10 · 40 kg",
+                "series": 3
+              }
+            ]
+          }
         }
       }
     ],

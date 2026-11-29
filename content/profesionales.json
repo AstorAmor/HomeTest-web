@@ -7,6 +7,43 @@
   "titulo": "Tus pacientes llegan con su historial ordenado.",
   "texto": "Kuova es la plataforma donde tus pacientes guardan su historial y deciden qué compartir contigo: llegan a la consulta con sus análisis ordenados y su evolución a la vista. Tú les devuelves un plan hecho con sus datos.",
   "cta": "Solicitar acceso",
+  "ficha": {
+    "paciente": "Laura M.",
+    "comparte": "comparte contigo",
+    "nota": "Ejemplo",
+    "filas": [
+      {
+        "tipo": "analitica",
+        "titulo": "Analítica · marzo",
+        "detalle": "21 en rango · 3 fuera"
+      },
+      {
+        "tipo": "sueno",
+        "titulo": "Sueño",
+        "detalle": "7 h 12 min de media"
+      },
+      {
+        "tipo": "pasos",
+        "titulo": "Pasos",
+        "detalle": "8412 al día"
+      },
+      {
+        "tipo": "entreno",
+        "titulo": "Entrenamientos",
+        "detalle": "3 de 4 esta semana"
+      },
+      {
+        "tipo": "imagen",
+        "titulo": "Resonancia de rodilla",
+        "detalle": "147 imágenes"
+      }
+    ],
+    "oculto": {
+      "titulo": "Estado de ánimo",
+      "detalle": "No compartido"
+    },
+    "pie": "Tu paciente decide qué comparte contigo."
+  },
   "roles_titulo": "¿Con quién trabajas?",
   "roles": [
     {

@@ -14,6 +14,8 @@ import EscenaTendencia, { type DatosTendencia } from "./escenas/EscenaTendencia"
 import EscenaSueno, { type DatosSueno } from "../portada/escenas/EscenaSueno";
 import EscenaRegistro, { type DatosRegistro } from "../portada/escenas/EscenaRegistro";
 import EscenaValores, { type DatosValores } from "../portada/escenas/EscenaValores";
+import EscenaConjunto, { type DatosConjunto } from "../portada/escenas/EscenaConjunto";
+import EscenaPlanPro, { type DatosPlanPro } from "../portada/escenas/EscenaPlanPro";
 
 // Imagen de cada paso de "Cómo funciona": foto (con un zoom muy lento) o vídeo en bucle, y encima
 // una escena animada de cristal que se reproduce mientras está a la vista. Las escenas no son
@@ -87,6 +89,10 @@ function EscenaSegunTipo({ escena, activa }: { escena: Escena | EscenaLibre; act
       return <EscenaRegistro datos={datos as DatosRegistro} activa={activa} />;
     case "valores":
       return <EscenaValores datos={datos as DatosValores} activa={activa} />;
+    case "conjunto":
+      return <EscenaConjunto datos={datos as DatosConjunto} activa={activa} />;
+    case "plan-pro":
+      return <EscenaPlanPro datos={datos as DatosPlanPro} activa={activa} />;
     default:
       return null;
   }

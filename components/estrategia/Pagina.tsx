@@ -13,7 +13,8 @@ import { SITE_URL } from "@/lib/seo";
 
 export const etiqueta = "text-xs font-semibold uppercase tracking-[0.18em] text-accent-light";
 
-export function Cabecera({ eyebrow, titulo, texto, children }: { eyebrow: string; titulo: string; texto: string; children?: ReactNode }) {
+// `accion` va bajo el texto (el botón de la página); `children`, a la derecha (debajo en el móvil).
+export function Cabecera({ eyebrow, titulo, texto, accion, children }: { eyebrow: string; titulo: string; texto: string; accion?: ReactNode; children?: ReactNode }) {
   return (
     <header className="border-b border-border bg-bg-soft">
       <Container>
@@ -22,6 +23,7 @@ export function Cabecera({ eyebrow, titulo, texto, children }: { eyebrow: string
             <p className={etiqueta}>{eyebrow}</p>
             <h1 className="mt-4 text-balance font-display text-4xl font-normal leading-[1.08] tracking-tight text-text sm:text-6xl">{titulo}</h1>
             <p className="mt-5 max-w-xl text-pretty text-lg text-text-muted">{texto}</p>
+            {accion && <div className="mt-8 flex">{accion}</div>}
           </div>
           {children && <div className="flex lg:justify-end">{children}</div>}
         </div>

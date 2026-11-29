@@ -44,33 +44,41 @@
       "compartido": "Compartido con tu dietista"
     },
     "orbita": {
-      "alt": "Lo que reúne Kuova: análisis de sangre, imágenes médicas, sueño, estado de ánimo, ciclo, ritmo cardíaco, pasos y calorías",
+      "alt": "Lo que reúne Kuova: analíticas, imágenes médicas, informes, alergias, dieta, entrenamientos, sueño, pulso, pasos, calorías, estado de ánimo y ciclo",
       "dentro": [
         {
           "icono": "sangre",
-          "texto": "Análisis de sangre"
+          "texto": "Analíticas"
         },
         {
           "icono": "imagen",
-          "texto": "Imágenes médicas"
+          "texto": "Imágenes"
         },
         {
-          "icono": "sueno",
-          "texto": "Sueño"
+          "icono": "informe",
+          "texto": "Informes"
+        },
+        {
+          "icono": "alergia",
+          "texto": "Alergias"
+        },
+        {
+          "icono": "dieta",
+          "texto": "Dieta"
+        },
+        {
+          "icono": "entreno",
+          "texto": "Entrenamientos"
         }
       ],
       "fuera": [
         {
-          "icono": "animo",
-          "texto": "Estado de ánimo"
-        },
-        {
-          "icono": "ciclo",
-          "texto": "Ciclo"
+          "icono": "sueno",
+          "texto": "Sueño"
         },
         {
           "icono": "corazon",
-          "texto": "Ritmo cardíaco"
+          "texto": "Pulso"
         },
         {
           "icono": "pasos",
@@ -79,49 +87,57 @@
         {
           "icono": "calorias",
           "texto": "Calorías"
+        },
+        {
+          "icono": "animo",
+          "texto": "Ánimo"
+        },
+        {
+          "icono": "ciclo",
+          "texto": "Ciclo"
         }
       ]
     }
   },
   "problema": {
     "titulo": "Tus datos de salud ya existen.",
-    "destacado": "Están repartidos.",
+    "destacado": "Pero están repartidos.",
     "col_hoy": "Hoy",
     "col_kuova": "Con Kuova",
     "filas": [
       {
         "hoy": "El PDF de la analítica, perdido en el correo",
-        "kuova": "Cada análisis en tu historial, junto a los anteriores"
+        "kuova": "Cada analítica en tu historial, junto a las anteriores"
       },
       {
         "hoy": "La resonancia, en un CD que tu portátil ya no lee",
         "kuova": "Tus imágenes médicas, en el móvil y en el navegador"
       },
       {
-        "hoy": "Tres portales: el de tu comunidad, el de tu seguro y el del laboratorio",
-        "kuova": "Lo público, lo privado y lo que apuntas tú, juntos"
+        "hoy": "Los informes, en webs que ya ni recuerdas",
+        "kuova": "Tus informes, junto a tus analíticas e imágenes"
       },
       {
-        "hoy": "Diez minutos de consulta para contarlo todo",
-        "kuova": "Llegas con tu evolución a la vista y compartes lo que eliges"
+        "hoy": "Diez minutos de consulta para volver a contar tu historia",
+        "kuova": "Llegas con tu historial y tu evolución a la vista. Compartes solo lo que eliges."
       }
     ]
   },
   "recorrido": {
     "eyebrow": "Cómo funciona",
-    "titulo": "Cuatro pasos para",
-    "destacado": "conocerte mejor",
+    "titulo": "Cuatro pasos para conocerte mejor",
+    "destacado": "",
     "paso": "Paso",
     "nota": "Ilustraciones con datos de ejemplo.",
     "pasos": [
       {
         "id": "mide",
         "etiqueta": "Mide",
-        "titulo": "Lo que hace tu cuerpo, cada día",
-        "texto": "Conecta tu reloj o tu anillo: tu sueño con sus fases, tu pulso y tus pasos llegan solos, sin apuntar nada.",
+        "titulo": "Las señales que envía tu cuerpo",
+        "texto": "Conecta tu reloj, tu anillo o tu pulsera. Tu sueño, tu pulso y tu actividad llegan solos, sin apuntar nada.",
         "puntos": [
-          "Fases del sueño, pulso en reposo, variabilidad y pasos",
-          "Health Connect en Android; Apple Salud, próximamente",
+          "Sueño por fases y pasos con objetivo",
+          "HRV y pulso en reposo",
           "Solo leemos lo que tú autorizas"
         ],
         "imagen": "/images/inicio/teclado-reloj.jpg",
@@ -131,7 +147,7 @@
           "tipo": "sueno",
           "lado": "derecha",
           "estado": "Sincronizado · tu reloj",
-          "titulo": "Sueño · anoche",
+          "titulo": "Sueño",
           "total": "7 h 24 min",
           "fases": [
             {
@@ -151,8 +167,9 @@
               "duracion": "15 min"
             }
           ],
-          "pasos": "Pasos · hoy",
+          "pasos": "Pasos",
           "pasos_valor": "8412",
+          "pasos_objetivo": "de 10 000",
           "dias": [
             "L",
             "M",
@@ -162,19 +179,24 @@
             "S",
             "D"
           ],
-          "pulso": "Pulso en reposo",
-          "pulso_valor": "54 lpm"
+          "pulso": "Pulso",
+          "pulso_reposo": "En reposo",
+          "pulso_valor": "54",
+          "pulso_unidad": "lpm",
+          "hrv": "HRV",
+          "hrv_valor": "62 ms",
+          "pulso_dia": "Últimas 24 h"
         }
       },
       {
         "id": "registra",
         "etiqueta": "Registra",
-        "titulo": "Tu día a día, junto a tu historial",
-        "texto": "Un check-in de unos segundos: energía, ánimo, digestión y ciclo. Y a su lado, tus análisis, informes e imágenes médicas: haz una foto o sube el PDF.",
+        "titulo": "Lo que solo tú puedes aportar",
+        "texto": "Un check-in de unos segundos: energía, ánimo, digestión y ciclo. Y tus pruebas: haz una foto o sube el PDF.",
         "puntos": [
-          "Unos segundos al día, cuando te venga bien",
-          "Cada analítica, con sus valores en rango y fuera de rango",
-          "Radiografías, resonancias e informes, en el mismo sitio"
+          "Check-in diario, en unos segundos",
+          "Cada analítica, con sus valores ordenados",
+          "Radiografías, resonancias e informes, en un mismo sitio"
         ],
         "imagen": "/images/inicio/registro.jpg",
         "imagen_alt": "Atleta sudada recuperando el aliento en una pista de atletismo al atardecer",
@@ -198,7 +220,7 @@
           "en_rango_texto": "en rango",
           "fuera_texto": "fuera de rango",
           "resonancia": "Resonancia de rodilla",
-          "resonancia_detalle": "147 imágenes · DICOM",
+          "resonancia_detalle": "147 imágenes",
           "resonancia_imagen": "/images/portada/visor-rodilla.webp",
           "informe": "Informe de traumatología",
           "informe_detalle": "PDF · 2 páginas"
@@ -207,73 +229,105 @@
       {
         "id": "entiende",
         "etiqueta": "Entiende",
-        "titulo": "Cada resultado tiene un significado",
-        "texto": "Tus valores, en contexto: con tu histórico, el rango de referencia de tu laboratorio y el rango saludable que marcan las guías.",
+        "titulo": "Tus datos, vistos en conjunto",
+        "texto": "Cada valor, con tu histórico y el rango de tu laboratorio. Y a su lado, cómo has dormido, entrenado y comido en esas fechas.",
         "puntos": [
-          "Explicados con palabras claras y con sus fuentes",
+          "Cada marcador, explicado con palabras claras",
           "Qué ha cambiado desde tu último análisis",
-          "Cruzados con cómo duermes, comes o entrenas"
+          "Junto a cómo duermes, comes y entrenas"
         ],
         "imagen": "/images/inicio/microscopio.jpg",
         "imagen_alt": "Objetivos de un microscopio sobre fondo verde oscuro",
         "encuadre": "60% 50%",
         "escena": {
-          "tipo": "valores",
+          "tipo": "conjunto",
           "lado": "izquierda",
           "ejemplo": "Ejemplo",
-          "marcador": "Ferritina",
-          "unidad": "µg/L",
-          "valores": [
-            18,
-            31,
-            52
-          ],
+          "titulo": "En conjunto",
+          "periodo": "Enero – octubre",
           "hitos": [
             "Ene",
             "May",
             "Oct"
           ],
-          "rango_lab": "Rango de referencia del laboratorio",
-          "rango_saludable": "Rango saludable",
-          "estado": "Ha subido desde enero y ya está en los dos rangos.",
-          "relacion_titulo": "Lo cruzas con",
-          "relaciones": [
+          "carriles": [
             {
-              "texto": "Más energía por la tarde",
-              "fuente": "Tu check-in"
+              "nombre": "Ferritina",
+              "fuente": "Tus analíticas",
+              "valor": "52 µg/L"
             },
             {
-              "texto": "Sueño más profundo",
-              "fuente": "Tu reloj"
+              "nombre": "Sueño profundo",
+              "fuente": "Tu reloj",
+              "valor": "1 h 42 min"
+            },
+            {
+              "nombre": "Energía",
+              "fuente": "Tu check-in",
+              "valor": "7 de 10"
             }
-          ]
+          ],
+          "rango": "Rango de tu laboratorio",
+          "frase": "La subida de la ferritina coincide con más sueño profundo y más energía."
         }
       },
       {
         "id": "actua",
         "etiqueta": "Actúa",
-        "titulo": "Toma las riendas de tu salud",
-        "texto": "Fija tus objetivos y actúa con un plan personalizado, con el apoyo de profesionales que ven solo los datos que decides compartir con ellos.",
+        "titulo": "Un plan que sale de tus datos",
+        "texto": "Fija tus objetivos y síguelos día a día. Tu nutricionista y tu entrenador preparan tu dieta y tu entrenamiento con lo que les compartes.",
         "puntos": [
-          "Tus objetivos, en pocas acciones concretas",
-          "Tu nutricionista o tu preparador físico, con tus datos delante",
-          "En tu siguiente análisis, ves qué ha cambiado"
+          "Menú semanal",
+          "Entrenamiento serie a serie",
+          "En tu siguiente analítica, ves qué ha cambiado"
         ],
         "imagen": "/images/inicio/press-banca.jpg",
         "imagen_alt": "Hombre haciendo press de banca con mancuernas en un gimnasio",
         "encuadre": "25% 50%",
         "escena": {
-          "tipo": "plan",
+          "tipo": "plan-pro",
           "lado": "derecha",
-          "titulo": "Tu plan",
-          "subtitulo": "Con tu nutricionista",
-          "acciones": [
-            "Legumbres tres veces por semana",
-            "Fuerza, dos días por semana",
-            "Luz natural antes de las 10",
-            "Nueva analítica en 12 semanas"
-          ],
-          "proyeccion": "Tu objetivo · Ferritina"
+          "dieta": {
+            "titulo": "Menú semanal",
+            "con": "Con tu nutricionista",
+            "dia": "Lunes",
+            "comidas": [
+              {
+                "nombre": "Desayuno",
+                "plato": "Yogur natural, avena y frutos rojos"
+              },
+              {
+                "nombre": "Comida",
+                "plato": "Lentejas con verduras y arroz integral"
+              },
+              {
+                "nombre": "Cena",
+                "plato": "Merluza al horno con ensalada"
+              }
+            ]
+          },
+          "entreno": {
+            "titulo": "Fuerza · día A",
+            "con": "Con tu preparador",
+            "series": "series",
+            "ejercicios": [
+              {
+                "nombre": "Sentadilla",
+                "pauta": "4 × 6 · 70 kg",
+                "series": 4
+              },
+              {
+                "nombre": "Press banca",
+                "pauta": "4 × 8 · 45 kg",
+                "series": 4
+              },
+              {
+                "nombre": "Remo con barra",
+                "pauta": "3 × 10 · 40 kg",
+                "series": 3
+              }
+            ]
+          }
         }
       }
     ],
