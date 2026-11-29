@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import Logo from "@/components/ui/Logo";
 import type { SiteCopy } from "@/lib/content";
 import { localePath, stripLang, type Lang } from "@/lib/locale";
@@ -26,6 +26,15 @@ export default function Header({ copy, lang }: { copy: HeaderCopy; lang: Lang })
   const enIngles = localePath("en", path);
   const langSwitch = lang === "en" ? path : enIngles === path ? "/en" : enIngles;
   const to = (href: string) => localePath(lang, href);
+  // «Lista de espera» en la propia portada: se baja con desplazamiento suave. Con <Link>, Next salta de
+  // golpe (quita el desplazamiento suave al navegar). Desde otras páginas, el enlace normal.
+  const aLaLista = (e: MouseEvent) => {
+    const destino = path === "/" ? document.getElementById("lista-de-espera") : null;
+    if (!destino) return;
+    e.preventDefault();
+    destino.scrollIntoView({ behavior: "smooth" });
+    history.replaceState(null, "", "#lista-de-espera");
+  };
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
@@ -54,6 +63,7 @@ export default function Header({ copy, lang }: { copy: HeaderCopy; lang: Lang })
             </a>
             <Link
               href={to("/#lista-de-espera")}
+              onClick={aLaLista}
               className="whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
             >
               {nav.cta}
@@ -95,7 +105,10 @@ export default function Header({ copy, lang }: { copy: HeaderCopy; lang: Lang })
           </a>
           <Link
             href={to("/#lista-de-espera")}
-            onClick={() => setOpen(false)}
+            onClick={(e) => {
+              setOpen(false);
+              aLaLista(e);
+            }}
             className="mt-1 rounded-full bg-accent px-5 py-3 text-center text-sm font-semibold text-on-accent"
           >
             {nav.cta}

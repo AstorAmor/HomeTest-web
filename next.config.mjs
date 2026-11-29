@@ -5,6 +5,14 @@
 // direcciones de cada despliegue (hometest-<id>-….vercel.app) no se tocan: son para previsualizar.
 const DIRECCION_VERCEL = [{ type: "host", value: "hometest-web.vercel.app" }];
 
+// Vista previa privada de la estrategia 2027: en los despliegues de Vercel de la rama «estrategia-2027»
+// (nunca en producción) se enciende la web nueva y se quita el pre-lanzamiento, sin tocar las variables
+// del panel de Vercel. Solo cambia cómo se compila esa rama; kuovahealth.com sigue igual.
+if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "estrategia-2027") {
+  process.env.NEXT_PUBLIC_ESTRATEGIA_2027 = "true";
+  process.env.NEXT_PUBLIC_PRELAUNCH = "false";
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Carpeta de compilación aparte para un segundo servidor local (p. ej. la web completa en otro

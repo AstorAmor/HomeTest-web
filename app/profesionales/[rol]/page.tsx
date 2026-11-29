@@ -81,7 +81,8 @@ export default function PaginaRol({ params }: { params: { rol: string } }) {
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
             <h2 className="text-balance font-display text-3xl font-normal tracking-tight sm:text-4xl">{c.unico.titulo}</h2>
-            <p className="mt-4 text-on-accent/80">{c.que_no_es.puntos[2].texto}</p>
+            {/* El último punto de «Las reglas» (el criterio clínico es del profesional); antes era un índice fijo y falló al quitar un punto */}
+            <p className="mt-4 text-on-accent/80">{c.que_no_es.puntos[c.que_no_es.puntos.length - 1].texto}</p>
           </Reveal>
         </Container>
       </section>
