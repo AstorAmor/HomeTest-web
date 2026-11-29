@@ -1,3 +1,4 @@
+import { Wordmark } from "../ui/Logo";
 import Image from "next/image";
 import type { Portada } from "@/lib/content";
 
@@ -68,7 +69,7 @@ export function PanelVisor({ v }: { v: Portada["recorrido"]["visor"] }) {
   return (
     <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#050b0a] shadow-2xl">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-        <span className="font-logo text-sm tracking-[0.22em] text-[#F0EFE6]">KUOVA</span>
+        <Wordmark className="h-3.5 w-auto text-[#F0EFE6]" />
       </div>
       {/* Resonancia real de una rodilla, con licencia abierta (Wikimedia Commons, CC BY-SA 4.0: hay que
           citar al autor, de ahí el crédito de abajo). Recortada a 4:3 y en grises; sin herramientas de medida. */}

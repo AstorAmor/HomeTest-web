@@ -363,7 +363,10 @@
       "iniciales": "LM",
       "tu": "Tú",
       "compartido_titulo": "Compartido en la llamada",
-      "compartido": "Analítica de octubre"
+      "compartido": "Analítica de octubre",
+      "foto": "/images/portal/videollamada-paciente.webp",
+      "foto_alt": "Mujer de unos 38 años en una videollamada desde el salón de su casa",
+      "foto_tu": "/images/portal/videollamada-profesional.webp"
     },
     "entreno": {
       "titulo": "Entrenamiento",
@@ -407,15 +410,18 @@
       "comidas": [
         {
           "nombre": "Desayuno",
-          "plato": "Yogur natural, avena y frutos rojos"
+          "plato": "Yogur natural, avena, nueces y arándanos",
+          "foto": "/images/portal/desayuno.webp"
         },
         {
           "nombre": "Comida",
-          "plato": "Lentejas con verduras y arroz integral"
+          "plato": "Lentejas estofadas con verduras",
+          "foto": "/images/portal/comida.webp"
         },
         {
           "nombre": "Cena",
-          "plato": "Merluza al horno con ensalada"
+          "plato": "Merluza en papillote con arroz integral",
+          "foto": "/images/portal/cena.webp"
         }
       ],
       "macros": [
@@ -431,7 +437,8 @@
           "nombre": "Grasas",
           "valor": "64 g"
         }
-      ]
+      ],
+      "kcal": "1860 kcal"
     }
   }
 }

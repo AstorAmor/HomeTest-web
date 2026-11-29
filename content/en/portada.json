@@ -277,7 +277,7 @@
         "titulo": "A plan that comes from your data",
         "texto": "Set your goals and follow them day by day. Your nutritionist and your trainer prepare your diet and your training with what you share with them.",
         "puntos": [
-          "Weekly menu",
+          "Weekly menu, with photos and macros",
           "Training, set by set",
           "At your next lab test, you see what has changed"
         ],
@@ -294,15 +294,33 @@
             "comidas": [
               {
                 "nombre": "Breakfast",
-                "plato": "Plain yoghurt, oats and berries"
+                "plato": "Plain yoghurt, oats, walnuts and blueberries",
+                "foto": "/images/portal/desayuno.webp"
               },
               {
                 "nombre": "Lunch",
-                "plato": "Lentils with vegetables and brown rice"
+                "plato": "Lentil stew with vegetables",
+                "foto": "/images/portal/comida.webp"
               },
               {
                 "nombre": "Dinner",
-                "plato": "Baked hake with salad"
+                "plato": "Hake en papillote with brown rice",
+                "foto": "/images/portal/cena.webp"
+              }
+            ],
+            "kcal": "1,860 kcal",
+            "macros": [
+              {
+                "nombre": "Protein",
+                "valor": "112 g"
+              },
+              {
+                "nombre": "Carbs",
+                "valor": "210 g"
+              },
+              {
+                "nombre": "Fat",
+                "valor": "64 g"
               }
             ]
           },

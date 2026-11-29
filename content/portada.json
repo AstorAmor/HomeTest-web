@@ -277,7 +277,7 @@
         "titulo": "Un plan que sale de tus datos",
         "texto": "Fija tus objetivos y síguelos día a día. Tu nutricionista y tu entrenador preparan tu dieta y tu entrenamiento con lo que les compartes.",
         "puntos": [
-          "Menú semanal",
+          "Menú semanal, con fotos y macros",
           "Entrenamiento serie a serie",
           "En tu siguiente analítica, ves qué ha cambiado"
         ],
@@ -294,15 +294,33 @@
             "comidas": [
               {
                 "nombre": "Desayuno",
-                "plato": "Yogur natural, avena y frutos rojos"
+                "plato": "Yogur natural, avena, nueces y arándanos",
+                "foto": "/images/portal/desayuno.webp"
               },
               {
                 "nombre": "Comida",
-                "plato": "Lentejas con verduras y arroz integral"
+                "plato": "Lentejas estofadas con verduras",
+                "foto": "/images/portal/comida.webp"
               },
               {
                 "nombre": "Cena",
-                "plato": "Merluza al horno con ensalada"
+                "plato": "Merluza en papillote con arroz integral",
+                "foto": "/images/portal/cena.webp"
+              }
+            ],
+            "kcal": "1860 kcal",
+            "macros": [
+              {
+                "nombre": "Proteína",
+                "valor": "112 g"
+              },
+              {
+                "nombre": "Hidratos",
+                "valor": "210 g"
+              },
+              {
+                "nombre": "Grasas",
+                "valor": "64 g"
               }
             ]
           },

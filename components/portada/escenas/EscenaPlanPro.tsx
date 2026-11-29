@@ -4,12 +4,12 @@ import { useMemo } from "react";
 import { escalon, useFases } from "@/components/inicio/escenas/animacion";
 
 export interface DatosPlanPro {
-  dieta: { titulo: string; con: string; dia: string; comidas: { nombre: string; plato: string }[] };
+  dieta: { titulo: string; con: string; dia: string; kcal: string; comidas: { nombre: string; plato: string; foto: string }[]; macros: { nombre: string; valor: string }[] };
   entreno: { titulo: string; con: string; series: string; ejercicios: { nombre: string; pauta: string; series: number }[] };
 }
 
 // Paso «Actúa» de la portada 2027 (29/11): el plan que preparan tus profesionales, en dos tarjetas. El menú
-// del día, con tu nutricionista, y la sesión de fuerza, con tu preparador, cuyas series se van marcando.
+// del día con sus fotos y sus macros, con tu nutricionista, y la sesión de fuerza, con tu preparador, cuyas series se van marcando.
 // Kuova no pauta: el plan es de tus profesionales, hecho con los datos que les compartes.
 export default function EscenaPlanPro({ datos, activa }: { datos: DatosPlanPro; activa: boolean }) {
   const totalSeries = datos.entreno.ejercicios.reduce((s, e) => s + e.series, 0);
@@ -25,15 +25,31 @@ export default function EscenaPlanPro({ datos, activa }: { datos: DatosPlanPro; 
           <p className="text-[1.02em] font-medium">{datos.dieta.titulo}</p>
           <p className="text-[0.66em] text-text-muted">{datos.dieta.con}</p>
         </div>
-        <p className="mt-[0.35em] inline-flex rounded-full border border-accent/40 px-[0.7em] py-[0.15em] text-[0.64em] font-semibold text-accent">{datos.dieta.dia}</p>
+        <p className="mt-[0.35em] flex items-center justify-between gap-[0.6em]">
+          <span className="inline-flex rounded-full border border-accent/40 px-[0.7em] py-[0.15em] text-[0.64em] font-semibold text-accent">{datos.dieta.dia}</span>
+          <span className="text-[0.7em] tabular-nums text-text-muted">{datos.dieta.kcal}</span>
+        </p>
+        {/* Cada comida con su foto (las de las recetas de la app) */}
         <ul className="mt-[0.5em] space-y-[0.45em]">
           {datos.dieta.comidas.map((c, i) => (
-            <li key={c.nombre} className="entra" data-on={fase >= 1} style={escalon(fase >= 1, i, 260, 350)}>
-              <p className="text-[0.58em] font-semibold uppercase tracking-[0.1em] text-text-muted">{c.nombre}</p>
-              <p className="text-[0.84em] leading-snug">{c.plato}</p>
+            <li key={c.nombre} className="entra flex items-center gap-[0.65em]" data-on={fase >= 1} style={escalon(fase >= 1, i, 260, 350)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={c.foto} alt="" loading="lazy" className="h-[2.7em] w-[2.7em] shrink-0 rounded-[0.5em] object-cover ring-1 ring-text/15" />
+              <span>
+                <span className="block text-[0.58em] font-semibold uppercase tracking-[0.1em] text-text-muted">{c.nombre}</span>
+                <span className="block text-[0.82em] leading-snug">{c.plato}</span>
+              </span>
             </li>
           ))}
         </ul>
+        <div className="entra mt-[0.6em] grid grid-cols-3 gap-[0.5em] border-t border-text/10 pt-[0.5em]" data-on={fase >= 1} style={escalon(fase >= 1, 3, 260, 350)}>
+          {datos.dieta.macros.map((m) => (
+            <div key={m.nombre}>
+              <p className="text-[0.58em] text-text-muted">{m.nombre}</p>
+              <p className="text-[0.84em] font-semibold tabular-nums">{m.valor}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="vidrio entra ml-[12%] p-[1em]" data-on={fase >= 2}>

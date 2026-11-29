@@ -1,3 +1,4 @@
+import Image from "next/image";
 import c from "@/content/profesionales.json";
 
 // El portal del profesional, por dentro (/profesionales, comentarios de Astor del 28/11): agenda,
@@ -47,19 +48,19 @@ export function PanelVideollamada() {
   const v = p.videollamada;
   return (
     <Tarjeta titulo={v.titulo} extra={v.estado}>
-      {/* La imagen del paciente: un degradado con sus iniciales, sin fotos de personas */}
-      <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-text/10 bg-[radial-gradient(circle_at_50%_40%,rgb(48_92_80),rgb(12_32_28)_75%)]">
-        <div className="absolute left-1/2 top-[44%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent/20 text-lg font-semibold text-accent ring-1 ring-accent/40">
-          {v.iniciales}
-        </div>
+      {/* La paciente y, en pequeño, el profesional: fotos generadas (no son personas reales), de gente
+          corriente, con luz de casa y de consulta */}
+      <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-text/10 bg-[rgb(12_32_28)]">
+        <Image src={v.foto} alt={v.foto_alt} fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />
         <p className="absolute bottom-2 left-2.5 rounded-full bg-black/35 px-2 py-0.5 text-[11px]">{v.paciente}</p>
         <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-full bg-black/35 px-2 py-0.5 text-[11px]">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           {v.duracion}
         </span>
         {/* Tu propia imagen, pequeña, en la esquina */}
-        <div className="absolute bottom-2 right-2 flex h-[34%] w-[26%] items-center justify-center rounded-lg border border-text/20 bg-[rgb(22_46_40)] text-[11px] text-text-muted">
-          {v.tu}
+        <div className="absolute bottom-2 right-2 h-[38%] w-[24%] overflow-hidden rounded-lg border border-white/40 bg-[rgb(22_46_40)] shadow-lg">
+          <Image src={v.foto_tu} alt="" fill sizes="140px" className="object-cover" />
+          <span className="absolute bottom-1 left-1 rounded-full bg-black/45 px-1.5 text-[10px]">{v.tu}</span>
         </div>
       </div>
       <div className="mt-3 flex items-center justify-center gap-2.5">
@@ -126,12 +127,16 @@ export function PanelEntreno() {
 export function PanelDieta() {
   const d = p.dieta;
   return (
-    <Tarjeta titulo={d.titulo} extra={d.dia}>
-      <ul className="space-y-2.5">
+    <Tarjeta titulo={d.titulo} extra={`${d.dia} · ${d.kcal}`}>
+      {/* Cada comida con su foto (las de las recetas de la app) */}
+      <ul className="space-y-3">
         {d.comidas.map((m) => (
-          <li key={m.nombre}>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-text-muted">{m.nombre}</p>
-            <p className="mt-0.5">{m.plato}</p>
+          <li key={m.nombre} className="flex items-center gap-3">
+            <Image src={m.foto} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-xl object-cover ring-1 ring-text/15" />
+            <span>
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-text-muted">{m.nombre}</span>
+              <span className="mt-0.5 block">{m.plato}</span>
+            </span>
           </li>
         ))}
       </ul>
