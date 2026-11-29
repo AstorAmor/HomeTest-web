@@ -4,24 +4,52 @@
   "titulo_seo": "Historial de salud personal: tus análisis e informes en un sitio",
   "descripcion": "Guarda tus análisis, informes, altas e imágenes médicas en un mismo historial, entiende cómo evolucionan y compártelos con tus profesionales. Empieza gratis.",
   "eyebrow": "Tu historial de salud",
-  "titulo": "Tus análisis, informes e imágenes médicas, ordenados y a mano.",
+  "titulo": "Tus análisis, informes e imágenes médicas, ordenados y a mano",
   "texto": "Kuova reúne tu historial en un mismo sitio para que veas cómo evoluciona tu salud y lo compartas con quien tú decidas. Lo tienes en el móvil y en el navegador.",
   "que_cabe": {
     "eyebrow": "Qué cabe",
     "titulo": "Todo lo que ya tienes, y lo que vas sumando",
     "lista": [
-      { "tipo": "analitica", "titulo": "Analíticas", "texto": "En PDF o en foto, de cualquier laboratorio y de cualquier año." },
-      { "tipo": "informe", "titulo": "Informes y altas", "texto": "De tu médico de cabecera, del especialista o del hospital." },
-      { "tipo": "imagen", "titulo": "Imágenes médicas", "texto": "Radiografías, resonancias y TAC, con su informe al lado." },
-      { "tipo": "informe", "titulo": "Vacunas", "texto": "Cuáles te has puesto y cuándo." },
-      { "tipo": "analitica", "titulo": "Medicación y suplementos", "texto": "Lo que tomas, con su dosis y su hora." },
-      { "tipo": "informe", "titulo": "Lo que apuntas cada día", "texto": "Energía, ánimo, sueño, tensión arterial o tu ciclo, en unos segundos." },
-      { "tipo": "reloj", "titulo": "Los datos de tu reloj", "texto": "Sueño, pulso y actividad, desde tu reloj o tu anillo." }
+      {
+        "tipo": "analitica",
+        "titulo": "Analíticas",
+        "texto": "En PDF o en foto, de cualquier laboratorio y de cualquier año."
+      },
+      {
+        "tipo": "informe",
+        "titulo": "Informes y altas",
+        "texto": "De tu médico de cabecera, del especialista o del hospital."
+      },
+      {
+        "tipo": "imagen",
+        "titulo": "Imágenes médicas",
+        "texto": "Radiografías, resonancias y TAC, con su informe al lado."
+      },
+      {
+        "tipo": "informe",
+        "titulo": "Vacunas",
+        "texto": "Cuáles te has puesto y cuándo."
+      },
+      {
+        "tipo": "analitica",
+        "titulo": "Medicación y suplementos",
+        "texto": "Lo que tomas, con su dosis y su hora."
+      },
+      {
+        "tipo": "informe",
+        "titulo": "Lo que apuntas cada día",
+        "texto": "Energía, ánimo, sueño, tensión arterial o tu ciclo, en unos segundos."
+      },
+      {
+        "tipo": "reloj",
+        "titulo": "Los datos de tu reloj",
+        "texto": "Sueño, pulso y actividad, desde tu reloj o tu anillo."
+      }
     ]
   },
   "subir": {
     "eyebrow": "Cómo se sube",
-    "titulo": "Haz una foto o sube el PDF.",
+    "titulo": "Haz una foto o sube el PDF",
     "puntos": [
       "En tus análisis, la app extrae cada resultado y tú lo revisas antes de guardarlo.",
       "Los informes se guardan tal cual, ordenados por fecha y por especialidad.",
@@ -31,23 +59,32 @@
   },
   "publico": {
     "eyebrow": "Lo público, lo privado y lo tuyo",
-    "titulo": "La carpeta de salud de tu comunidad guarda lo público. Aquí lo juntas todo.",
+    "titulo": "Lo público, lo privado y lo tuyo, en un mismo historial",
     "texto": "Lo que se hace en la sanidad pública lo ves en la carpeta de salud de tu comunidad autónoma. Lo de tu seguro privado, tu clínica o tu laboratorio queda fuera, y lo que mides tú también. En Kuova juntas las tres cosas en un mismo historial.",
     "columnas": [
-      { "titulo": "Lo público", "texto": "Los análisis e informes de tu centro de salud y tu hospital, que descargas de la carpeta de salud de tu comunidad." },
-      { "titulo": "Lo privado", "texto": "Lo de tu seguro privado, tu clínica o el laboratorio al que fuiste por tu cuenta." },
-      { "titulo": "Lo tuyo", "texto": "Tu reloj, tu registro diario y lo que te pide tu dietista o tu entrenador." }
+      {
+        "titulo": "Lo público",
+        "texto": "Los análisis e informes de tu centro de salud y tu hospital, que descargas de la carpeta de salud de tu comunidad."
+      },
+      {
+        "titulo": "Lo privado",
+        "texto": "Lo de tu seguro privado, tu clínica o el laboratorio al que fuiste por tu cuenta."
+      },
+      {
+        "titulo": "Lo tuyo",
+        "texto": "Tu reloj, tu registro diario y lo que te pide tu dietista o tu entrenador."
+      }
     ]
   },
   "compartir": {
     "eyebrow": "Compartir",
-    "titulo": "Tú eliges qué ve cada profesional.",
+    "titulo": "Tú eliges qué ve cada profesional",
     "texto": "Tus análisis, a tu dietista. Tus entrenos y tu sueño, a tu entrenador. Todo, a tu médico. Cada uno ve solo lo que le abres, y lo retiras cuando quieras.",
     "enlace": "Kuova para profesionales"
   },
   "precio": {
     "eyebrow": "Qué cuesta",
-    "titulo": "Empieza gratis.",
+    "titulo": "Empieza gratis",
     "texto": "Guardar tu historial y apuntar tu día a día no te cuesta nada para empezar. Los análisis de laboratorio y el trabajo con profesionales irán por suscripción, y te contaremos sus condiciones antes de que pagues nada."
   },
   "preguntas": {

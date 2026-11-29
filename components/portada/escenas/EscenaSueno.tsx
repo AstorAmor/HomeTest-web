@@ -164,7 +164,7 @@ export default function EscenaSueno({ datos, activa }: { datos: DatosSueno; acti
         <div className="vidrio entra flex flex-col p-[1em]" data-on={fase >= 4}>
           <div className="flex items-center justify-between">
             <p className="text-[0.95em] font-medium">{datos.pulso}</p>
-            <svg viewBox="0 0 24 24" className="corazon-late h-[1.25em] w-[1.25em] text-[#E58A7B]" fill="currentColor" aria-hidden>
+            <svg viewBox="0 0 24 24" className="corazon-late h-[1.25em] w-[1.25em] text-[#E58A7B]" style={{ animationPlayState: activa ? "running" : "paused" }} fill="currentColor" aria-hidden>
               <path d="M12 20.5s-8-4.700-8-10.600A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.900c0 5.900-8 10.600-8 10.600Z" />
             </svg>
           </div>

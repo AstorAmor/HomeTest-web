@@ -496,35 +496,11 @@ html:has(.prelaunch-home) body {
 .orbita-lenta {
   --orbita-vuelta: 110s;
 }
-.orbita-mas-lenta {
-  --orbita-vuelta: 220s;
-}
 .orbita-contra {
   animation-direction: reverse;
 }
-.orbita-media {
-  --orbita-vuelta: 70s;
-}
 .orbita-rapida {
   --orbita-vuelta: 14s;
-}
-/* En el móvil las píldoras de la órbita no dan la vuelta (girando se pisaban): se mecen 4° a cada lado,
-   que no basta para que se toquen. El destello y los puntos siguen girando. */
-@media (max-width: 639px) {
-  .orbita-movil-quieta {
-    animation: orbita-vaiven 9s ease-in-out infinite alternate;
-  }
-  .orbita-contra.orbita-movil-quieta {
-    animation-direction: alternate-reverse;
-  }
-}
-@keyframes orbita-vaiven {
-  from {
-    transform: rotate(-4deg);
-  }
-  to {
-    transform: rotate(4deg);
-  }
 }
 /* El corazón de la tarjeta de pulso (paso «Mide»): dos latidos seguidos y una pausa */
 .corazon-late {
@@ -584,5 +560,38 @@ html:has(.prelaunch-home) body {
   .corazon-late,
   .orbita-flota {
     animation: none;
+  }
+}
+
+/* «Cómo funciona» (portada 2027): los cuatro pasos se apilan al bajar. Cada tarjeta se queda fija bajo la
+   cabecera y la siguiente sube y se posa encima, un poco más abajo, para que se vea el borde de las
+   anteriores. Solo en pantallas anchas y con alto suficiente para que la tarjeta quepa entera; en el
+   móvil y en ventanas bajas van una debajo de otra. position: sticky funciona en todos los navegadores. */
+@media (min-width: 1024px) and (min-height: 800px) {
+  .paso-apilado {
+    position: sticky;
+    top: calc(5.75rem + var(--paso, 0) * 0.9rem);
+  }
+}
+
+/* La órbita gira dentro de un cuadrado cuyas esquinas (vacías) se salen del ancho en el móvil: se recortan
+   a los lados. Safari anterior a la 16 no entiende «clip»: ahí se recorta entera, con aire arriba y abajo. */
+.orbita-caja {
+  overflow-x: clip;
+}
+@supports not (overflow: clip) {
+  .orbita-caja {
+    overflow: hidden;
+    padding-block: 1.5rem;
+  }
+}
+/* Fuera de pantalla, nada de la órbita se mueve (components/portada/SoloALaVista.tsx) */
+[data-a-la-vista="false"] * {
+  animation-play-state: paused !important;
+}
+/* Con «reducir movimiento», las escenas de cristal aparecen ya dibujadas, sin barridos */
+@media (prefers-reduced-motion: reduce) {
+  .escena-ui * {
+    transition: none !important;
   }
 }

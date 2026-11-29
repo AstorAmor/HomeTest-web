@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "../ui/Container";
@@ -45,7 +46,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
 // El velo crema es más denso en el móvil (de arriba abajo) para que el subtítulo se lea sobre el vídeo.
 function Hero({ copy }: { copy: Portada["hero"] }) {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-bg-soft">
+    <section className="relative isolate flex min-h-screen min-h-[100svh] flex-col overflow-hidden bg-bg-soft">
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Image src={copy.imagen} alt={copy.imagen_alt} fill priority sizes="100vw" className="object-cover object-[64%_60%] sm:object-[60%_60%]" />
         {copy.video && <HeroVideo src={copy.video} planos={copy.video_planos} />}
@@ -54,7 +55,7 @@ function Hero({ copy }: { copy: Portada["hero"] }) {
       <Container>
         <div className="grid items-center gap-10 pb-8 pt-24 sm:pb-10 sm:pt-40 lg:grid-cols-[1.2fr_1fr] lg:pb-16">
           <div className="max-w-2xl">
-            <p className="aparece-arriba inline-flex rounded-full border border-accent/15 bg-white/50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-accent-light backdrop-blur">
+            <p className="aparece-arriba inline-flex rounded-full border border-accent/15 bg-white/50 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-accent-light backdrop-blur sm:px-4 sm:text-xs sm:tracking-[0.16em]">
               {copy.eyebrow}
             </p>
             <h1 className="aparece-arriba mt-6 font-display text-[3.3rem] font-normal leading-[1] tracking-tight text-accent [animation-delay:120ms] sm:text-7xl lg:text-[4.6rem] xl:text-[5rem]">
@@ -125,16 +126,24 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
   return (
     <section id="como-funciona" className="scroll-mt-20 bg-bg-soft">
       <Container>
-        <Reveal className="mx-auto max-w-2xl pb-4 pt-14 text-center sm:pt-24">
+        <Reveal className="mx-auto max-w-2xl pt-14 text-center sm:pt-24">
           <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
           <h2 className="mt-4 text-balance font-display text-4xl font-normal tracking-tight text-text sm:text-6xl">
             {copy.titulo}{copy.destacado && <span className="text-accent-light"> {copy.destacado}</span>}
           </h2>
         </Reveal>
-        <ol>
+        {/* Cada paso es una tarjeta. En pantallas anchas y altas se quedan fijas arriba y la siguiente sube
+            y se posa encima, dejando ver el borde de las anteriores (.paso-apilado en globals.css: solo CSS,
+            sin JavaScript). En el móvil van una debajo de otra, juntas. */}
+        <ol className="pb-6 pt-6 sm:pt-10">
           {copy.pasos.map((paso, i) => (
-            <li key={paso.id} id={paso.id} className="scroll-mt-20 border-b border-border/70 py-12 last:border-0 sm:py-20">
-              <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.12fr] lg:gap-16">
+            <li
+              key={paso.id}
+              id={paso.id}
+              style={{ "--paso": i } as CSSProperties}
+              className="paso-apilado mb-5 scroll-mt-24 rounded-[2rem] border border-border/70 bg-bg p-6 shadow-[0_-18px_40px_-28px_rgb(14_42_36/0.35)] sm:p-10 lg:mb-16 lg:flex lg:min-h-[33rem] lg:items-center lg:p-12 lg:last:mb-0"
+            >
+              <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.12fr] lg:gap-14">
                 <Reveal className={i % 2 ? "lg:order-2" : ""}>
                   <p className={`${etiqueta} text-accent-light`}>
                     {copy.paso} {String(i + 1).padStart(2, "0")} <span aria-hidden>·</span> {paso.etiqueta}
@@ -154,7 +163,7 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
                   </ul>
                 </Reveal>
                 <Reveal delay={120}>
-                  <Escenario imagen={paso.imagen} alt={paso.imagen_alt} video={null} encuadre={paso.encuadre} escena={paso.escena} />
+                  <Escenario imagen={paso.imagen} alt={paso.imagen_alt} video={null} encuadre={paso.encuadre} escena={paso.escena} movilDebajo />
                 </Reveal>
               </div>
             </li>
@@ -175,7 +184,7 @@ function Visor({ copy }: { copy: Portada["recorrido"]["visor"] }) {
           <div className="grid items-center gap-8 rounded-[2rem] bg-ink p-6 text-on-accent sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
             <div>
               <p className={`${etiqueta} text-gold`}>{copy.eyebrow}</p>
-              <h2 className="mt-4 text-balance font-display text-4xl font-normal tracking-tight sm:text-5xl">
+              <h2 className="mt-4 text-balance font-display text-3xl font-normal tracking-tight sm:text-5xl">
                 {copy.titulo}
                 {copy.destacado && <span className="text-gold"> {copy.destacado}</span>}
               </h2>
@@ -282,12 +291,12 @@ function MasLejos({ copy }: { copy: Portada["mas_lejos"] }) {
 // 5. Franja para profesionales: una frase y el enlace
 function FranjaPro({ copy }: { copy: Portada["franja_pro"] }) {
   return (
-    <section className="bg-accent py-10 text-on-accent">
+    <section className="bg-accent py-12 text-on-accent sm:py-14">
       <Container>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-display text-2xl sm:text-3xl">{copy.texto}</p>
-            <p className="mt-1 text-sm text-on-accent/70">{copy.sub}</p>
+            <p className="mt-3 max-w-2xl text-sm text-on-accent/70">{copy.sub}</p>
           </div>
           <Link href="/profesionales" className={`${boton} shrink-0 bg-gold text-ink hover:bg-[#d6b47f]`}>
             {copy.enlace}

@@ -47,7 +47,7 @@ export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto
       <div className="mt-[0.7em] space-y-[0.55em]">
         {datos.carriles.map((c, i) => {
           const on = fase >= i + 2;
-          const serie = SERIES[i];
+          const serie = SERIES[i % SERIES.length];
           return (
             <div key={c.nombre} className="entra" data-on={on}>
               <div className="flex items-baseline justify-between gap-[0.6em]">

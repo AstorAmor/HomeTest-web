@@ -9,6 +9,7 @@ import Medicion from "@/components/inicio/Medicion";
 import PrelaunchBar from "@/components/prelaunch/PrelaunchBar";
 import { getContent } from "@/lib/content";
 import { getLang } from "@/lib/i18n";
+import ProbadorFuentes from "@/components/estrategia/ProbadorFuentes";
 import { ESTRATEGIA_2027, PRELAUNCH } from "@/lib/launch";
 import { SITE_URL, organizationJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -85,6 +86,8 @@ export default function RootLayout({
         {/* Nuestra propia medición, también sin cookies: canal de cada visita, secciones, clics y
             altas (lib/medicion.ts). Se consulta en Supabase (vistas web_*). */}
         <Medicion lang={lang} />
+        {/* Probador de tipografías de los titulares: solo con la web nueva y «?fuentes» en la dirección */}
+        {ESTRATEGIA_2027 && !PRELAUNCH && <ProbadorFuentes />}
       </body>
     </html>
   );

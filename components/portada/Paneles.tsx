@@ -1,5 +1,5 @@
 import { Wordmark } from "../ui/Logo";
-import Image from "next/image";
+import CortesVisor from "./CortesVisor";
 import type { Portada } from "@/lib/content";
 
 // Paneles de la portada nueva: ilustraciones de la app hechas con código, con datos de ejemplo.
@@ -71,24 +71,23 @@ export function PanelVisor({ v }: { v: Portada["recorrido"]["visor"] }) {
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
         <Wordmark className="h-3.5 w-auto text-[#F0EFE6]" />
       </div>
-      {/* Resonancia real de una rodilla, con licencia abierta (Wikimedia Commons, CC BY-SA 4.0: hay que
-          citar al autor, de ahí el crédito de abajo). Recortada a 4:3 y en grises; sin herramientas de medida. */}
+      {/* Resonancia real de una rodilla, con licencia abierta (Wikimedia Commons, CC BY-SA 3.0: hay que
+          citar al autor, de ahí el crédito de abajo). Recorre sus 20 cortes; sin herramientas de medida. */}
       <div className="relative aspect-[4/3] bg-black">
-        <Image src={v.imagen} alt={v.imagen_alt} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
-        <span className="absolute left-3 top-2 text-[11px] text-[#9fb0a8]">{v.corte} 12 / 24</span>
+        <CortesVisor hoja={v.cortes} poster={v.imagen} alt={v.imagen_alt} etiqueta={v.corte} />
         <a
           href={v.credito_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute bottom-1.5 right-2 text-[9px] text-white/45 hover:text-white/75"
+          className="absolute bottom-1.5 left-2 rounded bg-black/60 px-1.5 py-0.5 text-[10px] text-white/80 hover:text-white"
         >
           {v.credito}
         </a>
       </div>
-      <div className="flex items-center gap-2 border-t border-white/10 px-4 py-3 text-xs text-white/70">
-        <span className="rounded-full border border-white/15 px-3 py-1">‹ ›</span>
-        <span className="rounded-full border border-white/15 px-3 py-1">{v.brillo}</span>
-        <span className="ml-auto rounded-full border border-[#83D6B4]/50 px-3 py-1 text-[#83D6B4]">{v.compartir}</span>
+      <div className="flex items-center gap-2 whitespace-nowrap border-t border-white/10 px-3 py-3 text-[11px] text-white/70 sm:px-4 sm:text-xs">
+        <span className="rounded-full border border-white/15 px-2.5 py-1 sm:px-3">‹ ›</span>
+        <span className="rounded-full border border-white/15 px-2.5 py-1 sm:px-3">{v.brillo}</span>
+        <span className="ml-auto rounded-full border border-[#83D6B4]/50 px-2.5 py-1 text-[#83D6B4] sm:px-3">{v.compartir}</span>
       </div>
     </div>
   );

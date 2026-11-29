@@ -4,20 +4,38 @@
   "titulo_seo": "Guarda y ve tus resonancias y radiografías sin CD (DICOM)",
   "descripcion": "Guarda tus radiografías, resonancias y TAC, ábrelas en el móvil o en el navegador y compártelas con tu médico con un enlace. Sin CD y sin instalar nada.",
   "eyebrow": "Imágenes médicas",
-  "titulo": "Todos tus informes e imágenes médicas, en un único sitio.",
+  "titulo": "Todos tus informes e imágenes médicas, en un único sitio",
   "texto": "Guardas tus radiografías, resonancias y TAC, las ves en el navegador o en el móvil y las compartes con tu médico con un enlace.",
   "pasos": [
-    { "titulo": "Guárdalas", "texto": "Sube la carpeta del CD o el archivo ZIP que te dio la clínica. Las imágenes van en formato DICOM, el de cualquier hospital." },
-    { "titulo": "Velas donde estés", "texto": "En el navegador o en el móvil: pasas los cortes, acercas la imagen y ajustas el brillo y el contraste." },
-    { "titulo": "Compártelas", "texto": "Con tu médico, con un enlace. Ve el estudio entero, con todos sus cortes, sin descargar nada." }
+    {
+      "titulo": "Guárdalas",
+      "texto": "Sube la carpeta del CD o el archivo ZIP que te dio la clínica. Las imágenes van en formato DICOM, el de cualquier hospital."
+    },
+    {
+      "titulo": "Míralas donde estés",
+      "texto": "En el navegador o en el móvil: pasas los cortes, acercas la imagen y ajustas el brillo y el contraste."
+    },
+    {
+      "titulo": "Compártelas",
+      "texto": "Con tu médico, con un enlace. Ve el estudio entero, con todos sus cortes, sin descargar nada."
+    }
   ],
   "porque": {
     "eyebrow": "Por qué",
-    "titulo": "El CD era la forma de llevarte tus imágenes. Ya no sirve.",
+    "titulo": "El CD ya no sirve para llevarte tus imágenes",
     "puntos": [
-      { "titulo": "Los portátiles ya no traen lector", "texto": "Y sin lector, el CD no se abre." },
-      { "titulo": "El CD se raya y se pierde", "texto": "Se presta, se queda en un cajón y aparece cuando ya no hace falta." },
-      { "titulo": "Cada clínica graba su visor", "texto": "Distinto en cada centro, y muchos solo funcionan en Windows." }
+      {
+        "titulo": "Los portátiles ya no traen lector",
+        "texto": "Y sin lector, el CD no se abre."
+      },
+      {
+        "titulo": "El CD se raya y se pierde",
+        "texto": "Se presta, se queda en un cajón y aparece cuando ya no hace falta."
+      },
+      {
+        "titulo": "Cada clínica graba su visor",
+        "texto": "Distinto en cada centro, y muchos solo funcionan en Windows."
+      }
     ]
   },
   "limite": {

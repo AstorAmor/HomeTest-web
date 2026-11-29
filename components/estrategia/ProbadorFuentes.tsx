@@ -1,0 +1,67 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+// Probador de tipografías para los titulares (Astor, 29/11: «igual cambiarla»). No cambia nada por
+// defecto: los titulares siguen en Playfair Display. Solo si se abre la web con «?fuentes» en la
+// dirección aparece abajo un selector para ver toda la web con otra letra en los titulares y comparar;
+// lo elegido se recuerda mientras dure la pestaña. Las letras candidatas se piden a Google Fonts en ese
+// momento, y solo entonces: quien no abre el probador no carga nada.
+// Cuando Astor elija, se cambia la de app/layout.tsx (next/font) y se borra este fichero.
+const CLAVE = "kuova-fuente-prueba";
+const HOJA =
+  "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Newsreader:opsz,wght@6..72,400&family=Cormorant+Garamond:wght@500&family=Instrument+Serif&display=swap";
+const OPCIONES = [
+  { nombre: "Playfair (actual)", familia: "" },
+  { nombre: "Fraunces", familia: "'Fraunces', Georgia, serif" },
+  { nombre: "Newsreader", familia: "'Newsreader', Georgia, serif" },
+  { nombre: "Cormorant", familia: "'Cormorant Garamond', Georgia, serif" },
+  { nombre: "Instrument Serif", familia: "'Instrument Serif', Georgia, serif" },
+];
+
+export default function ProbadorFuentes() {
+  const [visible, setVisible] = useState(false);
+  const [elegida, setElegida] = useState("");
+
+  useEffect(() => {
+    const pedida = new URLSearchParams(window.location.search).has("fuentes");
+    const guardada = sessionStorage.getItem(CLAVE);
+    if (!pedida && guardada === null) return;
+    const hoja = document.createElement("link");
+    hoja.rel = "stylesheet";
+    hoja.href = HOJA;
+    document.head.appendChild(hoja);
+    setVisible(true);
+    setElegida(guardada ?? "");
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    const familia = OPCIONES.find((o) => o.nombre === elegida)?.familia;
+    if (familia) document.documentElement.style.setProperty("--font-display", familia);
+    else document.documentElement.style.removeProperty("--font-display");
+    sessionStorage.setItem(CLAVE, elegida);
+  }, [visible, elegida]);
+
+  if (!visible) return null;
+  return (
+    <div className="fixed inset-x-2 bottom-2 z-[60] flex justify-center">
+      <div className="flex max-w-full gap-1.5 overflow-x-auto rounded-full border border-border bg-bg/95 p-1.5 shadow-lg backdrop-blur">
+        {OPCIONES.map((o) => {
+          const activa = (o.familia === "" && elegida === "") || o.nombre === elegida;
+          return (
+            <button
+              key={o.nombre}
+              type="button"
+              onClick={() => setElegida(o.familia ? o.nombre : "")}
+              style={o.familia ? { fontFamily: o.familia } : undefined}
+              className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm ${o.familia ? "" : "font-display"} ${activa ? "bg-accent text-on-accent" : "text-text hover:bg-bg-soft"}`}
+            >
+              {o.nombre}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

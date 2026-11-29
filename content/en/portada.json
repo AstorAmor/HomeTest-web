@@ -7,8 +7,8 @@
   },
   "hero": {
     "eyebrow": "Preventive health and longevity · Spain",
-    "titulo": "Know more.",
-    "titulo_2": "Live better.",
+    "titulo": "Know more",
+    "titulo_2": "Live better",
     "subtitulo": "Your whole health, in one place. So you can act on it, share it with the professionals you trust and see how it changes.",
     "cta": "Join the waitlist",
     "cta_2": "I'm a professional",
@@ -100,8 +100,8 @@
     }
   },
   "problema": {
-    "titulo": "Your health data already exists.",
-    "destacado": "But it's scattered.",
+    "titulo": "Your health data already exists",
+    "destacado": "But it's scattered",
     "col_hoy": "Today",
     "col_kuova": "With Kuova",
     "filas": [
@@ -140,9 +140,9 @@
           "HRV and resting heart rate",
           "We only read what you authorise"
         ],
-        "imagen": "/images/inicio/teclado-reloj.jpg",
-        "imagen_alt": "Hand typing on a laptop with a sports watch on the wrist",
-        "encuadre": "30% 50%",
+        "imagen": "/images/portada/mide-wearable.webp",
+        "imagen_alt": "A hand resting on a wooden table, with a sports watch on the wrist and a smart ring",
+        "encuadre": "20% 50%",
         "escena": {
           "tipo": "sueno",
           "lado": "derecha",
@@ -232,7 +232,7 @@
         "titulo": "Your data, seen together",
         "texto": "Every value, with your history and your lab's range. And next to it, how you slept, trained and ate around those dates.",
         "puntos": [
-          "Every marker, explained in plain words",
+          "What each marker measures, in plain words",
           "What has changed since your last test",
           "Next to how you sleep, eat and train"
         ],
@@ -264,18 +264,18 @@
             {
               "nombre": "Energy",
               "fuente": "Your check-in",
-              "valor": "7 of 10"
+              "valor": "7 out of 10"
             }
           ],
           "rango": "Your lab's range",
-          "frase": "The rise in ferritin coincides with more deep sleep and more energy."
+          "frase": "Ferritin, deep sleep and energy rise over the same months."
         }
       },
       {
         "id": "actua",
         "etiqueta": "Act",
         "titulo": "A plan that comes from your data",
-        "texto": "Set your goals and follow them day by day. Your nutritionist and your trainer prepare your diet and your training with what you share with them.",
+        "texto": "Set your goals and follow them day by day. Your nutritionist and your trainer design your diet and your training with what you share with them.",
         "puntos": [
           "Weekly menu, with photos and macros",
           "Training, set by set",
@@ -351,14 +351,15 @@
     ],
     "visor": {
       "eyebrow": "Medical images",
-      "titulo": "All your medical reports and images, in one place.",
+      "titulo": "All your medical reports and images, in one place",
       "destacado": "",
       "texto": "X-rays, MRIs and CT scans, next to your reports. Available in the app and in your browser, and easy to share with the professionals you trust.",
       "enlace": "How your images are kept",
       "imagen": "/images/portada/visor-rodilla.webp",
-      "imagen_alt": "Sample knee MRI, sagittal slice",
-      "credito": "Image: Ptrump16 · CC BY-SA 4.0",
-      "credito_url": "https://commons.wikimedia.org/wiki/File:Knee_MRI_T1_TSE_Sagittal.jpg",
+      "cortes": "/images/portada/visor-rodilla-cortes.webp",
+      "imagen_alt": "Sample knee MRI, moving through its sagittal slices",
+      "credito": "Images: Nevit Dilmen · CC BY-SA 3.0",
+      "credito_url": "https://commons.wikimedia.org/wiki/File:Knee_MRI,_T1T2PD_01.jpg",
       "corte": "Slice",
       "brillo": "Brightness and contrast",
       "compartir": "Share"
@@ -366,7 +367,7 @@
   },
   "profesionales": {
     "eyebrow": "With your professionals",
-    "titulo": "A complete picture for a personalised plan.",
+    "titulo": "A complete picture for a personalised plan",
     "texto": "Each professional sees only what you choose to share, and works with your real data in front of them.",
     "roles": [
       {
@@ -398,13 +399,13 @@
   "mas_lejos": {
     "eyebrow": "And if you want to go further",
     "titulo": "The health you can't see",
-    "destacado": "shows in your blood.",
+    "destacado": "shows in your blood",
     "texto": "Thorough follow-up, at specialised labs: your health deserves rigorous testing. You choose the markers that matter for your goals, your results go straight into your health record, with your KUOVA age, and your professionals build your plan with them. When you test again, you see what has changed.",
     "panel_titulo": "Your KUOVA age",
     "panel_ejemplo": "Example",
-    "panel_real": "Real age · 38",
+    "panel_real": "Chronological age · 38",
     "panel_valor": "34.2",
-    "panel_nota": "Estimate from 9 values in your blood test. Not a diagnosis.",
+    "panel_nota": "Estimate from values in your blood test. Not a diagnosis.",
     "enlace": "How biological age is calculated"
   },
   "franja_pro": {
@@ -447,7 +448,7 @@
       {
         "id": "que-es",
         "pregunta": "What is Kuova?",
-        "respuesta": "A preventive health and longevity platform that helps you know yourself better. It brings together in one health record your lab tests, your medical reports and images, what your watch measures and what you log each day; it explains your results and lets you share them with your professionals. More about [your health record](/historial-de-salud) (in Spanish)."
+        "respuesta": "A preventive health and longevity platform that helps you know yourself better. It brings together in one health record your lab tests, your medical reports and images, what your watch measures and what you log each day; it compares each result with your lab's range and lets you share it with your professionals. More about [your health record](/historial-de-salud) (in Spanish)."
       },
       {
         "id": "subir",
@@ -482,7 +483,7 @@
     ]
   },
   "lista": {
-    "titulo": "Know more. Live better.",
+    "titulo": "Know more. Live better",
     "texto": "Leave your email and we'll let you know as soon as you can start keeping your health record.",
     "placeholder": "Your email",
     "boton": "Count me in",

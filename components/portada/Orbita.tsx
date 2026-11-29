@@ -1,5 +1,6 @@
 import type { Portada } from "@/lib/content";
 import { Wordmark } from "../ui/Logo";
+import SoloALaVista from "./SoloALaVista";
 
 // Órbita de la portada 2027: todo lo que reúne Kuova girando muy despacio alrededor del logo.
 // Tercera versión (comentarios de Astor del 29/11): doce discos con el icono grande y el nombre debajo, a
@@ -88,7 +89,7 @@ export default function Orbita({ copy }: { copy: Portada["hero"]["orbita"] }) {
 
   return (
     // El cuadro que gira saca las esquinas (vacías) fuera del ancho en el móvil: se recortan a los lados
-    <div className="overflow-x-clip">
+    <SoloALaVista className="orbita-caja">
       <div role="img" aria-label={copy.alt} className="relative mx-auto my-4 aspect-square w-[88%] max-w-[30rem] select-none sm:my-0 sm:w-[94%]">
         {/* El disco: cristal claro, casi transparente */}
         <div
@@ -143,6 +144,6 @@ export default function Orbita({ copy }: { copy: Portada["hero"]["orbita"] }) {
       <p aria-hidden className="mx-auto mt-5 max-w-xs text-center text-[13px] leading-relaxed text-text-muted sm:hidden">
         {[...copy.dentro, ...copy.fuera].map((it) => it.texto).join(" · ")}
       </p>
-    </div>
+    </SoloALaVista>
   );
 }

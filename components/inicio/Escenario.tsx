@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import type { Escena } from "@/lib/content";
 import { LADO, useEnPantalla, useMenosMovimiento } from "./escenas/animacion";
 import EscenaContexto, { type DatosContexto } from "./escenas/EscenaContexto";
@@ -26,21 +26,27 @@ export default function Escenario({
   video,
   encuadre,
   escena,
+  movilDebajo = false,
 }: {
   imagen: string;
   alt: string;
   video: string | null;
   encuadre: string;
   escena: Escena | EscenaLibre;
+  // Portada 2027: en el móvil, las tarjetas van debajo de la foto (montando solo un poco sobre su borde),
+  // porque son varias y dentro de la foto tapaban las caras.
+  movilDebajo?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const activa = useEnPantalla(ref);
+  const visible = useEnPantalla(ref);
+  const tapada = useTapada(ref, visible);
+  const activa = visible && !tapada;
 
   // En el móvil la tarjeta cuelga por debajo de la foto (hueco de pb-[30%]) para no tapar caras;
   // en pantallas más anchas va dentro de la foto, al lado contrario de la persona ("lado").
   return (
-    <div ref={ref} className="escena relative pb-[30%] sm:pb-0">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-bg-soft shadow-[0_30px_60px_-30px_rgb(14_42_36/0.35)] sm:aspect-[6/5]">
+    <div ref={ref} className={`escena relative ${movilDebajo ? "" : "pb-[30%]"} sm:pb-0`}>
+      <div className={`relative ${movilDebajo ? "aspect-[5/4]" : "aspect-[4/5]"} overflow-hidden rounded-[1.75rem] bg-bg-soft shadow-[0_30px_60px_-30px_rgb(14_42_36/0.35)] sm:aspect-[6/5]`}>
         <Image
           src={imagen}
           alt={alt}
@@ -55,12 +61,43 @@ export default function Escenario({
       </div>
       <div
         aria-hidden
-        className={`escena-ui absolute inset-x-0 bottom-0 flex justify-center px-[5%] sm:inset-0 sm:items-center sm:p-[5%] ${LADO[escena.lado] ?? "sm:justify-center"}`}
+        className={`escena-ui flex justify-center px-[5%] sm:absolute sm:inset-0 sm:mt-0 sm:items-center sm:p-[5%] ${movilDebajo ? "relative -mt-[14%]" : "absolute inset-x-0 bottom-0"} ${LADO[escena.lado] ?? "sm:justify-center"}`}
       >
         <EscenaSegunTipo escena={escena} activa={activa} />
       </div>
     </div>
   );
+}
+
+// En la portada 2027 los pasos se apilan (.paso-apilado): una tarjeta tapada por la siguiente sigue «a la
+// vista» para el navegador, así que aquí se mira si la siguiente ya la cubre más de la mitad, para parar
+// su escena. Solo escucha el desplazamiento mientras la escena está en pantalla.
+function useTapada(ref: RefObject<HTMLElement>, visible: boolean) {
+  const [tapada, setTapada] = useState(false);
+  useEffect(() => {
+    const paso = ref.current?.closest(".paso-apilado");
+    const siguiente = paso?.nextElementSibling;
+    if (!visible || !paso || !siguiente) {
+      setTapada(false);
+      return;
+    }
+    let pendiente = 0;
+    const medir = () => {
+      pendiente = 0;
+      const a = paso.getBoundingClientRect();
+      setTapada(siguiente.getBoundingClientRect().top < a.top + a.height / 2);
+    };
+    const alMover = () => {
+      if (!pendiente) pendiente = requestAnimationFrame(medir);
+    };
+    medir();
+    window.addEventListener("scroll", alMover, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", alMover);
+      if (pendiente) cancelAnimationFrame(pendiente);
+    };
+  }, [ref, visible]);
+  return tapada;
 }
 
 // Las escenas de la portada 2027 (components/portada/escenas) traen sus propios datos

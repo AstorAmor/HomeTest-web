@@ -4,7 +4,7 @@
   "titulo_seo": "Kuova para profesionales: tus pacientes, con su historial ordenado",
   "descripcion": "Para dietistas-nutricionistas, entrenadores, médicos y psicólogos: tus pacientes comparten contigo sus análisis, su evolución y lo que miden, y tú les devuelves un plan.",
   "eyebrow": "Para profesionales",
-  "titulo": "Tus pacientes llegan con su historial ordenado.",
+  "titulo": "Tus pacientes llegan con su historial ordenado",
   "texto": "Kuova es la plataforma donde tus pacientes guardan su historial y deciden qué compartir contigo: llegan a la consulta con sus análisis ordenados y su evolución a la vista. Tú les devuelves un plan hecho con sus datos.",
   "cta": "Solicitar acceso",
   "ficha": {
@@ -93,7 +93,7 @@
   ],
   "unico": {
     "eyebrow": "Lo que nadie más tiene",
-    "titulo": "Analíticas, historial clínico, entrenamientos y dietas, en una sola plataforma.",
+    "titulo": "Analíticas, historial clínico, entrenamientos y dietas, en una sola plataforma",
     "texto": "Para tomar las mejores decisiones sobre la salud de tus pacientes. Cada profesional ve lo que el paciente le abre."
   },
   "que_no_es": {
@@ -160,7 +160,7 @@
     "comunidad_elige": "Elige tu comunidad",
     "boton": "Solicitar acceso",
     "enviando": "Enviando…",
-    "exito_titulo": "Gracias. Ya tenemos tu solicitud.",
+    "exito_titulo": "Ya tenemos tu solicitud",
     "exito_texto": "Te escribimos en cuanto abramos el portal a tu especialidad en tu zona.",
     "error": "Algo ha fallado. Inténtalo de nuevo.",
     "nota": "Usamos estos datos solo para darte acceso al portal y escribirte sobre él.",
@@ -170,7 +170,7 @@
     "dietista-nutricionista": {
       "titulo_seo": "Kuova para dietistas-nutricionistas: el menú, con la analítica delante",
       "descripcion": "Tus pacientes comparten contigo su analítica y su evolución, y tú les devuelves un menú hecho con sus datos, que ven en su app con su lista de la compra.",
-      "titulo": "El menú, con la analítica de tu paciente delante.",
+      "titulo": "El menú, con la analítica de tu paciente delante",
       "texto": "Tus pacientes guardan sus análisis en Kuova y te los comparten. Tú preparas su menú con esos datos y ellos lo tienen en su app, con su lista de la compra.",
       "bloques": [
         {
@@ -211,7 +211,7 @@
     "entrenador": {
       "titulo_seo": "Kuova para entrenadores: lo que pautas y lo que hace, serie a serie",
       "descripcion": "Programa con series, kilos y descansos, lo pautado frente a lo hecho serie a serie, y el sueño y el pulso de tu cliente si te los comparte. En su app.",
-      "titulo": "Lo que pautas y lo que tu cliente hace, serie a serie.",
+      "titulo": "Lo que pautas y lo que tu cliente hace, serie a serie",
       "texto": "Tu cliente entrena con tu programa en su app y apunta cada serie. Tú ves lo pautado frente a lo hecho y, si te lo comparte, cómo ha dormido y su pulso en reposo.",
       "bloques": [
         {
@@ -252,7 +252,7 @@
     "medico": {
       "titulo_seo": "Kuova para médicos: el paciente llega con su analítica ordenada",
       "descripcion": "Tus pacientes comparten contigo su analítica con su tendencia, sus informes y sus imágenes médicas. Ellos deciden qué enseñan.",
-      "titulo": "El paciente llega con su analítica ordenada.",
+      "titulo": "El paciente llega con su analítica ordenada",
       "texto": "Tus pacientes guardan en Kuova sus análisis, informes e imágenes médicas y deciden qué te enseñan. Llegan a la consulta con su evolución a la vista.",
       "bloques": [
         {
@@ -289,7 +289,7 @@
     "psicologo": {
       "titulo_seo": "Kuova para psicólogos: cómo han ido las semanas de tu paciente",
       "descripcion": "Si tu paciente lo comparte, ves cómo ha dormido y cómo ha ido su ánimo y su energía entre sesiones. Él decide qué te enseña.",
-      "titulo": "Cómo han ido las semanas de tu paciente, si él quiere.",
+      "titulo": "Cómo han ido las semanas de tu paciente, si él quiere",
       "texto": "Tus pacientes apuntan en Kuova en unos segundos su ánimo y su energía, y su reloj mide su sueño. Si te lo comparten, empiezas cada sesión sabiendo cómo han ido sus semanas.",
       "bloques": [
         {
@@ -351,6 +351,11 @@
           "hora": "16:00",
           "paciente": "Pablo S.",
           "tipo": "Videollamada de seguimiento"
+        },
+        {
+          "hora": "17:30",
+          "paciente": "Irene C.",
+          "tipo": "Entrega del menú semanal"
         }
       ],
       "solicitud": "1 solicitud nueva"
@@ -360,8 +365,7 @@
       "estado": "En curso",
       "duracion": "18:42",
       "paciente": "Laura M.",
-      "iniciales": "LM",
-      "tu": "Tú",
+      "tu": "Dra. Vidal",
       "compartido_titulo": "Compartido en la llamada",
       "compartido": "Analítica de octubre",
       "foto": "/images/portal/videollamada-paciente.webp",
@@ -401,6 +405,18 @@
           "3 × 8",
           "60",
           "2 min"
+        ],
+        [
+          "Zancadas",
+          "3 × 12",
+          "20",
+          "90 s"
+        ],
+        [
+          "Plancha",
+          "3 × 45 s",
+          "—",
+          "60 s"
         ]
       ]
     },

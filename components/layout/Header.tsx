@@ -32,7 +32,7 @@ export default function Header({ copy, lang }: { copy: HeaderCopy; lang: Lang })
     const destino = path === "/" ? document.getElementById("lista-de-espera") : null;
     if (!destino) return;
     e.preventDefault();
-    destino.scrollIntoView({ behavior: "smooth" });
+    destino.scrollIntoView();
     history.replaceState(null, "", "#lista-de-espera");
   };
 

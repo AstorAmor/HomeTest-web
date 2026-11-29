@@ -7,8 +7,8 @@
   },
   "hero": {
     "eyebrow": "Salud preventiva y longevidad · España",
-    "titulo": "Conócete mejor.",
-    "titulo_2": "Vive mejor.",
+    "titulo": "Conócete mejor",
+    "titulo_2": "Vive mejor",
     "subtitulo": "Tu salud al completo, en un único lugar. Para pasar a la acción, compartirla con tus profesionales de confianza y ver cómo evoluciona.",
     "cta": "Únete a la lista de espera",
     "cta_2": "Soy profesional",
@@ -100,8 +100,8 @@
     }
   },
   "problema": {
-    "titulo": "Tus datos de salud ya existen.",
-    "destacado": "Pero están repartidos.",
+    "titulo": "Tus datos de salud ya existen",
+    "destacado": "Pero están repartidos",
     "col_hoy": "Hoy",
     "col_kuova": "Con Kuova",
     "filas": [
@@ -140,9 +140,9 @@
           "HRV y pulso en reposo",
           "Solo leemos lo que tú autorizas"
         ],
-        "imagen": "/images/inicio/teclado-reloj.jpg",
-        "imagen_alt": "Mano tecleando en un portátil con un reloj deportivo en la muñeca",
-        "encuadre": "30% 50%",
+        "imagen": "/images/portada/mide-wearable.webp",
+        "imagen_alt": "Mano apoyada en una mesa de madera, con un reloj deportivo en la muñeca y un anillo inteligente",
+        "encuadre": "20% 50%",
         "escena": {
           "tipo": "sueno",
           "lado": "derecha",
@@ -232,7 +232,7 @@
         "titulo": "Tus datos, vistos en conjunto",
         "texto": "Cada valor, con tu histórico y el rango de tu laboratorio. Y a su lado, cómo has dormido, entrenado y comido en esas fechas.",
         "puntos": [
-          "Cada marcador, explicado con palabras claras",
+          "Qué mide cada marcador, con palabras claras",
           "Qué ha cambiado desde tu último análisis",
           "Junto a cómo duermes, comes y entrenas"
         ],
@@ -268,14 +268,14 @@
             }
           ],
           "rango": "Rango de tu laboratorio",
-          "frase": "La subida de la ferritina coincide con más sueño profundo y más energía."
+          "frase": "Ferritina, sueño profundo y energía suben en los mismos meses."
         }
       },
       {
         "id": "actua",
         "etiqueta": "Actúa",
         "titulo": "Un plan que sale de tus datos",
-        "texto": "Fija tus objetivos y síguelos día a día. Tu nutricionista y tu entrenador preparan tu dieta y tu entrenamiento con lo que les compartes.",
+        "texto": "Fija tus objetivos y síguelos día a día. Tu nutricionista y tu preparador físico diseñan tu dieta y tu entrenamiento con lo que les compartes.",
         "puntos": [
           "Menú semanal, con fotos y macros",
           "Entrenamiento serie a serie",
@@ -351,14 +351,15 @@
     ],
     "visor": {
       "eyebrow": "Imágenes médicas",
-      "titulo": "Todos tus informes e imágenes médicas, en un único sitio.",
+      "titulo": "Todos tus informes e imágenes médicas, en un único sitio",
       "destacado": "",
       "texto": "Radiografías, resonancias y TAC, junto a tus informes. Accesibles desde la app y el navegador, y fáciles de compartir con tus profesionales de confianza.",
       "enlace": "Cómo se guardan tus imágenes",
       "imagen": "/images/portada/visor-rodilla.webp",
-      "imagen_alt": "Resonancia de rodilla de ejemplo, corte sagital",
-      "credito": "Imagen: Ptrump16 · CC BY-SA 4.0",
-      "credito_url": "https://commons.wikimedia.org/wiki/File:Knee_MRI_T1_TSE_Sagittal.jpg",
+      "cortes": "/images/portada/visor-rodilla-cortes.webp",
+      "imagen_alt": "Resonancia de rodilla de ejemplo, recorriendo sus cortes sagitales",
+      "credito": "Imágenes: Nevit Dilmen · CC BY-SA 3.0",
+      "credito_url": "https://commons.wikimedia.org/wiki/File:Knee_MRI,_T1T2PD_01.jpg",
       "corte": "Corte",
       "brillo": "Brillo y contraste",
       "compartir": "Compartir"
@@ -366,7 +367,7 @@
   },
   "profesionales": {
     "eyebrow": "Con tus profesionales",
-    "titulo": "Una imagen completa para un plan personalizado.",
+    "titulo": "Una imagen completa para un plan personalizado",
     "texto": "Cada profesional ve solo lo que eliges compartir, y trabaja con tus datos reales delante.",
     "roles": [
       {
@@ -398,13 +399,13 @@
   "mas_lejos": {
     "eyebrow": "Y si quieres ir más lejos",
     "titulo": "La salud que no se ve",
-    "destacado": "se lee en la sangre.",
+    "destacado": "se lee en la sangre",
     "texto": "Un seguimiento exhaustivo, en laboratorios especializados: tu salud merece un análisis riguroso. Eliges los marcadores que importan según tus objetivos, tus resultados entran solos en tu historial, con tu edad KUOVA, y tus profesionales preparan el plan con ellos. Al volver a medir, ves qué ha cambiado.",
     "panel_titulo": "Tu edad KUOVA",
     "panel_ejemplo": "Ejemplo",
-    "panel_real": "Edad real · 38",
+    "panel_real": "Edad cronológica · 38",
     "panel_valor": "34,2",
-    "panel_nota": "Estimación con 9 valores de tu análisis. No es un diagnóstico.",
+    "panel_nota": "Estimación con valores de tu análisis. No es un diagnóstico.",
     "enlace": "Cómo se calcula la edad biológica"
   },
   "franja_pro": {
@@ -447,7 +448,7 @@
       {
         "id": "que-es",
         "pregunta": "¿Qué es Kuova?",
-        "respuesta": "Una plataforma de salud preventiva y longevidad que te ayuda a conocerte mejor. Reúne en un mismo historial tus análisis, tus informes e imágenes médicas, lo que mide tu reloj y lo que apuntas cada día; te explica tus resultados y te deja compartirlos con tus profesionales. Más en [tu historial de salud](/historial-de-salud)."
+        "respuesta": "Una plataforma de salud preventiva y longevidad que te ayuda a conocerte mejor. Reúne en un mismo historial tus análisis, tus informes e imágenes médicas, lo que mide tu reloj y lo que apuntas cada día; compara cada resultado con el rango de tu laboratorio y te deja compartirlo con tus profesionales. Más en [tu historial de salud](/historial-de-salud)."
       },
       {
         "id": "subir",
@@ -482,7 +483,7 @@
     ]
   },
   "lista": {
-    "titulo": "Conócete mejor. Vive mejor.",
+    "titulo": "Conócete mejor. Vive mejor",
     "texto": "Déjanos tu email y te avisamos en cuanto puedas empezar a guardar tu historial.",
     "placeholder": "Tu email",
     "boton": "Apuntarme",
