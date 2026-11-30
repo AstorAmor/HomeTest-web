@@ -10,6 +10,8 @@ import Orbita from "./Orbita";
 import { PanelVisor } from "./Paneles";
 import MedallonEdad from "./MedallonEdad";
 import AreasAnalitica from "./AreasAnalitica";
+import RielPasos from "./RielPasos";
+import InformeLaboratorio from "./InformeLaboratorio";
 import IconoPro from "../estrategia/IconoPro";
 import type { Portada } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
@@ -36,6 +38,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
       <Problema copy={copy.problema} orbita={copy.hero.orbita} />
       <Recorrido copy={copy.recorrido} />
       <Visor copy={copy.recorrido.visor} />
+      <Informes copy={copy.recorrido.informes} />
       <Profesionales copy={copy.profesionales} />
       <FranjaPro copy={copy.franja_pro} />
       <Compromisos copy={copy.compromisos} />
@@ -139,7 +142,9 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
             {copy.titulo}{copy.destacado && <span className="text-accent-light"> {copy.destacado}</span>}
           </h2>
         </Reveal>
-        <ol className="pb-6 pt-6 sm:pt-10">
+        <div className="pb-6 pt-6 sm:pt-10">
+        <RielPasos pasos={copy.pasos.map((p) => ({ id: p.id, titulo: p.titulo }))} />
+        <ol>
           {copy.pasos.map((paso, i) => (
             <li
               key={paso.id}
@@ -153,7 +158,7 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
               <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-ink/70 to-transparent" />
 
               {/* La franja: lo que queda a la vista cuando la tarjeta siguiente se posa encima */}
-              <div className="flex h-14 shrink-0 items-center gap-4 border-b border-white/10 px-6 sm:px-10 lg:h-[3.25rem] lg:px-12">
+              <div className="paso-franja flex h-14 shrink-0 items-center gap-4 border-b border-white/10 px-6 sm:px-10 lg:px-12">
                 <span className="font-display text-lg tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
                 {/* En el móvil no se apilan: la franja lleva solo la etiqueta, para no repetir el título */}
                 <p aria-hidden className="hidden min-w-0 flex-1 truncate text-lg font-medium lg:block">{paso.titulo}</p>
@@ -162,9 +167,9 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
 
               <div className="grid flex-1 items-center gap-8 p-6 pt-7 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:px-12 lg:py-8">
                 <Reveal>
-                  <h3 className="font-display text-3xl font-normal leading-[1.1] tracking-tight sm:text-[2.6rem]">{paso.titulo}</h3>
-                  <p className="mt-4 max-w-lg text-[17px] text-[#F0EFE6]/80">{paso.texto}</p>
-                  <ul className="mt-5 space-y-2.5">
+                  <h3 className="paso-titulo font-display text-3xl font-normal leading-[1.1] tracking-tight sm:text-[2.6rem]">{paso.titulo}</h3>
+                  <p className="paso-texto mt-4 max-w-lg text-[17px] text-[#F0EFE6]/80">{paso.texto}</p>
+                  <ul className="paso-puntos mt-5 space-y-2.5">
                     {paso.puntos.map((punto) => (
                       <li key={punto} className="flex items-start gap-3 text-[15px]">
                         <svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 shrink-0 text-[#83D6B4]" aria-hidden>
@@ -182,6 +187,7 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
             </li>
           ))}
         </ol>
+        </div>
         <p className="pb-10 text-center text-xs text-text-muted">{copy.nota}</p>
       </Container>
     </section>
@@ -194,7 +200,8 @@ function Visor({ copy }: { copy: Portada["recorrido"]["visor"] }) {
     <section className="bg-bg py-12 sm:py-24">
       <Container>
         <Reveal>
-          <div className="grid items-center gap-8 rounded-[2rem] bg-ink p-6 text-on-accent sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+          <div className="relative isolate grid items-center gap-8 overflow-hidden rounded-[2rem] bg-ink p-6 text-on-accent sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+            <FondoCapas />
             <div>
               <p className={`${etiqueta} text-gold`}>{copy.eyebrow}</p>
               <h2 className="mt-4 text-balance font-display text-3xl font-normal tracking-tight sm:text-5xl">
@@ -207,6 +214,40 @@ function Visor({ copy }: { copy: Portada["recorrido"]["visor"] }) {
               </Link>
             </div>
             <PanelVisor v={copy} />
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+// Fondo abstracto de los bloques oscuros (Astor, 30/11: el de imágenes médicas «se ve pobre»): las capas
+// verdes de la marca, veladas para que el texto se lea
+function FondoCapas({ espejo = false }: { espejo?: boolean }) {
+  return (
+    <div aria-hidden className="absolute inset-0 -z-10">
+      <Image src="/images/inicio/capas-verde.jpg" alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className={`object-cover ${espejo ? "-scale-x-100" : ""}`} />
+      <div className={`absolute inset-0 ${espejo ? "bg-gradient-to-l" : "bg-gradient-to-r"} from-ink/75 via-transparent to-transparent`} />
+    </div>
+  );
+}
+
+// 4 ter. Informes de laboratorio (Astor, 30/11: «algo similar de informes de laboratorio, con muchos
+// marcadores… por probar»): el PDF de una analítica que se lee y, al lado, sus marcadores entrando en el
+// historial uno tras otro. Al revés que el visor: la ilustración a la izquierda.
+function Informes({ copy }: { copy: Portada["recorrido"]["informes"] }) {
+  return (
+    <section className="bg-bg pb-12 sm:pb-24">
+      <Container>
+        <Reveal>
+          <div className="relative isolate grid items-center gap-8 overflow-hidden rounded-[2rem] bg-ink p-6 text-on-accent sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+            <FondoCapas espejo />
+            <div className="lg:order-2">
+              <p className={`${etiqueta} text-gold`}>{copy.eyebrow}</p>
+              <h2 className="mt-4 text-balance font-display text-3xl font-normal tracking-tight sm:text-5xl">{copy.titulo}</h2>
+              <p className="mt-5 max-w-md text-on-accent/75">{copy.texto}</p>
+            </div>
+            <InformeLaboratorio copy={copy} />
           </div>
         </Reveal>
       </Container>
@@ -276,7 +317,13 @@ function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
           </Reveal>
         </div>
         <div className="mt-10 sm:mt-14">
-          <p className={`${etiqueta} mb-4 text-accent-light`}>{copy.areas_titulo}</p>
+          <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+            <p className={`${etiqueta} text-accent-light`}>{copy.areas_titulo}</p>
+            <p className="flex items-baseline gap-2">
+              <span className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-on-accent">{copy.areas_cifra}</span>
+              <span className="text-xs text-text-muted">{copy.areas_cifra_nota}</span>
+            </p>
+          </div>
           <AreasAnalitica areas={copy.areas} nota={copy.areas_nota} />
         </div>
       </Container>

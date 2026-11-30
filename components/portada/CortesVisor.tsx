@@ -11,7 +11,7 @@ import { useEnPantalla, useMenosMovimiento } from "@/components/inicio/escenas/a
 const COLUMNAS = 5;
 const FILAS = 4;
 const CORTES = COLUMNAS * FILAS;
-const MS_POR_CORTE = 170;
+const MS_POR_CORTE = 340; // más lenta desde el 30/11 (Astor)
 
 export default function CortesVisor({ hoja, poster, alt, etiqueta }: { hoja: string; poster: string; alt: string; etiqueta: string }) {
   const ref = useRef<HTMLDivElement>(null);

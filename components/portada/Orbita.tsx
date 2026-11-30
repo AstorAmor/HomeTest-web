@@ -72,13 +72,24 @@ const ICONO: Record<Icono, JSX.Element> = {
     </>
   ),
   entreno: <path d="M6.500 8v8M17.500 8v8M3.500 10v4M20.500 10v4M6.500 12h11" />,
-  // Vacunas: una jeringa en diagonal
-  vacuna: <path d="M17 3.5l3.5 3.5M18.7 5.3l-2.4 2.4M15.5 6.5l2 2M16.5 7.5l-8.8 8.8-3.2.7.7-3.2 8.8-8.8M10.5 10.5l1 1M8.5 12.5l1 1M4.9 19.1l-1.4 1.4" />,
-  // Orina: un tubo de muestra con su tapón
+  // Vacunas: una jeringa clásica, inclinada: émbolo, cuerpo con su escala y aguja (Astor, 30/11: la
+  // anterior no se entendía)
+  vacuna: (
+    <g transform="rotate(-45 12 12)">
+      <path d="M2.5 9.5v5M2.5 12h3" />
+      <rect x="5.5" y="9" width="10" height="6" rx="1" />
+      <path d="M8.5 9v2.2M11 9v2.2M13.5 9v2.2" />
+      <path d="M15.5 10.5h2v3h-2M17.5 12h4" />
+    </g>
+  ),
+  // Orina: un bote de muestra con tapa de rosca, su etiqueta y el nivel (no un tubo de ensayo)
   orina: (
     <>
-      <path d="M9 3.5h6M10 3.5v13.5a2 2 0 0 0 4 0V3.5" />
-      <path d="M10 11h4" />
+      <rect x="6.5" y="3.5" width="11" height="3.5" rx="1" />
+      <path d="M8.5 5.2h7" strokeWidth="0.9" />
+      <path d="M7 7l.6 12a1.6 1.6 0 0 0 1.6 1.5h5.6a1.6 1.6 0 0 0 1.6-1.5L17 7" />
+      <path d="M7.5 13h9" />
+      <rect x="9.5" y="9" width="5" height="2.4" rx="0.5" strokeWidth="1" />
     </>
   ),
   // Hidratación: un vaso de agua

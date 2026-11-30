@@ -2,7 +2,7 @@ import Image from "next/image";
 import Reveal from "@/components/landing/Reveal";
 import Container from "@/components/ui/Container";
 import c from "@/content/profesionales.json";
-import { FichaPaciente, PanelAgenda, PanelEntreno, PanelDieta, PanelVideollamada, Tarjeta } from "./PanelesPortal";
+import { FichaPaciente, PanelAgenda, PanelVideollamada, Tarjeta } from "./PanelesPortal";
 import PanelEjercicios from "./PanelEjercicios";
 
 // El portal por dentro en cada página de especialidad (/profesionales/<rol>, Astor, 30/11): reutiliza los
@@ -51,30 +51,243 @@ function PanelPrograma() {
   );
 }
 
-function PanelMenuSemana() {
-  const s = r["dietista-nutricionista"].semana;
+// Un botón o una píldora del portal, dibujados (no hacen nada)
+function Pildora({ children, activa = false }: { children: React.ReactNode; activa?: boolean }) {
+  return <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] ${activa ? "border-accent/60 bg-accent/10 text-accent" : "border-text/15 text-text-muted"}`}>{children}</span>;
+}
+function Asistente({ titulo, detalle }: { titulo: string; detalle: string }) {
   return (
-    <Tarjeta titulo={s.titulo} extra={s.extra}>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {s.dias.map((d) => (
-          <li key={d.dia}>
-            <Image src={d.foto} alt="" width={240} height={180} className="aspect-[4/3] w-full rounded-xl object-cover ring-1 ring-text/15" />
-            <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-text-muted">{d.dia}</p>
-            <p className="text-[13px] leading-snug">{d.plato}</p>
-            <p className="text-[11px] tabular-nums text-text-muted">{d.kcal}</p>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-4 border-t border-text/10 pt-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-text-muted">{s.tentempies_titulo}</p>
-        <ul className="mt-2 flex flex-wrap gap-3">
-          {s.tentempies.map((t) => (
-            <li key={t.plato} className="flex items-center gap-2">
-              <Image src={t.foto} alt="" width={40} height={40} className="h-10 w-10 rounded-lg object-cover ring-1 ring-text/15" />
-              <span className="text-[13px]">{t.plato}</span>
-            </li>
+    <div className="flex items-start gap-3 rounded-xl border border-gold/35 bg-gold/[0.06] p-3">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z" />
+          <path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" />
+        </svg>
+      </span>
+      <span className="min-w-0">
+        <span className="block font-medium">{titulo}</span>
+        <span className="mt-0.5 block text-xs leading-snug text-text-muted">{detalle}</span>
+      </span>
+    </div>
+  );
+}
+
+// Entrenamiento: el programa, como en el editor del portal (ProWorkoutScreen y ProSetTable de la app):
+// el borrador a partir del objetivo, cada serie con reps, kg y descanso, la progresión y la indicación
+function PanelDefinicion() {
+  const d = r.entrenador.definicion;
+  return (
+    <Tarjeta titulo={d.titulo} extra={d.extra}>
+      <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
+        <div>
+          <Asistente titulo={d.asistente} detalle={d.asistente_detalle} />
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {d.ajustes.map((a) => (
+              <Pildora key={a}>{a}</Pildora>
+            ))}
+          </div>
+          <p className="mt-5 text-[11px] uppercase tracking-[0.08em] text-text-muted">{d.nota_titulo}</p>
+          <p className="mt-1 rounded-lg border border-text/10 px-3 py-2 text-[13px]">{d.ejercicios[0].nota}</p>
+          <p className="mt-4 inline-flex rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-on-accent">{d.enviar}</p>
+        </div>
+        <div className="space-y-3">
+          {d.ejercicios.map((ej, k) => (
+            <div key={ej.nombre} className={`rounded-xl border border-text/10 p-3 ${k ? "opacity-60" : ""}`}>
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-medium">{ej.nombre}</p>
+                <span className="text-text-muted" aria-hidden>
+                  ⋮
+                </span>
+              </div>
+              <table className="mt-2 w-full text-left text-[13px]">
+                <thead>
+                  <tr className="text-[10.5px] uppercase tracking-[0.08em] text-text-muted">
+                    {d.cabecera.map((h, i) => (
+                      <th key={h} className={`pb-1 font-semibold ${i ? "text-right" : ""}`}>
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {ej.series.map((f) => (
+                    <tr key={f[0]} className="border-t border-text/10">
+                      {f.map((v, i) => (
+                        <td key={i} className={`py-1.5 tabular-nums ${i ? "text-right" : "text-text-muted"}`}>
+                          {i === 1 || i === 2 ? <span className="rounded-md bg-text/[0.07] px-2 py-0.5">{v}</span> : v}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {k === 0 && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  <Pildora>+ {d.anadir}</Pildora>
+                  {d.progresion.map((x, i) => (
+                    <Pildora key={x} activa={i === 0}>
+                      {x}
+                    </Pildora>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
-        </ul>
+        </div>
+      </div>
+    </Tarjeta>
+  );
+}
+
+// Lo pautado frente a lo hecho, serie a serie (WorkoutReviewPanel de la app): marcas de hecho al estilo de
+// las apps de gimnasio, la serie que supera o se queda corta, el orden distinto y lo que añade el cliente
+const ESTADO: Record<string, { color: string; signo: string }> = {
+  igual: { color: "#83D6B4", signo: "✓" },
+  mas: { color: "#83D6B4", signo: "↑" },
+  menos: { color: "#D8B978", signo: "↓" },
+  extra: { color: "#8A6CF0", signo: "+" },
+};
+function PanelRevision() {
+  const v = r.entrenador.revision;
+  return (
+    <Tarjeta titulo={v.titulo} extra={v.extra}>
+      <p className="-mt-1 mb-3 text-xs text-text-muted">{v.resumen}</p>
+      <div className="space-y-3">
+        {v.ejercicios.map((ej) => (
+          <div key={ej.nombre}>
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="font-medium">{ej.nombre}</p>
+              {ej.marca && <span className="rounded-full border border-gold/40 px-2 py-0.5 text-[10.5px] text-gold">{ej.marca}</span>}
+            </div>
+            <div className="mt-1.5 grid grid-cols-[1.4rem_1fr_1fr_1.6rem] gap-x-2 gap-y-1 text-[12.5px] tabular-nums">
+              <span />
+              <span className="text-[10.5px] uppercase tracking-[0.08em] text-text-muted">{v.pautado}</span>
+              <span className="text-[10.5px] uppercase tracking-[0.08em] text-text-muted">{v.hecho}</span>
+              <span />
+              {ej.series.map(([pa, he, es], i) => (
+                <div key={i} className="contents">
+                  <span className="text-text-muted">{i + 1}</span>
+                  <span className="text-text-muted">{pa}</span>
+                  <span>{he}</span>
+                  <span className="flex h-5 w-5 items-center justify-center rounded-md text-[11px] font-bold text-ink" style={{ backgroundColor: ESTADO[es].color }}>
+                    {ESTADO[es].signo}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Tarjeta>
+  );
+}
+
+// El informe en PDF que el cliente exporta desde su app (workoutExport de la app)
+function PanelPdf() {
+  const d = r.entrenador.pdf;
+  return (
+    <Tarjeta titulo={d.titulo} extra={d.extra}>
+      <p className="text-[13px] text-text-muted">{d.texto}</p>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {d.periodos.map((x, i) => (
+          <Pildora key={x} activa={i === 2}>
+            {x}
+          </Pildora>
+        ))}
+      </div>
+      <div className="mt-4 rounded-xl bg-[#FBFAF6] p-4 text-ink">
+        <div className="flex items-center justify-between gap-2 border-b border-ink/10 pb-2">
+          <span className="text-[11px] font-semibold tracking-[0.2em]">KUOVA</span>
+          <span className="rounded bg-[#C8574B] px-1.5 py-0.5 text-[9px] font-bold text-white">PDF</span>
+        </div>
+        <p className="mt-2 text-[10px] text-ink/55">{d.archivo}</p>
+        <table className="mt-2 w-full text-left text-[11.5px]">
+          <thead>
+            <tr className="text-[9.5px] uppercase tracking-[0.08em] text-ink/50">
+              {d.cabecera.map((h, i) => (
+                <th key={h} className={`pb-1 font-semibold ${i ? "text-right" : ""}`}>
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {d.filas.map((f) => (
+              <tr key={f[0]} className="border-t border-ink/10">
+                {f.map((x, i) => (
+                  <td key={i} className={`py-1 ${i ? "text-right tabular-nums" : "font-medium"}`}>
+                    {x}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Tarjeta>
+  );
+}
+
+// Nutrición: el planificador del menú, como en el portal (ProDietScreen y dietPlanner de la app): el
+// borrador a partir de la analítica y los objetivos, los ajustes (alergias, dieta, presupuesto, tiempo),
+// la semana con sus platos, el resumen con el coste, la nota y el envío
+function PanelPlanificador() {
+  const d = r["dietista-nutricionista"].planificador;
+  return (
+    <Tarjeta titulo={d.titulo} extra={d.extra}>
+      <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <Asistente titulo={d.asistente} detalle={d.asistente_detalle} />
+          <p className="mt-4 text-[11px] uppercase tracking-[0.08em] text-text-muted">{d.fuera_titulo}</p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {d.fuera.map((x) => (
+              <span key={x} className="rounded-full border border-gold/45 px-2.5 py-1 text-[11.5px] text-gold">
+                {x}
+              </span>
+            ))}
+          </div>
+          <dl className="mt-4 grid grid-cols-2 gap-2">
+            {d.ajustes.map(([k, v]) => (
+              <div key={k} className="rounded-xl border border-text/10 px-3 py-2">
+                <dt className="text-[10.5px] uppercase tracking-[0.08em] text-text-muted">{k}</dt>
+                <dd className="mt-0.5 text-[13px] font-medium">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          {/* La semana: una columna por día y una fila por comida */}
+          <div className="grid grid-cols-[auto_repeat(7,1fr)] gap-x-1.5 gap-y-1.5">
+            <span />
+            {d.dias.map((x, i) => (
+              <span key={i} className="text-center text-[11px] font-semibold text-text-muted">
+                {x}
+              </span>
+            ))}
+            {d.comidas.map((comida, f) => (
+              <div key={comida} className="contents">
+                <span className="self-center pr-1 text-[10.5px] text-text-muted">{comida}</span>
+                {d.fotos.map((dia, i) => (
+                  <Image key={i} src={`/images/portal/${dia[f]}.webp`} alt="" width={64} height={64} className="aspect-square w-full rounded-lg object-cover ring-1 ring-text/15" />
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 grid grid-cols-4 gap-2 border-t border-text/10 pt-3">
+            {d.resumen.map(([k, v]) => (
+              <div key={k}>
+                <p className="text-[10.5px] text-text-muted">{k}</p>
+                <p className="font-semibold tabular-nums">{v}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-[11px] uppercase tracking-[0.08em] text-text-muted">{d.nota_titulo}</p>
+          <p className="mt-1 rounded-lg border border-text/10 px-3 py-2 text-[13px]">{d.nota}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <span className="inline-flex rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-on-accent">{d.enviar}</span>
+            <span className="text-xs text-text-muted">{d.envio}</span>
+          </div>
+        </div>
       </div>
     </Tarjeta>
   );
@@ -182,14 +395,19 @@ function PanelAnaliticas() {
   );
 }
 
+// Los paneles que van a todo el ancho: la herramienta propia de cada especialidad
+const ANCHOS = ["def", "plan"];
+
 export default function PortalRol({ rol }: { rol: string }) {
   let paneles: JSX.Element[] = [];
+  // Los de ANCHOS van a todo el ancho; el resto, de dos en dos
   if (rol === "entrenador") {
     const e = r.entrenador;
-    paneles = [<PanelEjercicios key="ej" />, <PanelVideollamada key="v" v={e.videollamada} />, <PanelPrograma key="p" />, <PanelEntreno key="e" />, <PanelAgenda key="a" a={e.agenda} />];
+    paneles = [<PanelDefinicion key="def" />, <PanelRevision key="rev" />, <PanelVideollamada key="v" v={e.videollamada} />, <PanelEjercicios key="ej" />, <PanelPdf key="pdf" />, <PanelPrograma key="p" />, <PanelAgenda key="a" a={e.agenda} />];
   } else if (rol === "dietista-nutricionista") {
     const n = r["dietista-nutricionista"];
-    paneles = [<PanelMenuSemana key="s" />, <PanelVideollamada key="v" v={n.videollamada} />, <PanelMacros key="m" />, <PanelDieta key="d" />, <PanelAgenda key="a" a={n.agenda} />];
+    // Primero los macros y la videollamada (Astor, 30/11); luego la herramienta del menú, a todo el ancho
+    paneles = [<PanelMacros key="m" />, <PanelVideollamada key="v" v={n.videollamada} />, <PanelPlanificador key="plan" />, <PanelAgenda key="a" a={n.agenda} />];
   } else if (rol === "medico") {
     const m = r.medico;
     paneles = [<PanelVideollamada key="v" v={m.videollamada} />, <PanelAnaliticas key="an" />, <PanelAgenda key="a" a={m.agenda} />, <div key="f" className="[&_figure]:max-w-none"><FichaPaciente /></div>];
@@ -204,10 +422,10 @@ export default function PortalRol({ rol }: { rol: string }) {
         <Reveal className="max-w-2xl">
           <h2 className="font-display text-3xl font-normal tracking-tight text-text sm:text-5xl">{r.titulo}</h2>
         </Reveal>
-        {/* El primer panel (el propio de la especialidad) ocupa todo el ancho; el resto, de dos en dos */}
+        {/* La herramienta propia, a todo el ancho; el resto, de dos en dos */}
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {paneles.map((pn, i) => (
-            <Reveal key={i} delay={Math.min(i, 3) * 80} className={i === 0 && paneles.length % 2 === 1 ? "md:col-span-2" : ""}>
+            <Reveal key={i} delay={Math.min(i, 3) * 80} className={ANCHOS.includes(String(pn.key)) ? "md:col-span-2" : ""}>
               {pn}
             </Reveal>
           ))}

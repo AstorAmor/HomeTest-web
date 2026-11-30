@@ -145,7 +145,7 @@
   },
   "recorrido": {
     "eyebrow": "Cómo funciona",
-    "titulo": "Cuatro pasos para conocerte mejor",
+    "titulo": "Cuatro pasos para tomar las riendas de tu salud",
     "destacado": "",
     "paso": "Paso",
     "nota": "Ilustraciones con datos de ejemplo.",
@@ -346,31 +346,35 @@
           "lado": "izquierda",
           "ejemplo": "Ejemplo",
           "titulo": "En conjunto",
-          "periodo": "Enero-octubre",
+          "periodo": "Últimas 6 semanas",
           "hitos": [
-            "Ene",
-            "May",
-            "Oct"
+            "Sem 1",
+            "Sem 3",
+            "Sem 6"
           ],
           "carriles": [
             {
-              "nombre": "Ferritina",
-              "fuente": "Tus analíticas",
-              "valor": "52 µg/L"
+              "nombre": "Estrés",
+              "fuente": "Tu check-in",
+              "valor": "7 de 10"
             },
             {
               "nombre": "Sueño profundo",
               "fuente": "Tu reloj",
-              "valor": "1 h 42 min"
+              "valor": "52 min"
+            },
+            {
+              "nombre": "VFC",
+              "fuente": "Tu reloj",
+              "valor": "41 ms"
             },
             {
               "nombre": "Energía",
               "fuente": "Tu check-in",
-              "valor": "7 de 10"
+              "valor": "4 de 10"
             }
           ],
-          "rango": "Rango de tu laboratorio",
-          "frase": "Ferritina, sueño profundo y energía, en los mismos meses.",
+          "frase": "Las semanas de más estrés coinciden con menos sueño profundo, una VFC más baja y menos energía.",
           "consulta": {
             "profesional": "Dra. Vidal",
             "tipo": "Videoconsulta",
@@ -472,11 +476,214 @@
       "corte": "Corte",
       "brillo": "Brillo y contraste",
       "compartir": "Compartir"
+    },
+    "informes": {
+      "eyebrow": "Informes de laboratorio",
+      "titulo": "Cada analítica, marcador a marcador",
+      "texto": "Sube el PDF o una foto de cualquier analítica, también de las que te hiciste antes de Kuova. Cada marcador entra en tu historial con su valor, su unidad y el rango de ese laboratorio, junto a tus analíticas anteriores.",
+      "archivo": "analitica-marzo-2026.pdf",
+      "informe": "Informe de resultados",
+      "leidos": "marcadores en tu historial",
+      "nota": "Ejemplo con valores inventados.",
+      "marcadores": [
+        {
+          "nombre": "Hemoglobina",
+          "valor": "14,1",
+          "unidad": "g/dL",
+          "rango": "12-16",
+          "pos": 0.52,
+          "dentro": true
+        },
+        {
+          "nombre": "Hematíes",
+          "valor": "4,72",
+          "unidad": "10⁶/µL",
+          "rango": "4,0-5,4",
+          "pos": 0.55,
+          "dentro": true
+        },
+        {
+          "nombre": "VCM",
+          "valor": "88",
+          "unidad": "fL",
+          "rango": "80-100",
+          "pos": 0.42,
+          "dentro": true
+        },
+        {
+          "nombre": "ADE",
+          "valor": "12,9",
+          "unidad": "%",
+          "rango": "11,5-14,5",
+          "pos": 0.46,
+          "dentro": true
+        },
+        {
+          "nombre": "Leucocitos",
+          "valor": "6,4",
+          "unidad": "10³/µL",
+          "rango": "4-10",
+          "pos": 0.42,
+          "dentro": true
+        },
+        {
+          "nombre": "Linfocitos",
+          "valor": "31",
+          "unidad": "%",
+          "rango": "20-45",
+          "pos": 0.46,
+          "dentro": true
+        },
+        {
+          "nombre": "Plaquetas",
+          "valor": "245",
+          "unidad": "10³/µL",
+          "rango": "150-400",
+          "pos": 0.4,
+          "dentro": true
+        },
+        {
+          "nombre": "Glucosa",
+          "valor": "89",
+          "unidad": "mg/dL",
+          "rango": "70-100",
+          "pos": 0.62,
+          "dentro": true
+        },
+        {
+          "nombre": "HbA1c",
+          "valor": "5,3",
+          "unidad": "%",
+          "rango": "4-5,7",
+          "pos": 0.72,
+          "dentro": true
+        },
+        {
+          "nombre": "Colesterol total",
+          "valor": "196",
+          "unidad": "mg/dL",
+          "rango": "<200",
+          "pos": 0.76,
+          "dentro": true
+        },
+        {
+          "nombre": "Colesterol LDL",
+          "valor": "128",
+          "unidad": "mg/dL",
+          "rango": "<130",
+          "pos": 0.78,
+          "dentro": true
+        },
+        {
+          "nombre": "Colesterol HDL",
+          "valor": "58",
+          "unidad": "mg/dL",
+          "rango": ">40",
+          "pos": 0.6,
+          "dentro": true
+        },
+        {
+          "nombre": "Triglicéridos",
+          "valor": "92",
+          "unidad": "mg/dL",
+          "rango": "<150",
+          "pos": 0.5,
+          "dentro": true
+        },
+        {
+          "nombre": "GPT",
+          "valor": "21",
+          "unidad": "U/L",
+          "rango": "7-35",
+          "pos": 0.44,
+          "dentro": true
+        },
+        {
+          "nombre": "GGT",
+          "valor": "18",
+          "unidad": "U/L",
+          "rango": "5-40",
+          "pos": 0.36,
+          "dentro": true
+        },
+        {
+          "nombre": "Fosfatasa alcalina",
+          "valor": "64",
+          "unidad": "U/L",
+          "rango": "35-105",
+          "pos": 0.42,
+          "dentro": true
+        },
+        {
+          "nombre": "Creatinina",
+          "valor": "0,82",
+          "unidad": "mg/dL",
+          "rango": "0,5-1,1",
+          "pos": 0.55,
+          "dentro": true
+        },
+        {
+          "nombre": "Albúmina",
+          "valor": "4,5",
+          "unidad": "g/dL",
+          "rango": "3,5-5,2",
+          "pos": 0.6,
+          "dentro": true
+        },
+        {
+          "nombre": "TSH",
+          "valor": "2,1",
+          "unidad": "mUI/L",
+          "rango": "0,4-4",
+          "pos": 0.48,
+          "dentro": true
+        },
+        {
+          "nombre": "T4 libre",
+          "valor": "1,2",
+          "unidad": "ng/dL",
+          "rango": "0,9-1,7",
+          "pos": 0.38,
+          "dentro": true
+        },
+        {
+          "nombre": "Ferritina",
+          "valor": "52",
+          "unidad": "µg/L",
+          "rango": "30-300",
+          "pos": 0.32,
+          "dentro": true
+        },
+        {
+          "nombre": "Vitamina D",
+          "valor": "24,6",
+          "unidad": "ng/mL",
+          "rango": "30-100",
+          "pos": 0.12,
+          "dentro": false
+        },
+        {
+          "nombre": "Vitamina B12",
+          "valor": "410",
+          "unidad": "pg/mL",
+          "rango": "200-900",
+          "pos": 0.4,
+          "dentro": true
+        },
+        {
+          "nombre": "PCR ultrasensible",
+          "valor": "0,8",
+          "unidad": "mg/L",
+          "rango": "<3",
+          "pos": 0.3,
+          "dentro": true
+        }
+      ]
     }
   },
   "profesionales": {
     "eyebrow": "Con tus profesionales",
-    "titulo": "Una imagen completa para un plan personalizado",
+    "titulo": "Una visión completa para un plan personalizado",
     "texto": "Cada profesional ve solo lo que eliges compartir, y trabaja con tus datos reales delante.",
     "roles": [
       {
@@ -551,7 +758,23 @@
         "nombre": "Sangre e inflamación",
         "marcadores": "Hemograma · PCR ultrasensible"
       }
-    ]
+    ],
+    "areas_cifra": "+100 biomarcadores",
+    "areas_cifra_nota": "entre todos los paneles",
+    "edad_marcadores_titulo": "Los 9 marcadores de tu edad KUOVA",
+    "edad_marcadores": [
+      "Albúmina",
+      "Creatinina",
+      "Glucosa",
+      "PCR ultrasensible",
+      "Linfocitos",
+      "VCM",
+      "ADE",
+      "Fosfatasa alcalina",
+      "Leucocitos"
+    ],
+    "edad_de": "de",
+    "edad_desbloqueada": "Edad KUOVA desbloqueada"
   },
   "franja_pro": {
     "texto": "Un único punto de acceso para entender a tus pacientes y darles la mejor atención.",

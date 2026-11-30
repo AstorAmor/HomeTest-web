@@ -542,7 +542,7 @@
       },
       "ejercicios": {
         "titulo": "Biblioteca de ejercicios",
-        "extra": "Por músculo y material",
+        "extra": "Con vídeo y músculos",
         "buscar": "Buscar por ejercicio o músculo",
         "principal": "Principal",
         "secundario": "Secundario",
@@ -676,6 +676,181 @@
         "cumplido": "Sesiones hechas este bloque",
         "cumplido_valor": "11 de 12",
         "cumplido_n": 0.92
+      },
+      "definicion": {
+        "titulo": "Programa de Marta G.",
+        "extra": "Fuerza · día A",
+        "asistente": "Borrador con su objetivo",
+        "asistente_detalle": "Eliges días, minutos, nivel y dónde entrena; Kuova propone la rutina y tú cambias, ajustas o añades ejercicios.",
+        "ajustes": [
+          "3 días a la semana",
+          "55 min",
+          "Intermedio",
+          "Gimnasio"
+        ],
+        "ejercicios": [
+          {
+            "nombre": "Press de banca",
+            "nota": "Baja la barra en 3 segundos y para un instante en el pecho.",
+            "series": [
+              [
+                "1",
+                "8",
+                "45",
+                "90 s"
+              ],
+              [
+                "2",
+                "8",
+                "45",
+                "90 s"
+              ],
+              [
+                "3",
+                "6",
+                "50",
+                "2 min"
+              ],
+              [
+                "4",
+                "6",
+                "50",
+                "2 min"
+              ]
+            ]
+          },
+          {
+            "nombre": "Remo con barra",
+            "nota": "",
+            "series": [
+              [
+                "1-3",
+                "10",
+                "40",
+                "90 s"
+              ]
+            ]
+          }
+        ],
+        "cabecera": [
+          "Serie",
+          "Reps",
+          "Kg",
+          "Descanso"
+        ],
+        "anadir": "Añadir serie",
+        "progresion": [
+          "Más kg, menos reps",
+          "Menos kg, más reps"
+        ],
+        "nota_titulo": "Indicación para tu cliente",
+        "enviar": "Enviar al cliente"
+      },
+      "revision": {
+        "titulo": "Lo pautado y lo hecho",
+        "extra": "Sesión de ayer · Marta G.",
+        "pautado": "Pautado",
+        "hecho": "Hecho",
+        "ejercicios": [
+          {
+            "nombre": "Sentadilla",
+            "marca": "",
+            "series": [
+              [
+                "6 × 70 kg",
+                "6 × 70 kg",
+                "igual"
+              ],
+              [
+                "6 × 70 kg",
+                "6 × 72,5 kg",
+                "mas"
+              ],
+              [
+                "6 × 70 kg",
+                "6 × 72,5 kg",
+                "mas"
+              ],
+              [
+                "6 × 70 kg",
+                "5 × 72,5 kg",
+                "menos"
+              ]
+            ]
+          },
+          {
+            "nombre": "Press de banca",
+            "marca": "Otro orden",
+            "series": [
+              [
+                "8 × 45 kg",
+                "8 × 45 kg",
+                "igual"
+              ],
+              [
+                "8 × 45 kg",
+                "8 × 45 kg",
+                "igual"
+              ],
+              [
+                "6 × 50 kg",
+                "6 × 50 kg",
+                "igual"
+              ]
+            ]
+          },
+          {
+            "nombre": "Elevaciones laterales",
+            "marca": "Añadido por tu cliente",
+            "series": [
+              [
+                "—",
+                "12 × 8 kg",
+                "extra"
+              ]
+            ]
+          }
+        ],
+        "resumen": "Ves lo que tu cliente ha completado, serie a serie, frente a lo que pautaste"
+      },
+      "pdf": {
+        "titulo": "Informe en PDF",
+        "extra": "Programa e historial",
+        "texto": "Tu cliente exporta su programa serie a serie y lo entrenado en 1, 3 o 6 meses, con un resumen por ejercicio. También en texto, para pegarlo donde quiera.",
+        "archivo": "kuova-entrenamiento-6-meses.pdf",
+        "cabecera": [
+          "Ejercicio",
+          "Sesiones",
+          "Mejor serie"
+        ],
+        "filas": [
+          [
+            "Sentadilla",
+            "24",
+            "6 × 75 kg"
+          ],
+          [
+            "Press de banca",
+            "23",
+            "6 × 52,5 kg"
+          ],
+          [
+            "Peso muerto rumano",
+            "18",
+            "8 × 70 kg"
+          ],
+          [
+            "Remo con barra",
+            "22",
+            "10 × 45 kg"
+          ]
+        ],
+        "periodos": [
+          "1 mes",
+          "3 meses",
+          "6 meses",
+          "Todo"
+        ]
       }
     },
     "dietista-nutricionista": {
@@ -826,6 +1001,107 @@
             115
           ]
         ]
+      },
+      "planificador": {
+        "titulo": "Menú semanal de Laura M.",
+        "extra": "Borrador · semana 2",
+        "asistente": "Borrador con su analítica y sus objetivos",
+        "asistente_detalle": "Kuova propone el menú con lo que tu paciente te comparte; tú cambias platos, raciones y notas antes de enviarlo.",
+        "fuera_titulo": "Fuera de rango, compartido",
+        "fuera": [
+          "Vitamina D"
+        ],
+        "ajustes": [
+          [
+            "Alergias",
+            "Frutos secos"
+          ],
+          [
+            "Dieta",
+            "Omnívora"
+          ],
+          [
+            "Presupuesto",
+            "50 € a la semana"
+          ],
+          [
+            "Tiempo por comida",
+            "30 min"
+          ]
+        ],
+        "comidas": [
+          "Desayuno",
+          "Comida",
+          "Cena"
+        ],
+        "dias": [
+          "L",
+          "M",
+          "X",
+          "J",
+          "V",
+          "S",
+          "D"
+        ],
+        "fotos": [
+          [
+            "desayuno",
+            "comida",
+            "cena"
+          ],
+          [
+            "receta-greek-yogurt-kiwi",
+            "receta-chicken-chickpea-stew",
+            "receta-greek-salad"
+          ],
+          [
+            "desayuno",
+            "receta-cod-chickpea-stew",
+            "receta-garlic-prawns-zucchini"
+          ],
+          [
+            "receta-greek-yogurt-kiwi",
+            "receta-lentil-curry",
+            "cena"
+          ],
+          [
+            "desayuno",
+            "receta-chicken-chickpea-stew",
+            "receta-greek-salad"
+          ],
+          [
+            "receta-greek-yogurt-kiwi",
+            "comida",
+            "receta-garlic-prawns-zucchini"
+          ],
+          [
+            "desayuno",
+            "receta-cod-chickpea-stew",
+            "cena"
+          ]
+        ],
+        "resumen": [
+          [
+            "Pescado azul",
+            "3"
+          ],
+          [
+            "Legumbres",
+            "4"
+          ],
+          [
+            "Carne roja",
+            "1"
+          ],
+          [
+            "Coste",
+            "~46 €"
+          ]
+        ],
+        "nota_titulo": "Nota para tu paciente",
+        "nota": "Pescado azul tres días esta semana. Lo revisamos con tu próxima analítica.",
+        "enviar": "Enviar al paciente",
+        "envio": "Le llega a su app con las recetas y la lista de la compra."
       }
     },
     "medico": {

@@ -152,7 +152,7 @@ export function PanelDieta() {
 }
 
 // Cabecera de /profesionales (29/11; con la evolución desde el 30/11, porque el profesional ve cómo cambia
-// cada dato): lo que un paciente de ejemplo comparte con su profesional. Cinco datos a la vista y uno en gris, «no compartido»: enseña los datos y, a la vez, que decide el paciente.
+// cada dato): lo que un paciente de ejemplo comparte con su profesional. Sin la fila de «no compartido» desde el 30/11 (Astor: el ánimo también importa a los psicólogos).
 const ICONO_FICHA: Record<string, JSX.Element> = {
   analitica: <path d="M12 3.5c3 3.6 5 6.6 5 9.2a5 5 0 0 1-10 0c0-2.6 2-5.6 5-9.2Z" />,
   sueno: <path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5Z" />,
@@ -236,13 +236,6 @@ export function FichaPaciente() {
               <Evolucion serie={"serie" in fila ? fila.serie : undefined} forma={"forma" in fila ? fila.forma : undefined} />
             </li>
           ))}
-          <li className="flex items-center gap-3 py-2.5 opacity-60">
-            <IconoFicha tipo="animo" apagado />
-            <span className="min-w-0 flex-1">
-              <span className="block truncate font-medium">{f.oculto.titulo}</span>
-              <span className="block truncate text-xs text-text-muted">{f.oculto.detalle}</span>
-            </span>
-          </li>
         </ul>
       </div>
       <figcaption className="mt-3 text-center text-xs text-text-muted">{f.pie}</figcaption>

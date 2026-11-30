@@ -12,8 +12,12 @@ import type { Lang } from "@/lib/i18n";
 // KUOVA. Se anima una sola vez, la primera que entra en pantalla, y la cuenta empieza cuando el medallón
 // ya se ve. Con «reducir movimiento» sale ya terminado. Las cifras son un ejemplo
 // (content/portada.json → mas_lejos); para lectores de pantalla y buscadores va el valor final.
+// Desde la cuarta tanda del 30/11 (Astor: «como en la app»), antes de la cuenta se marcan uno a uno los 9
+// marcadores que la desbloquean (los de PhenoAge, hometest-app src/logic/kuovaAge.ts): cada uno enciende
+// un tramo del aro y su casilla debajo; con los 9, «desbloqueada» y empieza la cuenta.
 const R = 96;
 const LARGO = 2 * Math.PI * R;
+const MS_MARCADOR = 260;
 
 export default function MedallonEdad({ m, lang }: { m: Portada["mas_lejos"]; lang: Lang }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,15 +25,27 @@ export default function MedallonEdad({ m, lang }: { m: Portada["mas_lejos"]; lan
   const menos = useMenosMovimiento();
   const [vista, setVista] = useState(false); // ya ha entrado alguna vez
   const [contando, setContando] = useState(false);
+  const marcadores = m.edad_marcadores;
+  const total = marcadores.length;
+  const [hechos, setHechos] = useState(0);
 
   useEffect(() => {
     if (visible) setVista(true);
   }, [visible]);
+  // Los marcadores, uno a uno; con todos, la cuenta
   useEffect(() => {
     if (!vista) return;
-    const t = setTimeout(() => setContando(true), menos ? 0 : 900);
-    return () => clearTimeout(t);
-  }, [vista, menos]);
+    if (menos) {
+      setHechos(total);
+      setContando(true);
+      return;
+    }
+    const ts: ReturnType<typeof setTimeout>[] = [];
+    for (let k = 1; k <= total; k++) ts.push(setTimeout(() => setHechos(k), 600 + k * MS_MARCADOR));
+    ts.push(setTimeout(() => setContando(true), 600 + total * MS_MARCADOR + 700));
+    return () => ts.forEach(clearTimeout);
+  }, [vista, menos, total]);
+  const tramo = LARGO / total;
 
   const idioma = lang === "es" ? "es-ES" : "en-GB";
   const final = m.edad_kuova.toLocaleString(idioma, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -57,24 +73,40 @@ export default function MedallonEdad({ m, lang }: { m: Portada["mas_lejos"]; lan
         {/* El aro dorado se dibuja entero mientras baja el número */}
         <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
           <circle cx="100" cy="100" r={R} fill="none" stroke="rgb(216 185 120 / 0.22)" strokeWidth="1.2" />
-          <circle
-            cx="100"
-            cy="100"
-            r={R}
-            fill="none"
-            stroke="#D8B978"
-            strokeWidth="2.6"
-            strokeDasharray={LARGO}
-            strokeDashoffset={contando ? 0 : LARGO}
-            style={{ transition: contando && !menos ? "stroke-dashoffset 2800ms cubic-bezier(0.2,0.7,0.2,1)" : "none" }}
-          />
+          {marcadores.map((_, k) => (
+            <circle
+              key={k}
+              cx="100"
+              cy="100"
+              r={R}
+              fill="none"
+              stroke="#D8B978"
+              strokeWidth={contando ? 2.6 : 3.4}
+              strokeDasharray={`${tramo - (contando ? 0 : 5)} ${LARGO}`}
+              strokeDashoffset={-k * tramo}
+              style={{ opacity: k < hechos ? 1 : 0, transition: menos ? "none" : "opacity 350ms ease, stroke-width 600ms ease, stroke-dasharray 600ms ease" }}
+            />
+          ))}
           <circle cx="100" cy="100" r="88" fill="none" stroke="rgb(240 239 230 / 0.16)" strokeWidth="0.6" strokeDasharray="1 4" />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-[#F0EFE6]">
           <span className="sr-only">{final}</span>
-          <span aria-hidden className="text-[clamp(3.6rem,18vw,5.6rem)] font-light leading-none tabular-nums tracking-tight [text-shadow:0_2px_24px_rgb(0_0_0/0.35)]">
-            <Contador desde={m.edad_real} hasta={m.edad_kuova} activo={contando} duracion={2800} decimales={1} idioma={idioma} />
-          </span>
+          {/* Mientras se marcan los marcadores, cuántos van; luego, la edad */}
+          {contando ? (
+            <span aria-hidden className="text-[clamp(3.6rem,18vw,5.6rem)] font-light leading-none tabular-nums tracking-tight [text-shadow:0_2px_24px_rgb(0_0_0/0.35)]">
+              <Contador desde={m.edad_real} hasta={m.edad_kuova} activo={contando} duracion={2800} decimales={1} idioma={idioma} />
+            </span>
+          ) : (
+            <span aria-hidden className="flex flex-col items-center">
+              <span className="text-[clamp(2.6rem,13vw,3.8rem)] font-light leading-none tabular-nums">
+                {hechos}
+                <span className="text-[0.45em] text-[#F0EFE6]/60">
+                  {" "}
+                  {m.edad_de} {total}
+                </span>
+              </span>
+            </span>
+          )}
           <span
             className={`mt-2 rounded-full border border-[#D8B978]/50 px-3 py-1 text-xs text-[#D8B978] transition-opacity duration-700 motion-reduce:transition-none ${
               contando ? "opacity-100 delay-[2600ms] motion-reduce:delay-0" : "opacity-0"
@@ -84,7 +116,37 @@ export default function MedallonEdad({ m, lang }: { m: Portada["mas_lejos"]; lan
           </span>
         </div>
       </div>
-      <p className="mt-5 max-w-[17rem] text-balance text-center text-xs text-text-muted">{m.panel_nota}</p>
+      {/* Los 9 marcadores, en casillas que se marcan */}
+      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">{m.edad_marcadores_titulo}</p>
+      <ul className="mt-2.5 flex max-w-[22rem] flex-wrap justify-center gap-1.5">
+        {marcadores.map((nombre, k) => {
+          const ok = k < hechos;
+          return (
+            <li
+              key={nombre}
+              className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] transition-colors duration-300 motion-reduce:transition-none ${
+                ok ? "border-[#2F8F70]/40 bg-[#2F8F70]/10 text-text" : "border-text/10 bg-white/50 text-text-muted"
+              }`}
+            >
+              <span className={`flex h-3.5 w-3.5 items-center justify-center rounded-full transition-colors duration-300 ${ok ? "bg-[#2F8F70] text-white" : "border border-text/25"}`}>
+                {ok && (
+                  <svg viewBox="0 0 20 20" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M5 10.5l3 3 7-7" />
+                  </svg>
+                )}
+              </span>
+              {nombre}
+            </li>
+          );
+        })}
+      </ul>
+      <p
+        className={`mt-3 text-xs font-semibold text-[#2F8F70] transition-opacity duration-500 motion-reduce:transition-none ${hechos >= total ? "opacity-100" : "opacity-0"}`}
+        aria-hidden
+      >
+        {m.edad_desbloqueada}
+      </p>
+      <p className="mt-3 max-w-[17rem] text-balance text-center text-xs text-text-muted">{m.panel_nota}</p>
     </div>
   );
 }

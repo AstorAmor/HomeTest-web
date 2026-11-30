@@ -8,31 +8,37 @@ export interface DatosConjunto {
   periodo: string;
   hitos: string[];
   carriles: { nombre: string; fuente: string; valor: string }[];
-  rango: string;
   frase: string;
   consulta: { profesional: string; tipo: string; foto: string; explicacion_titulo: string; explicacion: string };
 }
 
-// Paso «Entiende» de la portada 2027 (29/11): los datos vistos en conjunto. Tres carriles sobre los mismos
-// meses (un marcador de las analíticas, el sueño profundo del reloj y la energía del check-in) y una frase
-// de coincidencia, nunca de causa: Kuova enseña qué cambia a la vez; qué implica lo dice tu profesional,
-// que aparece debajo, en videoconsulta, explicando un valor (Astor, 30/11).
-const FASES_ESCENA = [250, 150, 500, 500, 600, 1] as const;
+// Paso «Entiende» de la portada 2027: los datos vistos en conjunto, con su frase de coincidencia, nunca de
+// causa: Kuova enseña qué cambia a la vez; qué implica lo dice tu profesional, que aparece debajo, en
+// videoconsulta (Astor, 30/11). Desde la cuarta tanda del 30/11 («no añadas correlaciones que no existen;
+// pon también cosas malas»): unas semanas de más estrés y, a la vez, menos sueño profundo, una VFC más baja
+// y menos energía, relaciones bien documentadas. Las líneas llevan el ruido de una medida diaria.
+const FASES_ESCENA = [250, 150, 450, 450, 450, 500, 1] as const;
 
 const W = 220;
-const H = 34;
+const H = 26;
+const DIAS = 42;
 
-// Cada carril, de 0 a 1 a lo largo de los meses. El marcador tiene tres puntos (tres analíticas);
-// los otros dos, una línea continua (se miden cada día).
-const SERIES: number[][] = [
-  [0.12, 0.42, 0.8],
-  [0.3, 0.26, 0.34, 0.4, 0.38, 0.5, 0.56, 0.62, 0.6, 0.72, 0.76],
-  [0.34, 0.3, 0.4, 0.36, 0.48, 0.52, 0.5, 0.64, 0.68, 0.66, 0.78],
-];
-const COLOR = ["#D8B978", "#83D6B4", "#F0EFE6"];
+// Una serie diaria de 0 a 1: la tendencia (sube o baja a partir de la semana 3) más un ruido fijo
+function serie(semilla: number, desde: number, hasta: number) {
+  let x = semilla;
+  return Array.from({ length: DIAS }, (_, d) => {
+    x = (x * 9301 + 49297) % 233280;
+    const ruido = (x / 233280 - 0.5) * 0.24;
+    const t = d < 14 ? 0 : (d - 14) / (DIAS - 15);
+    return Math.max(0.04, Math.min(0.96, desde + (hasta - desde) * t + ruido));
+  });
+}
+// Estrés sube; sueño profundo, VFC y energía bajan
+const SERIES = [serie(11, 0.3, 0.78), serie(23, 0.68, 0.3), serie(37, 0.7, 0.34), serie(51, 0.66, 0.26)];
+const COLOR = ["#D8B978", "#83D6B4", "#5FB4C9", "#F0EFE6"];
 
-const punto = (serie: number[], i: number) => [6 + (i / (serie.length - 1)) * (W - 12), H - 4 - serie[i] * (H - 8)] as const;
-const trazo = (serie: number[]) => serie.map((_, i) => `${i ? "L" : "M"}${punto(serie, i).map((n) => n.toFixed(1)).join(" ")}`).join(" ");
+const punto = (s: number[], i: number) => [4 + (i / (s.length - 1)) * (W - 8), H - 3 - s[i] * (H - 6)] as const;
+const trazo = (s: number[]) => s.map((_, i) => `${i ? "L" : "M"}${punto(s, i).map((n) => n.toFixed(1)).join(" ")}`).join(" ");
 
 export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto; activa: boolean }) {
   const { fase } = useFases(activa, FASES_ESCENA, false);
@@ -50,7 +56,7 @@ export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto
       <div className="mt-[0.7em] space-y-[0.55em]">
         {datos.carriles.map((c, i) => {
           const on = fase >= i + 2;
-          const serie = SERIES[i % SERIES.length];
+          const datosSerie = SERIES[i % SERIES.length];
           return (
             <div key={c.nombre} className="entra" data-on={on}>
               <div className="flex items-baseline justify-between gap-[0.6em]">
@@ -70,13 +76,10 @@ export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto
                 }}
                 aria-hidden
               >
-                {/* En el marcador, la banda del rango del laboratorio */}
-                {i === 0 && <rect x="0" y={H - 4 - 0.95 * (H - 8)} width={W} height={0.6 * (H - 8)} rx="3" fill="rgb(131 214 180 / 0.13)" />}
-                <path d={trazo(serie)} fill="none" stroke={COLOR[i % COLOR.length]} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={i === 0 ? "1 5" : undefined} opacity={i === 2 ? 0.75 : 1} />
-                {(i === 0 ? serie.map((_, k) => k) : [serie.length - 1]).map((k) => {
-                  const [x, y] = punto(serie, k);
-                  return <circle key={k} cx={x} cy={y} r={i === 0 ? 3 : 2.6} fill={COLOR[i]} />;
-                })}
+                {/* La franja de las semanas en las que cambian */}
+                <rect x={punto(datosSerie, 14)[0]} y="0" width={W - punto(datosSerie, 14)[0]} height={H} rx="2" fill="rgb(240 239 230 / 0.045)" />
+                <path d={trazo(datosSerie)} fill="none" stroke={COLOR[i % COLOR.length]} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx={punto(datosSerie, DIAS - 1)[0]} cy={punto(datosSerie, DIAS - 1)[1]} r="2.4" fill={COLOR[i % COLOR.length]} />
               </svg>
             </div>
           );
@@ -89,17 +92,13 @@ export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto
         ))}
       </div>
 
-      <div className="entra mt-[0.8em] border-t border-text/10 pt-[0.7em]" data-on={fase >= 5}>
-        <p className="flex items-center gap-[0.5em] text-[0.62em] text-text-muted">
-          <span className="h-[0.7em] w-[1.4em] rounded-[0.2em] bg-accent/20" />
-          {datos.rango}
-        </p>
-        <p className="mt-[0.5em] text-[0.88em] font-medium leading-snug">{datos.frase}</p>
+      <div className="entra mt-[0.8em] border-t border-text/10 pt-[0.7em]" data-on={fase >= 6}>
+        <p className="text-[0.88em] font-medium leading-snug">{datos.frase}</p>
       </div>
     </div>
 
       {/* Un profesional te lo explica: la videoconsulta y el valor del que habláis */}
-      <div className="vidrio entra ml-[10%] flex items-center gap-[0.8em] p-[0.8em]" data-on={fase >= 5}>
+      <div className="vidrio entra ml-[10%] flex items-center gap-[0.8em] p-[0.8em]" data-on={fase >= 6}>
         <span className="relative h-[4.6em] w-[6em] shrink-0 overflow-hidden rounded-[0.6em] ring-1 ring-text/15">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={datos.consulta.foto} alt="" loading="lazy" className="h-full w-full object-cover" />
