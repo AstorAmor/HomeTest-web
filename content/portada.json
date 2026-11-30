@@ -1,6 +1,6 @@
 {
   "_como_editar": "Portada nueva (estrategia 2027, revisión integral del 27/11/2026). Solo se ve con el interruptor NEXT_PUBLIC_ESTRATEGIA_2027 encendido (ver content/README.md); mientras tanto kuovahealth.com sigue con content/inicio.json. Cambia solo lo que va entre comillas a la derecha de los dos puntos. Los paneles son ilustraciones con datos de ejemplo, no capturas de la app.",
-  "actualizado": "2026-11-28",
+  "actualizado": "2026-11-30",
   "seo": {
     "title": "Kuova Health · Tu historial de salud, para conocerte mejor",
     "description": "Conócete mejor: entiende tus análisis y sigue tu evolución, con tus informes e imágenes médicas en un mismo historial que compartes con tus profesionales."
@@ -332,9 +332,9 @@
         "id": "entiende",
         "etiqueta": "Entiende",
         "titulo": "Tus datos, con su significado y su contexto",
-        "texto": "Cada biomarcador, frente al rango de tu laboratorio y a tu propio histórico, junto a cómo has dormido, entrenado y comido. Y un profesional que te lo explica en una videoconsulta.",
+        "texto": "Cada biomarcador, frente al rango de tu laboratorio y a tu propio histórico, junto a cómo has dormido, entrenado y comido.",
         "puntos": [
-          "Cada valor explicado, con el apoyo de un profesional",
+          "Cada valor, frente a su rango y a tu histórico",
           "Qué ha cambiado desde tu última analítica",
           "Analítica, reloj y check-in en una misma línea"
         ],
@@ -374,20 +374,13 @@
               "valor": "4 de 10"
             }
           ],
-          "frase": "Las semanas de más estrés coinciden con menos sueño profundo, una VFC más baja y menos energía.",
-          "consulta": {
-            "profesional": "Dra. Vidal",
-            "tipo": "Videoconsulta",
-            "foto": "/images/portal/videollamada-profesional.webp",
-            "explicacion_titulo": "Vitamina D",
-            "explicacion": "Qué mide, por qué puede estar por debajo del rango y qué revisar en tu próxima analítica."
-          }
+          "frase": "Las semanas de más estrés coinciden con menos sueño profundo, una VFC más baja y menos energía."
         }
       },
       {
         "id": "actua",
         "etiqueta": "Actúa",
-        "titulo": "Un plan personalizado, con un seguimiento eficaz",
+        "titulo": "Un plan que parte de tus datos",
         "texto": "Tu nutricionista y tu preparador físico preparan tu dieta y tu entrenamiento con lo que les compartes. Meses después repites la analítica y ves qué ha cambiado.",
         "puntos": [
           "Menú semanal, con fotos y macros",
@@ -464,7 +457,7 @@
     ],
     "visor": {
       "eyebrow": "Imágenes médicas",
-      "titulo": "Todos tus informes e imágenes médicas, en un único sitio",
+      "titulo": "Tus informes e imágenes médicas, junto a tus analíticas",
       "destacado": "",
       "texto": "Radiografías, resonancias y TAC, junto a tus informes. Accesibles desde la app y el navegador, y fáciles de compartir con tus profesionales de confianza.",
       "enlace": "Cómo se guardan tus imágenes",
@@ -708,13 +701,7 @@
         "id": "psicologo",
         "icono": "psicologia",
         "nombre": "Psicólogo",
-        "devuelve": "Un apoyo que tiene en cuenta tu sueño, tu actividad y tu estado físico, para ayudarte de forma integral."
-      },
-      {
-        "id": "asesor-genetico",
-        "icono": "genetica",
-        "nombre": "Asesor genético",
-        "devuelve": "Tu historia familiar y tus antecedentes ordenados antes de la consulta, para decidir contigo si tiene sentido un análisis genético."
+        "devuelve": "Un apoyo que cuenta con tu sueño, tu actividad y tu estado físico."
       }
     ]
   },
@@ -722,7 +709,7 @@
     "eyebrow": "Tu analítica Kuova",
     "titulo": "La salud que no se ve",
     "destacado": "se lee en la sangre",
-    "texto": "Un seguimiento exhaustivo, en laboratorios especializados. Un panel de marcadores diseñado para darte una visión completa de tu salud. Todo, al alcance de tu mano.",
+    "texto": "Una analítica de sangre completa, en laboratorio: corazón, metabolismo, tiroides, nutrientes. Cada valor, frente a su rango y a tu analítica anterior.",
     "panel_titulo": "Tu edad KUOVA",
     "panel_ejemplo": "Ejemplo",
     "panel_real": "Edad cronológica · 38",
@@ -731,7 +718,7 @@
     "edad_real": 38,
     "edad_kuova": 34.2,
     "cta": "Únete a la lista de espera",
-    "areas_titulo": "Qué mira tu analítica",
+    "areas_titulo": "Los marcadores que importan, por áreas",
     "areas_nota": "Áreas y marcadores de ejemplo. El panel definitivo se publicará con el lanzamiento.",
     "areas": [
       {
@@ -765,8 +752,6 @@
         "marcadores": "Hemograma · PCR ultrasensible"
       }
     ],
-    "areas_cifra": "+100 biomarcadores",
-    "areas_cifra_nota": "entre todos los paneles",
     "edad_marcadores_titulo": "Los 9 marcadores de tu edad KUOVA",
     "edad_marcadores": [
       "Albúmina",
@@ -784,7 +769,7 @@
   },
   "franja_pro": {
     "texto": "Un único punto de acceso para entender a tus pacientes y darles la mejor atención.",
-    "sub": "Historial estandarizado y centralizado, agenda y asistentes para preparar dietas y planes de entrenamiento. Todo en un único sitio.",
+    "sub": "Historial estandarizado y centralizado, agenda y asistentes para preparar dietas y planes de entrenamiento.",
     "enlace": "Kuova para profesionales"
   },
   "compromisos": {
@@ -842,7 +827,7 @@
       {
         "id": "gratis",
         "pregunta": "¿Cuánto cuesta?",
-        "respuesta": "Empezar es gratis: guardar tu historial y apuntar tu día a día no te cuesta nada. Los análisis de laboratorio y el trabajo con profesionales irán por suscripción, y te contaremos sus condiciones antes de que pagues nada."
+        "respuesta": "Empezar es gratis: abres tu historial y apuntas tu día a día sin pagar. Los análisis de laboratorio y el trabajo con profesionales irán por suscripción; te contaremos las condiciones antes de que pagues nada."
       },
       {
         "id": "dispositivos",
@@ -869,14 +854,7 @@
     "privacidad": "Privacidad"
   },
   "raices": {
-    "eyebrow": "Tus raíces",
-    "titulo": "Tu historia familiar tiene mucho que contar",
-    "texto": "Un cuestionario de antecedentes. Según tus respuestas, un asesor genético puede revisarlo contigo y valorar pruebas complementarias para arrojar más luz sobre tu situación.",
-    "pasos": [
-      "Cuestionario de antecedentes",
-      "Asesoría genética",
-      "Análisis genético",
-      "Consulta explicativa"
-    ]
+    "texto": "¿Hay antecedentes en tu familia? Ordénalos con un cuestionario y llévalos a tu médico.",
+    "enlace": "Conoce tus raíces"
   }
 }

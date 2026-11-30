@@ -1,6 +1,6 @@
 {
   "_como_editar": "New home page (2027 strategy, 27/11/2026 review), English version of content/portada.json. Same structure: change only the text in quotes. Only shown with NEXT_PUBLIC_ESTRATEGIA_2027 on (see content/README.md).",
-  "actualizado": "2026-11-28",
+  "actualizado": "2026-11-30",
   "seo": {
     "title": "Kuova Health · Your health record, to know yourself better",
     "description": "Know yourself better: understand your lab results and follow how you change, with your medical reports and images in one health record you share with your professionals."
@@ -332,9 +332,9 @@
         "id": "entiende",
         "etiqueta": "Understand",
         "titulo": "Your data, with its meaning and context",
-        "texto": "Every biomarker, against your lab's range and your own history, next to how you slept, trained and ate. And a professional who explains it to you in a video consultation.",
+        "texto": "Every biomarker, against your lab's range and your own history, next to how you slept, trained and ate.",
         "puntos": [
-          "Every value explained, with a professional's support",
+          "Every value, against its range and your history",
           "What has changed since your last lab test",
           "Lab test, watch and check-in on one timeline"
         ],
@@ -374,20 +374,13 @@
               "valor": "4 of 10"
             }
           ],
-          "frase": "Your most stressful weeks line up with less deep sleep, lower HRV and less energy.",
-          "consulta": {
-            "profesional": "Dr. Vidal",
-            "tipo": "Video consultation",
-            "foto": "/images/portal/videollamada-profesional.webp",
-            "explicacion_titulo": "Vitamin D",
-            "explicacion": "What it measures, why it can be below range and what to check at your next blood test."
-          }
+          "frase": "Your most stressful weeks line up with less deep sleep, lower HRV and less energy."
         }
       },
       {
         "id": "actua",
         "etiqueta": "Act",
-        "titulo": "A personalised plan, with follow-up that works",
+        "titulo": "A plan that starts from your data",
         "texto": "Your nutritionist and your trainer prepare your diet and your training with what you share with them. Months later you repeat the blood test and see what has changed.",
         "puntos": [
           "Weekly menu, with photos and macros",
@@ -464,7 +457,7 @@
     ],
     "visor": {
       "eyebrow": "Medical images",
-      "titulo": "All your medical reports and images, in one place",
+      "titulo": "Your medical reports and images, next to your blood tests",
       "destacado": "",
       "texto": "X-rays, MRIs and CT scans, next to your reports. Available in the app and in your browser, and easy to share with the professionals you trust.",
       "enlace": "How your images are kept",
@@ -708,13 +701,7 @@
         "id": "psicologo",
         "icono": "psicologia",
         "nombre": "Psychologist",
-        "devuelve": "Support that takes your sleep, activity and physical state into account, to help you as a whole."
-      },
-      {
-        "id": "asesor-genetico",
-        "icono": "genetica",
-        "nombre": "Genetic counsellor",
-        "devuelve": "Your family history and medical records in order before the appointment, to decide with you whether a genetic test makes sense."
+        "devuelve": "Support that takes your sleep, your activity and your physical state into account."
       }
     ]
   },
@@ -722,7 +709,7 @@
     "eyebrow": "Your Kuova blood test",
     "titulo": "The health you can't see",
     "destacado": "shows in your blood",
-    "texto": "Thorough follow-up, in specialised laboratories. A panel of markers designed to give you a complete view of your health. All of it, within reach.",
+    "texto": "A comprehensive blood test, done in a lab: heart, metabolism, thyroid, nutrients. Every value, against its range and your previous test.",
     "panel_titulo": "Your KUOVA age",
     "panel_ejemplo": "Example",
     "panel_real": "Chronological age · 38",
@@ -731,7 +718,7 @@
     "edad_real": 38,
     "edad_kuova": 34.2,
     "cta": "Join the waitlist",
-    "areas_titulo": "What your blood test looks at",
+    "areas_titulo": "The markers that matter, by area",
     "areas_nota": "Sample areas and markers. The final panel will be published at launch.",
     "areas": [
       {
@@ -765,8 +752,6 @@
         "marcadores": "Blood count · hs-CRP"
       }
     ],
-    "areas_cifra": "100+ biomarkers",
-    "areas_cifra_nota": "across all panels",
     "edad_marcadores_titulo": "The 9 markers of your KUOVA age",
     "edad_marcadores": [
       "Albumin",
@@ -784,7 +769,7 @@
   },
   "franja_pro": {
     "texto": "One point of access to understand your patients and give them the best care.",
-    "sub": "A standardised, centralised health record, scheduling and assistants to prepare diets and training plans. All in one place.",
+    "sub": "A standardised, centralised record, a calendar and assistants to prepare diets and training plans.",
     "enlace": "Kuova for professionals"
   },
   "compromisos": {
@@ -842,7 +827,7 @@
       {
         "id": "gratis",
         "pregunta": "How much does it cost?",
-        "respuesta": "Getting started is free: keeping your health record and logging your day cost you nothing. Lab tests and working with professionals will be by subscription, and we'll tell you the terms before you pay anything."
+        "respuesta": "Getting started is free: you open your health record and log your day without paying. Lab tests and working with professionals will be by subscription; we'll tell you the terms before you pay anything."
       },
       {
         "id": "dispositivos",
@@ -869,14 +854,7 @@
     "privacidad": "Privacy"
   },
   "raices": {
-    "eyebrow": "Your roots",
-    "titulo": "Your family history has a lot to tell",
-    "texto": "A family history questionnaire. Depending on your answers, a genetic counsellor can review it with you and consider further tests to shed more light on your situation.",
-    "pasos": [
-      "Family history questionnaire",
-      "Genetic counselling",
-      "Genetic test",
-      "Explanatory consultation"
-    ]
+    "texto": "Is there a history in your family? Put it in order with a questionnaire and take it to your doctor.",
+    "enlace": "Know your roots"
   }
 }

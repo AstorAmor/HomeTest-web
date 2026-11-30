@@ -38,8 +38,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
       <Problema copy={copy.problema} orbita={copy.hero.orbita} />
       <Recorrido copy={copy.recorrido} />
       <Visor copy={copy.recorrido.visor} lang={lang} />
-      <Informes copy={copy.recorrido.informes} />
-      <Raices copy={copy.raices} />
+      <Informes copy={copy.recorrido.informes} raices={copy.raices} lang={lang} />
       <Profesionales copy={copy.profesionales} />
       <FranjaPro copy={copy.franja_pro} lang={lang} />
       <Compromisos copy={copy.compromisos} />
@@ -236,7 +235,7 @@ function FondoCapas({ espejo = false }: { espejo?: boolean }) {
 // 4 ter. Informes de laboratorio (Astor, 30/11: «algo similar de informes de laboratorio, con muchos
 // marcadores… por probar»): el PDF de una analítica que se lee y, al lado, sus marcadores entrando en el
 // historial uno tras otro. Al revés que el visor: la ilustración a la izquierda.
-function Informes({ copy }: { copy: Portada["recorrido"]["informes"] }) {
+function Informes({ copy, raices, lang }: { copy: Portada["recorrido"]["informes"]; raices: Portada["raices"]; lang: Lang }) {
   return (
     <section className="bg-bg pb-12 sm:pb-24">
       <Container>
@@ -247,6 +246,9 @@ function Informes({ copy }: { copy: Portada["recorrido"]["informes"] }) {
               <p className={`${etiqueta} text-gold`}>{copy.eyebrow}</p>
               <h2 className="mt-4 text-balance font-display text-3xl font-normal tracking-tight sm:text-5xl">{copy.titulo}</h2>
               <p className="mt-5 max-w-md text-on-accent/75">{copy.texto}</p>
+              <div className="mt-5 max-w-md border-t border-white/10 pt-4">
+                <Raices copy={raices} lang={lang} />
+              </div>
             </div>
             <InformeLaboratorio copy={copy} />
           </div>
@@ -256,64 +258,16 @@ function Informes({ copy }: { copy: Portada["recorrido"]["informes"] }) {
   );
 }
 
-// Tus raíces (Astor, 01/12), bajo imágenes e informes: cuestionario de antecedentes, asesoría genética,
-// análisis genético y consulta explicativa. Sin enlace a las preguntas (Astor). El análisis lo valora y lo
-// pide el asesor (RD 942/2025: el análisis genético necesita petición). A la derecha, un árbol de tres generaciones con la notación de los asesores
-// (cuadrados y círculos; rellenos, los familiares con antecedentes). Datos de ejemplo.
-function Raices({ copy }: { copy: Portada["raices"] }) {
-  // [x, y, círculo, con antecedentes]
-  const nodos: [number, number, boolean, boolean][] = [
-    [60, 22, false, false], [110, 22, true, true], [210, 22, false, false], [260, 22, true, false],
-    [85, 82, true, false], [235, 82, false, true], [35, 82, false, false],
-    [160, 142, true, false],
-  ];
+// Tus raíces (bloque M del 30/11): fuera de la portada la asesoría y el análisis genético (brief §10). Queda
+// una línea con el cuestionario de antecedentes, como orientación, y el enlace a /conoce-tus-raices.
+function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
   return (
-    <section className="bg-bg pb-12 sm:pb-24">
-      <Container>
-        <Reveal>
-          <div className="grid items-center gap-8 rounded-[2rem] border border-border bg-bg-soft p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
-            <div>
-              <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
-              <h2 className="mt-4 text-balance font-display text-3xl font-normal tracking-tight text-text sm:text-5xl">{copy.titulo}</h2>
-              <p className="mt-5 max-w-md text-text-muted">{copy.texto}</p>
-            </div>
-            <div className="rounded-3xl bg-surface p-5 shadow-[0_30px_60px_-40px_rgb(14_42_36/0.5)] sm:p-7">
-              <svg viewBox="0 0 300 170" className="w-full" aria-hidden>
-                <g stroke="currentColor" className="text-text/30" strokeWidth="1.5" fill="none">
-                  <path d="M60 22H110M85 22V60H35V82M85 60V82M210 22H260M235 22V82M85 82V112H235V82M160 112V142" />
-                </g>
-                {nodos.map(([x, y, circulo, marcado], i) =>
-                  circulo ? (
-                    <circle key={i} cx={x} cy={y} r="11" fill={marcado ? "#C9A36B" : "#FAF8F3"} stroke={i === 7 ? "#0E2A24" : "#7A8C86"} strokeWidth={i === 7 ? 2.5 : 1.5} />
-                  ) : (
-                    <rect key={i} x={x - 11} y={y - 11} width="22" height="22" rx="2" fill={marcado ? "#C9A36B" : "#FAF8F3"} stroke="#7A8C86" strokeWidth="1.5" />
-                  ),
-                )}
-                <path d="M134 168L146 156M146 156h-7M146 156v7" stroke="#0E2A24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              </svg>
-              <ol className="mt-5 grid gap-2">
-                {copy.pasos.map((p, i) => (
-                  <li key={p} className="flex items-center gap-2.5 rounded-xl border border-border px-3 py-2 text-[13px] text-text">
-                    {/* La asesoría y la consulta explicativa, con una persona (Astor, 01/12); el resto, numerados */}
-                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${i === 1 || i === 3 ? "bg-accent text-on-accent" : "bg-accent/10 text-accent"}`}>
-                      {i === 1 || i === 3 ? (
-                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-                          <circle cx="12" cy="8" r="3.5" />
-                          <path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5" />
-                        </svg>
-                      ) : (
-                        i + 1
-                      )}
-                    </span>
-                    {p}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </Reveal>
-      </Container>
-    </section>
+    <p className="text-[15px] text-on-accent/75">
+      {copy.texto}{" "}
+      <Link href={localePath(lang, "/conoce-tus-raices")} className="font-semibold text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
+        {copy.enlace} →
+      </Link>
+    </p>
   );
 }
 
@@ -379,13 +333,7 @@ function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
           </Reveal>
         </div>
         <div className="mt-10 sm:mt-14">
-          <div className="mb-4 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-            <p className={`${etiqueta} text-accent-light`}>{copy.areas_titulo}</p>
-            <p className="flex items-baseline gap-2">
-              <span className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-on-accent">{copy.areas_cifra}</span>
-              <span className="text-xs text-text-muted">{copy.areas_cifra_nota}</span>
-            </p>
-          </div>
+          <p className={`${etiqueta} mb-4 text-accent-light`}>{copy.areas_titulo}</p>
           <AreasAnalitica areas={copy.areas} nota={copy.areas_nota} />
         </div>
       </Container>

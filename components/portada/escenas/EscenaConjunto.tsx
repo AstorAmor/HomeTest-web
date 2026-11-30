@@ -9,12 +9,11 @@ export interface DatosConjunto {
   hitos: string[];
   carriles: { nombre: string; fuente: string; valor: string }[];
   frase: string;
-  consulta: { profesional: string; tipo: string; foto: string; explicacion_titulo: string; explicacion: string };
 }
 
 // Paso «Entiende» de la portada 2027: los datos vistos en conjunto, con su frase de coincidencia, nunca de
-// causa: Kuova enseña qué cambia a la vez; qué implica lo dice tu profesional, que aparece debajo, en
-// videoconsulta (Astor, 30/11). Desde la cuarta tanda del 30/11 («no añadas correlaciones que no existen;
+// causa: Kuova enseña qué cambia a la vez; qué implica lo dice tu profesional. Sin la tarjeta de la
+// consulta desde el bloque M del 30/11 (brief §10: ni videoconsulta ni nombres de profesionales). Desde la cuarta tanda del 30/11 («no añadas correlaciones que no existen;
 // pon también cosas malas»): unas semanas de más estrés y, a la vez, menos sueño profundo, una VFC más baja
 // y menos energía, relaciones bien documentadas. Las líneas llevan el ruido de una medida diaria.
 const FASES_ESCENA = [250, 150, 450, 450, 450, 500, 1] as const;
@@ -97,22 +96,6 @@ export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto
       </div>
     </div>
 
-      {/* Un profesional te lo explica: la videoconsulta y el valor del que habláis */}
-      <div className="vidrio entra ml-[10%] flex items-center gap-[0.8em] p-[0.8em]" data-on={fase >= 6}>
-        <span className="relative h-[4.6em] w-[6em] shrink-0 overflow-hidden rounded-[0.6em] ring-1 ring-text/15">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={datos.consulta.foto} alt="" loading="lazy" className="h-full w-full object-cover" />
-          <span className="absolute bottom-[0.25em] left-[0.25em] flex items-center gap-[0.3em] rounded-full bg-black/55 px-[0.45em] py-[0.1em] text-[0.5em]">
-            <span className="latido h-[0.55em] w-[0.55em] rounded-full bg-accent" style={{ animationPlayState: activa ? "running" : "paused" }} />
-            {datos.consulta.tipo}
-          </span>
-        </span>
-        <span className="min-w-0">
-          <span className="block text-[0.86em] font-medium">{datos.consulta.profesional}</span>
-          <span className="mt-[0.2em] block text-[0.62em] font-semibold uppercase tracking-[0.08em] text-gold">{datos.consulta.explicacion_titulo}</span>
-          <span className="block text-[0.72em] leading-snug text-text-muted">{datos.consulta.explicacion}</span>
-        </span>
-      </div>
     </div>
   );
 }
