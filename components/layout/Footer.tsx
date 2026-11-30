@@ -26,7 +26,10 @@ const NUEVAS_EN: Record<string, { label: string; href: string }[]> = {
 
 export default function Footer() {
   const lang = getLang();
-  const { marca, footer: textos } = getContent(lang).siteCopy;
+  const contenido = getContent(lang);
+  const { marca, footer: textos } = contenido.siteCopy;
+  // «Kuova nace en Madrid…»: desde el bloque M del 30/11 baja de la portada al pie (content/portada.json → quien)
+  const quien = ESTRATEGIA_2027 && (lang === "es" || ESTRATEGIA_2027_EN) ? contenido.portada.quien : null;
   const footer =
     ESTRATEGIA_2027 && lang === "es"
       ? { ...textos, columnas: textos.columnas.map((c) => ({ ...c, enlaces: c.titulo === "Empresa" ? [...(NUEVAS[c.titulo] ?? []), ...c.enlaces] : [...c.enlaces, ...(NUEVAS[c.titulo] ?? [])] })) }
@@ -43,6 +46,14 @@ export default function Footer() {
               <Logo variant="full" align="start" />
             </p>
             <p className="mt-3 max-w-sm text-sm text-text-muted">{marca.descripcion_corta}</p>
+            {quien && (
+              <p className="mt-3 max-w-sm text-sm text-text-muted">
+                {quien.texto}{" "}
+                <Link href={localePath(lang, "/quienes-somos")} className="font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                  {quien.enlace}
+                </Link>
+              </p>
+            )}
             <div className="mt-5 flex gap-4">
               {/* Las redes con "#" aún no tienen perfil y no se enseñan */}
               {footer.redes.filter((red) => red.href.startsWith("http")).map((red) => (

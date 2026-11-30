@@ -15,21 +15,21 @@ import Plegable from "./Plegable";
 import CarrilPasos from "./CarrilPasos";
 import PanelPaso from "./PanelPaso";
 import Motivos from "./Motivos";
+import Compromiso from "./Compromiso";
 import InformeLaboratorio from "./InformeLaboratorio";
 import IconoPro from "../estrategia/IconoPro";
 import type { Portada } from "@/lib/content";
 import { localePath, type Lang } from "@/lib/locale";
 import { PORTADA_MOTIVOS } from "@/lib/launch";
 
-// Portada de la estrategia 2027 (encargo web de la revisión integral del 27/11/2026, tarea W3).
-// Orden (comentarios de Astor del 28/11): promesa · el problema (Hoy / Con Kuova), con la órbita de datos
-// al lado (el 29/11 Astor la quitó de delante del vídeo: «llegado el punto en la página») ·
-// Mide · Registra · Entiende · Actúa, con la foto y la escena animada de la portada anterior · análisis
-// de laboratorio · imágenes médicas · un bloque por profesional · franja para profesionales ·
-// compromisos · quién hay detrás · 7 preguntas · lista de espera, firmada con el lema.
-// Cada bloque tiene una forma distinta. Textos en content/portada.json (y content/en/portada.json).
-// Solo se pinta con ESTRATEGIA_2027 (lib/launch.ts); la portada anterior (components/inicio/*) sigue
-// intacta para kuovahealth.com hasta que Astor apruebe esta.
+// Portada de la estrategia 2027 (encargo web de la revisión integral del 27/11/2026, tarea W3), pensada
+// desde el móvil con el bloque M del 30/11: 10 pantallas de 375 × 812 como mucho, el detalle plegado y
+// ninguna letra de lectura por debajo de 14 px. Orden: promesa · tu analítica (Astor, 30/11: «el valor son
+// las analíticas») · el problema (Hoy / Con Kuova) · ¿cuál es tu motivo? (con PORTADA_MOTIVOS) · Mide ·
+// Registra · Entiende · Actúa · tu historial (informes e imágenes médicas) · con tus profesionales ·
+// compromisos · preguntas · lista de espera, firmada con el lema. En pantallas anchas se ve más detalle
+// desplegado, con los mismos textos. Textos en content/portada.json (y content/en/portada.json).
+// Solo se pinta con ESTRATEGIA_2027 (lib/launch.ts); la portada anterior (components/inicio/*) sigue para /en.
 
 const boton = "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold transition-colors";
 const etiqueta = "text-xs font-semibold uppercase tracking-[0.18em]";
@@ -47,13 +47,11 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
       <Problema copy={copy.problema} orbita={copy.hero.orbita} />
       {PORTADA_MOTIVOS && <TuMotivo copy={copy.motivos} />}
       <Recorrido copy={copy.recorrido} />
-      <Visor copy={copy.recorrido.visor} lang={lang} />
-      <Informes copy={copy.recorrido.informes} raices={copy.raices} lang={lang} />
+      <Historial visor={copy.recorrido.visor} informes={copy.recorrido.informes} raices={copy.raices} lang={lang} />
       <Profesionales copy={copy.profesionales} />
-      <FranjaPro copy={copy.franja_pro} lang={lang} />
       <Compromisos copy={copy.compromisos} />
-      <Quien copy={copy.quien} />
-      <Preguntas copy={copy.preguntas} />
+      {/* «Kuova nace en Madrid…» (copy.quien) va en el pie: components/layout/Footer.tsx */}
+      <Preguntas copy={copy.preguntas} cerradas />
       <ListaEspera copy={copy.lista} lang={lang} />
     </>
   );
@@ -229,26 +227,35 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
   );
 }
 
-// 4 bis. Imágenes médicas: franja oscura con el texto y el visor con la resonancia de ejemplo
-function Visor({ copy, lang }: { copy: Portada["recorrido"]["visor"]; lang: Lang }) {
+// 6. Tu historial: informes de laboratorio e imágenes médicas en un solo bloque (bloque M7 del 30/11; antes
+// eran dos secciones). Franja oscura con el texto y, al lado, el visor con la resonancia de ejemplo y la
+// fila del PDF con sus marcadores. Debajo del texto, la línea de «Tus raíces».
+function Historial({ visor, informes, raices, lang }: { visor: Portada["recorrido"]["visor"]; informes: Portada["recorrido"]["informes"]; raices: Portada["raices"]; lang: Lang }) {
   return (
-    <section className="bg-bg py-12 sm:py-24">
+    <section className="bg-bg py-10 sm:py-24">
       <Container>
         <Reveal>
-          <div className="relative isolate grid items-center gap-8 overflow-hidden rounded-[2rem] bg-ink p-6 text-on-accent sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+          <div className="relative isolate grid items-center gap-6 overflow-hidden rounded-[2rem] bg-ink p-5 text-on-accent sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
             <FondoCapas />
-            <div>
-              <p className={`${etiqueta} text-gold`}>{copy.eyebrow}</p>
-              <h2 className="mt-4 text-balance font-display text-3xl font-normal tracking-tight sm:text-5xl">
-                {copy.titulo}
-                {copy.destacado && <span className="text-gold"> {copy.destacado}</span>}
+            <div className="min-w-0">
+              <p className={`${etiqueta} text-gold`}>{visor.eyebrow}</p>
+              <h2 className="mt-3 text-balance font-display text-[1.75rem] font-normal leading-[1.1] tracking-tight sm:text-5xl">
+                {visor.titulo}
+                {visor.destacado && <span className="text-gold"> {visor.destacado}</span>}
               </h2>
-              <p className="mt-5 max-w-md text-on-accent/75">{copy.texto}</p>
-              <Link href={localePath(lang, "/imagenes-medicas")} className="mt-6 inline-flex text-sm font-semibold text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
-                {copy.enlace} →
+              <p className="mt-4 max-w-md text-on-accent/80">{informes.texto}</p>
+              <p className="mt-3 max-w-md text-on-accent/80">{visor.texto}</p>
+              <Link href={localePath(lang, "/imagenes-medicas")} className={`${enlace} mt-1 text-gold decoration-gold/40 hover:decoration-gold`}>
+                {visor.enlace} →
               </Link>
+              <div className="mt-2 max-w-md border-t border-white/10 pt-3">
+                <Raices copy={raices} lang={lang} />
+              </div>
             </div>
-            <PanelVisor v={copy} />
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
+              <PanelVisor v={visor} />
+              <InformeLaboratorio copy={informes} />
+            </div>
           </div>
         </Reveal>
       </Container>
@@ -258,38 +265,12 @@ function Visor({ copy, lang }: { copy: Portada["recorrido"]["visor"]; lang: Lang
 
 // Fondo abstracto de los bloques oscuros (Astor, 30/11: el de imágenes médicas «se ve pobre»): las capas
 // verdes de la marca, veladas para que el texto se lea
-function FondoCapas({ espejo = false }: { espejo?: boolean }) {
+function FondoCapas() {
   return (
     <div aria-hidden className="absolute inset-0 -z-10">
-      <Image src="/images/inicio/capas-verde.jpg" alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className={`object-cover ${espejo ? "-scale-x-100" : ""}`} />
-      <div className={`absolute inset-0 ${espejo ? "bg-gradient-to-l" : "bg-gradient-to-r"} from-ink/75 via-transparent to-transparent`} />
+      <Image src="/images/inicio/capas-verde.jpg" alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/75 via-transparent to-transparent" />
     </div>
-  );
-}
-
-// 4 ter. Informes de laboratorio (Astor, 30/11: «algo similar de informes de laboratorio, con muchos
-// marcadores… por probar»): el PDF de una analítica que se lee y, al lado, sus marcadores entrando en el
-// historial uno tras otro. Al revés que el visor: la ilustración a la izquierda.
-function Informes({ copy, raices, lang }: { copy: Portada["recorrido"]["informes"]; raices: Portada["raices"]; lang: Lang }) {
-  return (
-    <section className="bg-bg pb-12 sm:pb-24">
-      <Container>
-        <Reveal>
-          <div className="relative isolate grid items-center gap-8 overflow-hidden rounded-[2rem] bg-ink p-6 text-on-accent sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-            <FondoCapas espejo />
-            <div className="lg:order-2">
-              <p className={`${etiqueta} text-gold`}>{copy.eyebrow}</p>
-              <h2 className="mt-4 text-balance font-display text-3xl font-normal tracking-tight sm:text-5xl">{copy.titulo}</h2>
-              <p className="mt-5 max-w-md text-on-accent/75">{copy.texto}</p>
-              <div className="mt-5 max-w-md border-t border-white/10 pt-4">
-                <Raices copy={raices} lang={lang} />
-              </div>
-            </div>
-            <InformeLaboratorio copy={copy} />
-          </div>
-        </Reveal>
-      </Container>
-    </section>
   );
 }
 
@@ -306,28 +287,35 @@ function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
   );
 }
 
-// 5. Un bloque por profesional: su icono, el nombre grande y lo que te aporta
+// 7. Con tus profesionales: una línea por profesional (bloque M7; antes, una tarjeta cada uno), con su icono,
+// el nombre y lo que te devuelve
 function Profesionales({ copy }: { copy: Portada["profesionales"] }) {
   return (
-    <section className="bg-bg py-12 sm:py-24">
+    <section className="bg-bg pb-10 sm:pb-24">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr]">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.7fr] lg:gap-10">
           <Reveal>
             <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
-            <h2 className="mt-4 font-display text-4xl font-normal tracking-tight text-text sm:text-5xl">{copy.titulo}</h2>
-            <p className="mt-5 max-w-sm text-text-muted">{copy.texto}</p>
+            <h2 className={`mt-3 ${h2}`}>{copy.titulo}</h2>
+            <p className="mt-4 max-w-sm text-text-muted">{copy.texto}</p>
           </Reveal>
           <ul className="border-t border-text/20">
             {copy.roles.map((r, i) => (
               <li key={r.id} className="border-b border-text/20">
-                <Reveal delay={i * 70} className="grid gap-1 py-4 sm:grid-cols-[15rem_1fr] sm:gap-6 sm:py-6">
-                  <h3 className="flex items-center gap-3 font-display text-2xl font-normal text-accent">
+                <Reveal delay={i * 70} className="flex items-center gap-3.5 py-3 sm:grid sm:grid-cols-[15rem_1fr] sm:gap-6 sm:py-5">
+                  <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/20 bg-accent/5 text-accent sm:hidden">
+                    <IconoPro id={r.icono} />
+                  </span>
+                  <h3 className="hidden items-center gap-3 font-display text-2xl font-normal text-accent sm:flex">
                     <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/20 bg-accent/5">
                       <IconoPro id={r.icono} />
                     </span>
                     {r.nombre}
                   </h3>
-                  <p className="text-text sm:text-lg">{r.devuelve}</p>
+                  <p className="text-[15px] text-text sm:text-lg">
+                    <strong className="font-semibold text-accent sm:hidden">{r.nombre}. </strong>
+                    {r.devuelve}
+                  </p>
                 </Reveal>
               </li>
             ))}
@@ -387,62 +375,22 @@ function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
   );
 }
 
-// 5. Franja para profesionales: una frase y el enlace
-function FranjaPro({ copy, lang }: { copy: Portada["franja_pro"]; lang: Lang }) {
-  return (
-    <section className="bg-accent py-12 text-on-accent sm:py-14">
-      <Container>
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-display text-2xl sm:text-3xl">{copy.texto}</p>
-            <p className="mt-3 max-w-2xl text-sm text-on-accent/70">{copy.sub}</p>
-          </div>
-          <Link href={localePath(lang, "/profesionales")} className={`${boton} shrink-0 bg-gold text-ink hover:bg-[#d6b47f]`}>
-            {copy.enlace}
-          </Link>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-// 6. Privacidad: cuatro compromisos numerados
+// 8. Privacidad: cuatro compromisos numerados. En el móvil, los cuatro titulares a la vista y el texto de
+// cada uno plegado (bloque M7 del 30/11, components/portada/Compromiso.tsx); en ancho, todo desplegado.
 function Compromisos({ copy }: { copy: Portada["compromisos"] }) {
   return (
-    <section id="privacidad" className="scroll-mt-20 bg-bg py-12 sm:py-24">
+    <section id="privacidad" className="scroll-mt-20 bg-bg-soft py-10 sm:py-24">
       <Container>
         <Reveal className="max-w-2xl">
           <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
-          <h2 className="mt-4 font-display text-4xl font-normal tracking-tight text-text sm:text-5xl">{copy.titulo}</h2>
+          <h2 className={`mt-3 ${h2}`}>{copy.titulo}</h2>
         </Reveal>
-        <ol className="mt-8 grid gap-x-12 gap-y-6 sm:mt-10 sm:grid-cols-2 sm:gap-y-8">
+        <ol className="mt-5 border-t border-text/15 lg:mt-10 lg:grid lg:grid-cols-2 lg:gap-x-12 lg:gap-y-8 lg:border-0">
           {copy.puntos.map((pt, i) => (
-            <li key={pt.titulo} className="flex gap-5">
-              <span className="font-display text-3xl text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 className="text-lg font-semibold text-text">{pt.titulo}</h3>
-                <p className="mt-1 text-text-muted">{pt.texto}</p>
-              </div>
-            </li>
+            <Compromiso key={pt.titulo} numero={String(i + 1).padStart(2, "0")} titulo={pt.titulo} texto={pt.texto} />
           ))}
         </ol>
-        <p className="mt-10 max-w-2xl text-sm text-text-muted">{copy.nota}</p>
-      </Container>
-    </section>
-  );
-}
-
-// 7. Quién hay detrás: una línea y el enlace a /quienes-somos
-function Quien({ copy }: { copy: Portada["quien"] }) {
-  return (
-    <section className="border-y border-border bg-bg-soft py-10">
-      <Container>
-        <p className="mx-auto max-w-3xl text-center text-text">
-          {copy.texto}{" "}
-          <Link href="/quienes-somos" className="font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
-            {copy.enlace}
-          </Link>
-        </p>
+        <p className="mt-5 max-w-2xl text-sm text-text-muted lg:mt-10">{copy.nota}</p>
       </Container>
     </section>
   );

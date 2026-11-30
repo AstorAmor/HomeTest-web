@@ -77,7 +77,7 @@ export function Privacidad({ copy }: { copy: Inicio["datos"] }) {
   );
 }
 
-export function Preguntas({ copy }: { copy: Inicio["preguntas"] }) {
+export function Preguntas({ copy, cerradas = false }: { copy: Inicio["preguntas"]; cerradas?: boolean }) {
   return (
     <section id="preguntas" className="scroll-mt-20 bg-bg py-20 sm:py-28">
       <Container>
@@ -91,7 +91,7 @@ export function Preguntas({ copy }: { copy: Inicio["preguntas"] }) {
               </a>
             </p>
           </Reveal>
-          <FaqAccordion preguntas={copy.lista} />
+          <FaqAccordion preguntas={copy.lista} cerradas={cerradas} />
         </div>
       </Container>
     </section>

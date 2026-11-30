@@ -74,7 +74,7 @@ export function PanelVisor({ v }: { v: Portada["recorrido"]["visor"] }) {
       </div>
       {/* Resonancia real de una rodilla, con licencia abierta (Wikimedia Commons, CC BY-SA 3.0: hay que
           citar al autor, de ahí el crédito de abajo). Recorre sus 20 cortes; sin herramientas de medida. */}
-      <div className="relative aspect-[4/3] bg-black">
+      <div className="relative aspect-[16/11] bg-black sm:aspect-[4/3]">
         <CortesVisor hoja={v.cortes} poster={v.imagen} alt={v.imagen_alt} etiqueta={v.corte} />
         {v.credito && (
         <a
@@ -87,7 +87,7 @@ export function PanelVisor({ v }: { v: Portada["recorrido"]["visor"] }) {
         </a>
         )}
       </div>
-      <div className="flex items-center gap-2 whitespace-nowrap border-t border-white/10 px-3 py-3 text-[11px] text-white/70 sm:px-4 sm:text-xs">
+      <div className="flex items-center gap-2 whitespace-nowrap border-t border-white/10 px-3 py-3 text-xs text-white/70 sm:px-4">
         <span className="rounded-full border border-white/15 px-2.5 py-1 sm:px-3">‹ ›</span>
         <span className="rounded-full border border-white/15 px-2.5 py-1 sm:px-3">{v.brillo}</span>
         <span className="ml-auto rounded-full border border-[#83D6B4]/50 px-2.5 py-1 text-[#83D6B4] sm:px-3">{v.compartir}</span>

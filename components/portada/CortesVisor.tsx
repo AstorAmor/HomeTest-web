@@ -52,7 +52,7 @@ export default function CortesVisor({ hoja, poster, alt, etiqueta }: { hoja: str
           }}
         />
       )}
-      <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[11px] tabular-nums text-white/85">
+      <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-xs tabular-nums text-white/85">
         {etiqueta} {(animado ? corte : 9) + 1} / {CORTES}
       </span>
       {/* La barra de cortes, a la derecha: marca por dónde va */}

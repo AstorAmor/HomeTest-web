@@ -7,8 +7,9 @@ import { FaqItem } from "@/lib/content";
 // Todas las respuestas van en el HTML (las cerradas, ocultas con `hidden`) para que Google y los
 // asistentes de IA las lean; antes solo existía la abierta. Admiten [enlaces](/ruta) y **negrita**.
 
-export default function FaqAccordion({ preguntas }: { preguntas: FaqItem[] }) {
-  const [openId, setOpenId] = useState<string | null>(preguntas[0]?.id ?? null);
+// Con `cerradas`, ninguna sale abierta al cargar (portada 2027, bloque M7 del 30/11).
+export default function FaqAccordion({ preguntas, cerradas = false }: { preguntas: FaqItem[]; cerradas?: boolean }) {
+  const [openId, setOpenId] = useState<string | null>(cerradas ? null : (preguntas[0]?.id ?? null));
 
   return (
     <div className="divide-y divide-border rounded-2xl border border-border bg-surface">
