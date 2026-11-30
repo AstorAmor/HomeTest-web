@@ -97,12 +97,12 @@ export default function FormularioEspera({ copy, lang, origen = "portada" }: { c
 
       {ESTRATEGIA_2027 && (
         <fieldset className="mt-4 text-center">
-          <legend className="mx-auto text-xs text-on-accent/70">{te.tipo_titulo}</legend>
+          <legend className="mx-auto text-sm text-on-accent/70">{te.tipo_titulo}</legend>
           <div className="mt-2 flex flex-wrap justify-center gap-2">
             {te.tipos.map((o, i) => (
               <label key={o.id} className="cursor-pointer">
                 <input type="radio" name="tipo" value={o.id} defaultChecked={i === 0} className="peer sr-only" />
-                <span className="inline-flex rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-on-accent/80 transition-colors peer-checked:border-gold peer-checked:text-gold peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-gold">
+                <span className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm text-on-accent/80 transition-colors peer-checked:border-gold peer-checked:text-gold peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-gold">
                   {o.texto}
                 </span>
               </label>
@@ -115,7 +115,7 @@ export default function FormularioEspera({ copy, lang, origen = "portada" }: { c
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
 
       {NEWSLETTER && !apuntado && (
-        <label className="mx-auto mt-4 flex max-w-md items-start gap-3 text-left text-xs leading-relaxed text-on-accent/75">
+        <label className="mx-auto mt-4 flex max-w-md items-start gap-3 text-left text-sm leading-relaxed text-on-accent/75">
           <input type="checkbox" name="newsletter" value="si" className="mt-0.5 h-4 w-4 shrink-0 accent-[#C9A366]" />
           <span>{tn.lista_casilla}</span>
         </label>
@@ -126,7 +126,7 @@ export default function FormularioEspera({ copy, lang, origen = "portada" }: { c
       </p>
       <p className="text-center text-xs text-on-accent/55">
         {copy.nota}{" "}
-        <Link href={localePath(lang, "/privacy")} className="underline decoration-on-accent/30 underline-offset-2 transition-colors hover:text-on-accent/80">
+        <Link href={localePath(lang, "/privacy")} className="py-4 underline decoration-on-accent/30 underline-offset-2 transition-colors hover:text-on-accent/80">
           {copy.privacidad}
         </Link>
       </p>

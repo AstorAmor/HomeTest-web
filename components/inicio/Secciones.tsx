@@ -86,7 +86,7 @@ export function Preguntas({ copy, cerradas = false }: { copy: Inicio["preguntas"
             <h2 className="font-display text-4xl font-normal tracking-tight text-text sm:text-5xl">{copy.titulo}</h2>
             <p className="mt-5 text-text-muted">
               {copy.subtitulo}{" "}
-              <a href={`mailto:${copy.email}`} className="font-medium text-accent-light underline decoration-accent-light/30 underline-offset-4 hover:text-accent">
+              <a href={`mailto:${copy.email}`} className="py-3 font-medium text-accent-light underline decoration-accent-light/30 underline-offset-4 hover:text-accent">
                 {copy.email}
               </a>
             </p>

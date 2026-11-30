@@ -65,6 +65,10 @@ export default function RootLayout({
   return (
     <html lang={lang} className={`${fontSans.variable} ${fontDisplay.variable} ${fontLogo.variable}`}>
       <body className="min-h-screen bg-bg font-sans text-text antialiased">
+        {/* Sin JavaScript no hay quien encienda la aparición de las secciones (Reveal): se ven desde el principio */}
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <JsonLd data={organizationJsonLd(lang)} />
         {PRELAUNCH ? (
           // Pre-lanzamiento (lib/launch.ts): la portada ocupa toda la pantalla; las páginas legales

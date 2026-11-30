@@ -280,7 +280,7 @@ function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
   return (
     <p className="text-[15px] text-on-accent/75">
       {copy.texto}{" "}
-      <Link href={localePath(lang, "/conoce-tus-raices")} className="font-semibold text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
+      <Link href={localePath(lang, "/conoce-tus-raices")} className="py-3.5 font-semibold text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
         {copy.enlace} →
       </Link>
     </p>
