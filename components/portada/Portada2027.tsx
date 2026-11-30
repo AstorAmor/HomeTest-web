@@ -62,7 +62,7 @@ function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
       <Container>
         <div className="grid items-center gap-10 pb-8 pt-24 sm:pb-10 sm:pt-40 lg:grid-cols-[1.2fr_1fr] lg:pb-16">
           <div className="max-w-2xl">
-            <p className="aparece-arriba inline-flex rounded-full border border-accent/15 bg-white/50 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-accent-light backdrop-blur sm:px-4 sm:text-xs sm:tracking-[0.16em]">
+            <p className="aparece-arriba inline-flex rounded-full border border-accent/15 bg-white/50 whitespace-nowrap px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-accent-light backdrop-blur sm:px-4 sm:tracking-[0.16em]">
               {copy.eyebrow}
             </p>
             <h1 className="aparece-arriba mt-6 font-display text-[2.6rem] font-normal leading-[1.02] tracking-tight text-accent [animation-delay:120ms] sm:text-7xl lg:text-[4.6rem] xl:text-[5rem]">
