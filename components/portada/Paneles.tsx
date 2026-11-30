@@ -62,7 +62,8 @@ export function PanelHistorial({ copy }: { copy: Portada["hero"]["panel"] }) {
   );
 }
 
-// Visor de imágenes médicas: una resonancia real de rodilla con licencia abierta y la marca Kuova. Solo
+// Visor de imágenes médicas: una resonancia real de rodilla (desde el 30/11, la del fundador, cedida por
+// él: solo los píxeles, sin ningún dato del estudio; por eso ya no lleva crédito) y la marca Kuova. Solo
 // enseña lo que el visor hace para el paciente: ver, pasar cortes, brillo y contraste y compartir.
 // Ninguna herramienta de medida.
 export function PanelVisor({ v }: { v: Portada["recorrido"]["visor"] }) {
@@ -75,6 +76,7 @@ export function PanelVisor({ v }: { v: Portada["recorrido"]["visor"] }) {
           citar al autor, de ahí el crédito de abajo). Recorre sus 20 cortes; sin herramientas de medida. */}
       <div className="relative aspect-[4/3] bg-black">
         <CortesVisor hoja={v.cortes} poster={v.imagen} alt={v.imagen_alt} etiqueta={v.corte} />
+        {v.credito && (
         <a
           href={v.credito_url}
           target="_blank"
@@ -83,6 +85,7 @@ export function PanelVisor({ v }: { v: Portada["recorrido"]["visor"] }) {
         >
           {v.credito}
         </a>
+        )}
       </div>
       <div className="flex items-center gap-2 whitespace-nowrap border-t border-white/10 px-3 py-3 text-[11px] text-white/70 sm:px-4 sm:text-xs">
         <span className="rounded-full border border-white/15 px-2.5 py-1 sm:px-3">‹ ›</span>

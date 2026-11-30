@@ -100,26 +100,30 @@
     }
   },
   "problema": {
-    "titulo": "Tu reloj te mide cada día",
-    "destacado": "Tu sangre, casi nunca",
+    "titulo": "Tus datos de salud ya existen",
+    "destacado": "Pero están repartidos",
     "col_hoy": "Hoy",
     "col_kuova": "Con Kuova",
     "filas": [
       {
-        "hoy": "Sueño, HRV y pasos cada día, sin una analítica al lado",
-        "kuova": "Una analítica completa como punto de partida, y tu reloj como contexto"
+        "hoy": "El PDF de la analítica, perdido en el correo",
+        "kuova": "Cada analítica en tu historial, junto a las anteriores"
       },
       {
-        "hoy": "Una analítica de vez en cuando, con lo básico",
-        "kuova": "Un panel amplio, cada valor con su rango y tu histórico"
+        "hoy": "La resonancia, en un CD que tu portátil ya no lee",
+        "kuova": "Tus imágenes médicas, en el móvil y en el navegador"
       },
       {
-        "hoy": "Resultados, informes y resonancias, cada uno en un sitio",
-        "kuova": "Todo en tu historial, en el móvil y en el navegador"
+        "hoy": "Los informes, en webs que ya ni recuerdas",
+        "kuova": "Tus informes, junto a tus analíticas e imágenes"
+      },
+      {
+        "hoy": "Vacunas, orina, heces o hidratación, sin apuntar en ningún sitio",
+        "kuova": "Todo registrado en tu historial, con su fecha"
       },
       {
         "hoy": "Diez minutos de consulta para volver a contar tu historia",
-        "kuova": "Tus profesionales parten de tus datos. Compartes solo lo que eliges."
+        "kuova": "Llegas con tu historial y tu evolución a la vista. Compartes solo lo que eliges."
       }
     ]
   },
@@ -134,11 +138,11 @@
         "id": "mide",
         "etiqueta": "Mide",
         "titulo": "Conoce tu punto de partida",
-        "texto": "Hazte una analítica de sangre completa en un centro de extracción. Añade lo que mide tu reloj: sueño, pulso y actividad. Todo queda registrado en una sola app.",
+        "texto": "Hazte una analítica de sangre completa en un centro de extracción. Tus resultados entran solos en tu app, cada uno frente al rango del laboratorio y a tu propio histórico.",
         "puntos": [
           "Corazón, metabolismo, hierro, tiroides, hormonas y vitaminas",
           "Extracción en un centro; resultados directos a tu app",
-          "Sueño, pulso y actividad desde tu reloj"
+          "Cada marcador, con su histórico"
         ],
         "imagen": "/images/portada/mide-pulsera.webp",
         "imagen_alt": "Brazo de una persona que camina por un sendero al amanecer, con una pulsera de actividad verde en la muñeca",
@@ -196,6 +200,70 @@
               }
             ]
           },
+          "historico": {
+            "titulo": "Vitamina D",
+            "subtitulo": "Tu histórico, analítica a analítica",
+            "unidad": "ng/mL",
+            "min": 30,
+            "puntos": [
+              {
+                "fecha": "Sep 24",
+                "valor": "19,8",
+                "n": 19.8
+              },
+              {
+                "fecha": "Mar 25",
+                "valor": "22,4",
+                "n": 22.4
+              },
+              {
+                "fecha": "Sep 25",
+                "valor": "27,1",
+                "n": 27.1
+              },
+              {
+                "fecha": "Mar 26",
+                "valor": "24,6",
+                "n": 24.6
+              }
+            ],
+            "nota": "La banda es el rango de referencia de tu laboratorio (desde 30 ng/mL)."
+          }
+        }
+      },
+      {
+        "id": "registra",
+        "etiqueta": "Registra",
+        "titulo": "Tu día a día, registrado",
+        "texto": "Lo que mide tu reloj llega solo: sueño, pulso y actividad. Tú añades el resto: un check-in de unos segundos y tus informes e imágenes médicas, con una foto o un PDF.",
+        "puntos": [
+          "Sueño, pulso y actividad desde tu reloj",
+          "Energía y ánimo, de 0 a 10",
+          "Radiografías, resonancias e informes, en un mismo sitio"
+        ],
+        "imagen": "/images/inicio/registro.jpg",
+        "imagen_alt": "Atleta sudada recuperando el aliento en una pista de atletismo al atardecer",
+        "encuadre": "70% 30%",
+        "escena": {
+          "tipo": "registro",
+          "lado": "centro",
+          "titulo": "Check-in de hoy",
+          "hora": "21:10",
+          "energia": "Energía",
+          "animo": "Ánimo",
+          "digestion": "Digestión",
+          "digestion_valor": "Ligera",
+          "ciclo_fase": "Fase folicular",
+          "ciclo_valor": "Día 12 de 28",
+          "historial": "Tu historial",
+          "resonancia": "Resonancia de rodilla",
+          "resonancia_detalle": "29 imágenes",
+          "resonancia_imagen": "/images/portada/visor-rodilla.webp",
+          "informe": "Informe de traumatología",
+          "informe_detalle": "PDF · 2 páginas",
+          "col_solo": "Se registra solo",
+          "col_tu": "Lo añades tú",
+          "reloj": "Sincronizado · tu reloj",
           "sueno": {
             "titulo": "Sueño",
             "total": "7 h 24 min",
@@ -221,7 +289,16 @@
           "pasos": {
             "titulo": "Pasos",
             "valor": "8412",
-            "objetivo": "de 10 000"
+            "objetivo": "de 10 000",
+            "dias": [
+              "L",
+              "M",
+              "X",
+              "J",
+              "V",
+              "S",
+              "D"
+            ]
           },
           "corazon": {
             "titulo": "Corazón",
@@ -231,54 +308,17 @@
             "hrv": "HRV",
             "hrv_valor": "62 ms"
           },
-          "reloj": "Sincronizado · tu reloj"
-        }
-      },
-      {
-        "id": "registra",
-        "etiqueta": "Registra",
-        "titulo": "Lo que solo tú puedes aportar",
-        "texto": "Un check-in de unos segundos: energía, ánimo, digestión y ciclo. Y lo que ya tienes: analíticas anteriores, informes e imágenes médicas, con una foto o un PDF.",
-        "puntos": [
-          "Energía y ánimo, de 0 a 10",
-          "Tus analíticas anteriores, junto a la nueva",
-          "Radiografías, resonancias e informes, en un mismo sitio"
-        ],
-        "imagen": "/images/inicio/registro.jpg",
-        "imagen_alt": "Atleta sudada recuperando el aliento en una pista de atletismo al atardecer",
-        "encuadre": "70% 30%",
-        "escena": {
-          "tipo": "registro",
-          "lado": "izquierda",
-          "titulo": "Check-in de hoy",
-          "hora": "21:10",
-          "energia": "Energía",
-          "animo": "Ánimo",
-          "digestion": "Digestión",
-          "digestion_valor": "Ligera",
-          "ciclo_fase": "Fase folicular",
-          "ciclo_valor": "Día 12 de 28",
-          "historial": "Tu historial",
-          "analitica": "Analítica de 2025",
-          "analitica_detalle": "Subida por ti",
-          "en_rango": 21,
-          "fuera": 3,
-          "en_rango_texto": "en rango",
-          "fuera_texto": "fuera de rango",
-          "resonancia": "Resonancia de rodilla",
-          "resonancia_detalle": "147 imágenes",
-          "resonancia_imagen": "/images/portada/visor-rodilla.webp",
-          "informe": "Informe de traumatología",
-          "informe_detalle": "PDF · 2 páginas"
+          "vacuna": "Vacuna de la gripe",
+          "vacuna_detalle": "Octubre · apuntada por ti"
         }
       },
       {
         "id": "entiende",
         "etiqueta": "Entiende",
-        "titulo": "Cada resultado, en su contexto",
-        "texto": "Cada biomarcador, frente al rango de tu laboratorio y a tu propio histórico. Al lado, cómo has dormido, entrenado y comido en esas fechas.",
+        "titulo": "Tus datos, con su significado y su contexto",
+        "texto": "Cada biomarcador, frente al rango de tu laboratorio y a tu propio histórico, junto a cómo has dormido, entrenado y comido. Y un profesional que te lo explica en una videoconsulta.",
         "puntos": [
-          "Qué mide cada biomarcador, con palabras claras",
+          "Cada valor explicado, con el apoyo de un profesional",
           "Qué ha cambiado desde tu última analítica",
           "Analítica, reloj y check-in en una misma línea"
         ],
@@ -314,13 +354,20 @@
             }
           ],
           "rango": "Rango de tu laboratorio",
-          "frase": "Ferritina, sueño profundo y energía, en los mismos meses."
+          "frase": "Ferritina, sueño profundo y energía, en los mismos meses.",
+          "consulta": {
+            "profesional": "Dra. Vidal",
+            "tipo": "Videoconsulta",
+            "foto": "/images/portal/videollamada-profesional.webp",
+            "explicacion_titulo": "Vitamina D",
+            "explicacion": "Qué mide, por qué puede estar por debajo del rango y qué revisar en tu próxima analítica."
+          }
         }
       },
       {
         "id": "actua",
         "etiqueta": "Actúa",
-        "titulo": "Con tus profesionales, y vuelve a medir",
+        "titulo": "Un plan personalizado, y vuelve a medir",
         "texto": "Tu nutricionista y tu preparador físico preparan tu dieta y tu entrenamiento con lo que les compartes. Meses después repites la analítica y ves qué ha cambiado.",
         "puntos": [
           "Menú semanal, con fotos y macros",
@@ -403,9 +450,9 @@
       "enlace": "Cómo se guardan tus imágenes",
       "imagen": "/images/portada/visor-rodilla.webp",
       "cortes": "/images/portada/visor-rodilla-cortes.webp",
-      "imagen_alt": "Resonancia de rodilla de ejemplo, recorriendo sus cortes sagitales",
-      "credito": "Imágenes: Nevit Dilmen · CC BY-SA 3.0",
-      "credito_url": "https://commons.wikimedia.org/wiki/File:Knee_MRI,_T1T2PD_01.jpg",
+      "imagen_alt": "Resonancia de rodilla, recorriendo sus cortes sagitales",
+      "credito": "",
+      "credito_url": "",
       "corte": "Corte",
       "brillo": "Brillo y contraste",
       "compartir": "Compartir"
@@ -446,7 +493,7 @@
     "eyebrow": "Tu analítica Kuova",
     "titulo": "La salud que no se ve",
     "destacado": "se lee en la sangre",
-    "texto": "Pides tu analítica en la app y te haces la extracción en un centro. Tus resultados entran solos en tu historial, cada uno frente al rango del laboratorio, con tu edad KUOVA. Al repetirla, ves qué ha cambiado.",
+    "texto": "Un seguimiento exhaustivo, en laboratorios especializados. Un panel de marcadores diseñado para darte una visión completa de tu salud, y otros paneles que puedes añadir según tus objetivos. Tus resultados entran solos en tu historial, con tu edad KUOVA. Una analítica de seguimiento te dice qué ha cambiado.",
     "panel_titulo": "Tu edad KUOVA",
     "panel_ejemplo": "Ejemplo",
     "panel_real": "Edad cronológica · 38",
@@ -454,7 +501,35 @@
     "enlace": "Cómo se calcula la edad biológica",
     "edad_real": 38,
     "edad_kuova": 34.2,
-    "cta": "Únete a la lista de espera"
+    "cta": "Únete a la lista de espera",
+    "areas_titulo": "Qué mira tu analítica",
+    "areas_nota": "Áreas y marcadores de ejemplo. El panel definitivo se publicará con el lanzamiento.",
+    "areas": [
+      {
+        "nombre": "Corazón",
+        "marcadores": "Colesterol LDL y HDL · Triglicéridos"
+      },
+      {
+        "nombre": "Metabolismo",
+        "marcadores": "Glucosa · HbA1c"
+      },
+      {
+        "nombre": "Hígado y riñón",
+        "marcadores": "GPT · GGT · Creatinina"
+      },
+      {
+        "nombre": "Hierro y sangre",
+        "marcadores": "Ferritina · Hemograma"
+      },
+      {
+        "nombre": "Tiroides y hormonas",
+        "marcadores": "TSH · T3 libre"
+      },
+      {
+        "nombre": "Vitaminas e inflamación",
+        "marcadores": "Vitamina D · PCR ultrasensible"
+      }
+    ]
   },
   "franja_pro": {
     "texto": "Un único punto de acceso para entender a tus pacientes y darles la mejor atención.",

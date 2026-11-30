@@ -10,11 +10,13 @@ export interface DatosConjunto {
   carriles: { nombre: string; fuente: string; valor: string }[];
   rango: string;
   frase: string;
+  consulta: { profesional: string; tipo: string; foto: string; explicacion_titulo: string; explicacion: string };
 }
 
 // Paso «Entiende» de la portada 2027 (29/11): los datos vistos en conjunto. Tres carriles sobre los mismos
 // meses (un marcador de las analíticas, el sueño profundo del reloj y la energía del check-in) y una frase
-// de coincidencia, nunca de causa: Kuova enseña qué cambia a la vez; qué implica lo dice tu profesional.
+// de coincidencia, nunca de causa: Kuova enseña qué cambia a la vez; qué implica lo dice tu profesional,
+// que aparece debajo, en videoconsulta, explicando un valor (Astor, 30/11).
 const FASES_ESCENA = [250, 150, 500, 500, 600, 1] as const;
 
 const W = 220;
@@ -36,7 +38,8 @@ export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto
   const { fase } = useFases(activa, FASES_ESCENA, false);
 
   return (
-    <div className="vidrio w-[86%] p-[1.2em] sm:w-[64%]">
+    <div className="flex w-[88%] flex-col gap-[0.5em] sm:w-[64%] sm:text-[0.9em]">
+    <div className="vidrio p-[1.1em]">
       <div className="flex items-baseline justify-between gap-[0.8em]">
         <p className="text-[1.1em] font-medium">{datos.titulo}</p>
         <p className="text-[0.68em] text-text-muted">
@@ -92,6 +95,24 @@ export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto
           {datos.rango}
         </p>
         <p className="mt-[0.5em] text-[0.88em] font-medium leading-snug">{datos.frase}</p>
+      </div>
+    </div>
+
+      {/* Un profesional te lo explica: la videoconsulta y el valor del que habláis */}
+      <div className="vidrio entra ml-[10%] flex items-center gap-[0.8em] p-[0.8em]" data-on={fase >= 5}>
+        <span className="relative h-[4.6em] w-[6em] shrink-0 overflow-hidden rounded-[0.6em] ring-1 ring-text/15">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={datos.consulta.foto} alt="" loading="lazy" className="h-full w-full object-cover" />
+          <span className="absolute bottom-[0.25em] left-[0.25em] flex items-center gap-[0.3em] rounded-full bg-black/55 px-[0.45em] py-[0.1em] text-[0.5em]">
+            <span className="latido h-[0.55em] w-[0.55em] rounded-full bg-accent" style={{ animationPlayState: activa ? "running" : "paused" }} />
+            {datos.consulta.tipo}
+          </span>
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[0.86em] font-medium">{datos.consulta.profesional}</span>
+          <span className="mt-[0.2em] block text-[0.62em] font-semibold uppercase tracking-[0.08em] text-gold">{datos.consulta.explicacion_titulo}</span>
+          <span className="block text-[0.72em] leading-snug text-text-muted">{datos.consulta.explicacion}</span>
+        </span>
       </div>
     </div>
   );

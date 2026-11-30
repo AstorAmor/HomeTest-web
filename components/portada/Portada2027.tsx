@@ -9,6 +9,7 @@ import Escenario from "../inicio/Escenario";
 import Orbita from "./Orbita";
 import { PanelVisor } from "./Paneles";
 import MedallonEdad from "./MedallonEdad";
+import AreasAnalitica from "./AreasAnalitica";
 import type { Portada } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 
@@ -29,9 +30,10 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
   return (
     <>
       <Hero copy={copy.hero} />
+      {/* La analítica va lo primero tras la promesa (Astor, 30/11: «el valor son las analíticas») */}
+      <MasLejos copy={copy.mas_lejos} lang={lang} />
       <Problema copy={copy.problema} orbita={copy.hero.orbita} />
       <Recorrido copy={copy.recorrido} />
-      <MasLejos copy={copy.mas_lejos} lang={lang} />
       <Visor copy={copy.recorrido.visor} />
       <Profesionales copy={copy.profesionales} />
       <FranjaPro copy={copy.franja_pro} />
@@ -289,6 +291,10 @@ function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
           <Reveal delay={100} className="flex justify-center lg:justify-end">
             <MedallonEdad m={copy} lang={lang} />
           </Reveal>
+        </div>
+        <div className="mt-10 sm:mt-14">
+          <p className={`${etiqueta} mb-4 text-accent-light`}>{copy.areas_titulo}</p>
+          <AreasAnalitica areas={copy.areas} nota={copy.areas_nota} />
         </div>
       </Container>
     </section>
