@@ -277,9 +277,14 @@ function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
               {copy.titulo} <span className="block text-accent-light">{copy.destacado}</span>
             </h2>
             <p className="mt-5 max-w-xl text-lg text-text-muted">{copy.texto}</p>
-            <Link href="/edad-biologica" className="mt-6 inline-flex text-sm font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
-              {copy.enlace} →
-            </Link>
+            <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <a href="#lista-de-espera" className={`${boton} bg-accent text-on-accent hover:bg-accent-hover`}>
+                {copy.cta}
+              </a>
+              <Link href="/edad-biologica" className="inline-flex text-sm font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                {copy.enlace} →
+              </Link>
+            </div>
           </Reveal>
           <Reveal delay={100} className="flex justify-center lg:justify-end">
             <MedallonEdad m={copy} lang={lang} />

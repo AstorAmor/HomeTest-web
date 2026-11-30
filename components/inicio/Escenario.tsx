@@ -11,7 +11,7 @@ import EscenaAnalitica, { type DatosAnalitica } from "./escenas/EscenaAnalitica"
 import EscenaEntiende, { type DatosEntiende } from "./escenas/EscenaEntiende";
 import EscenaPlan, { type DatosPlan } from "./escenas/EscenaPlan";
 import EscenaTendencia, { type DatosTendencia } from "./escenas/EscenaTendencia";
-import EscenaSueno, { type DatosSueno } from "../portada/escenas/EscenaSueno";
+import EscenaMide, { type DatosMide } from "../portada/escenas/EscenaMide";
 import EscenaRegistro, { type DatosRegistro } from "../portada/escenas/EscenaRegistro";
 import EscenaValores, { type DatosValores } from "../portada/escenas/EscenaValores";
 import EscenaConjunto, { type DatosConjunto } from "../portada/escenas/EscenaConjunto";
@@ -120,8 +120,8 @@ function EscenaSegunTipo({ escena, activa }: { escena: Escena | EscenaLibre; act
       return <EscenaPlan datos={datos as DatosPlan} activa={activa} />;
     case "tendencia":
       return <EscenaTendencia datos={datos as DatosTendencia} activa={activa} />;
-    case "sueno":
-      return <EscenaSueno datos={datos as DatosSueno} activa={activa} />;
+    case "mide":
+      return <EscenaMide datos={datos as DatosMide} activa={activa} />;
     case "registro":
       return <EscenaRegistro datos={datos as DatosRegistro} activa={activa} />;
     case "valores":

@@ -6,10 +6,10 @@
     "description": "Know yourself better: understand your lab results and follow how you change, with your medical reports and images in one health record you share with your professionals."
   },
   "hero": {
-    "eyebrow": "Preventive health and longevity · Spain",
+    "eyebrow": "Comprehensive blood test · Health record",
     "titulo": "Know more",
     "titulo_2": "Live better",
-    "subtitulo": "Your whole health, in one place. So you can act on it, share it with the professionals you trust and see how it changes.",
+    "subtitulo": "Start with a comprehensive blood test, done in a lab. Your results, your watch and your reports, in one app you share with your professionals.",
     "cta": "Join the waitlist",
     "cta_2": "I'm a professional",
     "imagen": "/images/inicio/portada-carrusel.jpg",
@@ -100,26 +100,26 @@
     }
   },
   "problema": {
-    "titulo": "Your health data already exists",
-    "destacado": "But it's scattered",
+    "titulo": "Your watch measures you every day",
+    "destacado": "Your blood, hardly ever",
     "col_hoy": "Today",
     "col_kuova": "With Kuova",
     "filas": [
       {
-        "hoy": "The lab results PDF, lost in your inbox",
-        "kuova": "Every lab test in your record, next to the previous ones"
+        "hoy": "Sleep, HRV and steps every day, with no blood test beside them",
+        "kuova": "A comprehensive blood test as your baseline, and your watch as context"
       },
       {
-        "hoy": "The MRI on a CD your laptop can no longer read",
-        "kuova": "Your medical images on your phone and in your browser"
+        "hoy": "A blood test now and then, with the basics",
+        "kuova": "A broad panel, each value with its range and your history"
       },
       {
-        "hoy": "The reports, on websites you no longer remember",
-        "kuova": "Your reports, next to your lab tests and images"
+        "hoy": "Results, reports and scans, each in a different place",
+        "kuova": "Everything in your record, on your phone and in your browser"
       },
       {
         "hoy": "Ten minutes with the doctor to tell your story all over again",
-        "kuova": "You arrive with your record and how you have changed in view. You share only what you choose."
+        "kuova": "Your professionals start from your data. You share only what you choose."
       }
     ]
   },
@@ -133,69 +133,115 @@
       {
         "id": "mide",
         "etiqueta": "Measure",
-        "titulo": "The signals your body sends",
-        "texto": "Connect your watch, ring or band. Your sleep, heart rate and activity come in on their own, with nothing to log.",
+        "titulo": "Know your baseline",
+        "texto": "Get a comprehensive blood test at a collection centre. Add what your watch measures: sleep, heart rate and activity. Everything is logged in one app.",
         "puntos": [
-          "Sleep by stage and steps with a goal",
-          "Heart rate variability (HRV) and resting heart rate",
-          "We only read what you authorise"
+          "Heart, metabolism, iron, thyroid, hormones and vitamins",
+          "Blood draw at a centre; results straight to your app",
+          "Sleep, heart rate and activity from your watch"
         ],
         "imagen": "/images/portada/mide-pulsera.webp",
         "imagen_alt": "The arm of a person walking along a path at dawn, with a green activity band on the wrist",
         "encuadre": "15% 50%",
         "escena": {
-          "tipo": "sueno",
+          "tipo": "mide",
           "lado": "derecha",
-          "estado": "Synced · your watch",
-          "titulo": "Sleep",
-          "total": "7 h 24 min",
-          "fases": [
-            {
-              "nombre": "Deep",
-              "duracion": "1 h 42 min"
-            },
-            {
-              "nombre": "REM",
-              "duracion": "1 h 36 min"
-            },
-            {
-              "nombre": "Light",
-              "duracion": "3 h 51 min"
-            },
-            {
-              "nombre": "Awake",
-              "duracion": "15 min"
-            }
-          ],
-          "pasos": "Steps",
-          "pasos_valor": "8,412",
-          "pasos_objetivo": "of 10,000",
-          "dias": [
-            "M",
-            "T",
-            "W",
-            "T",
-            "F",
-            "S",
-            "S"
-          ],
-          "pulso": "Heart rate",
-          "pulso_reposo": "Resting",
-          "pulso_valor": "54",
-          "pulso_unidad": "bpm",
-          "hrv": "HRV",
-          "hrv_valor": "62 ms",
-          "pulso_dia": "Last 24 h"
+          "analitica": {
+            "titulo": "Your blood test",
+            "detalle": "March · Example",
+            "en_rango": 21,
+            "fuera": 3,
+            "en_rango_texto": "in range",
+            "fuera_texto": "out of range",
+            "rango": "Your lab's reference range",
+            "marcadores": [
+              {
+                "nombre": "Glucose",
+                "valor": "89",
+                "unidad": "mg/dL",
+                "n": 89,
+                "min": 70,
+                "max": 99,
+                "escala": [
+                  55,
+                  115
+                ],
+                "estado": "In range"
+              },
+              {
+                "nombre": "Ferritin",
+                "valor": "52",
+                "unidad": "µg/L",
+                "n": 52,
+                "min": 15,
+                "max": 150,
+                "escala": [
+                  0,
+                  170
+                ],
+                "estado": "In range"
+              },
+              {
+                "nombre": "Vitamin D",
+                "valor": "24.6",
+                "unidad": "ng/mL",
+                "n": 24.6,
+                "min": 30,
+                "max": 100,
+                "escala": [
+                  0,
+                  110
+                ],
+                "estado": "Below range"
+              }
+            ]
+          },
+          "sueno": {
+            "titulo": "Sleep",
+            "total": "7 h 24 min",
+            "fases": [
+              {
+                "nombre": "Deep",
+                "minutos": 102
+              },
+              {
+                "nombre": "REM",
+                "minutos": 96
+              },
+              {
+                "nombre": "Light",
+                "minutos": 231
+              },
+              {
+                "nombre": "Awake",
+                "minutos": 15
+              }
+            ]
+          },
+          "pasos": {
+            "titulo": "Steps",
+            "valor": "8,412",
+            "objetivo": "of 10,000"
+          },
+          "corazon": {
+            "titulo": "Heart",
+            "reposo": "Resting heart rate",
+            "valor": "54",
+            "unidad": "bpm",
+            "hrv": "HRV",
+            "hrv_valor": "62 ms"
+          },
+          "reloj": "Synced · your watch"
         }
       },
       {
         "id": "registra",
         "etiqueta": "Log",
         "titulo": "What only you can add",
-        "texto": "A check-in that takes seconds: energy, mood, digestion and cycle. And your tests: take a photo or upload the PDF.",
+        "texto": "A check-in that takes seconds: energy, mood, digestion and cycle. And what you already have: earlier lab tests, reports and medical images, with a photo or a PDF.",
         "puntos": [
-          "Energy and mood, on a scale from 0 to 10",
-          "Every lab test, with its values in order",
+          "Energy and mood, from 0 to 10",
+          "Your earlier lab tests, next to the new one",
           "X-rays, MRIs and reports, in one place"
         ],
         "imagen": "/images/inicio/registro.jpg",
@@ -213,8 +259,8 @@
           "ciclo_fase": "Follicular phase",
           "ciclo_valor": "Day 12 of 28",
           "historial": "Your health record",
-          "analitica": "Lab test · March",
-          "analitica_detalle": "Lab",
+          "analitica": "2025 lab test",
+          "analitica_detalle": "Uploaded by you",
           "en_rango": 21,
           "fuera": 3,
           "en_rango_texto": "in range",
@@ -229,12 +275,12 @@
       {
         "id": "entiende",
         "etiqueta": "Understand",
-        "titulo": "Your data, seen together",
-        "texto": "Every value, with your history and your lab's range. And next to it, how you slept, trained and ate around those dates.",
+        "titulo": "Every result, in context",
+        "texto": "Every biomarker, against your lab's range and your own history. Next to it, how you slept, trained and ate around those dates.",
         "puntos": [
-          "What each marker measures, in plain words",
+          "What each biomarker measures, in plain words",
           "What has changed since your last lab test",
-          "Lab tests, watch and check-in on the same timeline"
+          "Lab test, watch and check-in on one timeline"
         ],
         "imagen": "/images/inicio/microscopio.jpg",
         "imagen_alt": "Microscope objectives against a dark green background",
@@ -274,12 +320,12 @@
       {
         "id": "actua",
         "etiqueta": "Act",
-        "titulo": "A plan that comes from your data",
-        "texto": "Your nutritionist and your trainer prepare your diet and your training with what you share with them. You follow them day by day.",
+        "titulo": "With your professionals, then test again",
+        "texto": "Your nutritionist and your trainer prepare your diet and your training with what you share with them. Months later you repeat the blood test and see what has changed.",
         "puntos": [
           "Weekly menu, with photos and macros",
           "Training, set by set",
-          "At your next lab test, you see what has changed"
+          "New blood test: each biomarker against the last one"
         ],
         "imagen": "/images/inicio/press-banca.jpg",
         "imagen_alt": "Man doing a dumbbell bench press in a gym",
@@ -397,17 +443,18 @@
     ]
   },
   "mas_lejos": {
-    "eyebrow": "And if you want to go further",
+    "eyebrow": "Your Kuova blood test",
     "titulo": "The health you can't see",
     "destacado": "shows in your blood",
-    "texto": "Thorough follow-up, at specialised labs: your health deserves rigorous testing. You choose the markers that matter for your goals, your results go straight into your health record, with your KUOVA age, and your professionals build your plan with them. When you test again, you see what has changed.",
+    "texto": "You order your blood test in the app and have the blood draw at a centre. Your results go straight into your record, each against the lab's range, with your KUOVA age. When you repeat it, you see what has changed.",
     "panel_titulo": "Your KUOVA age",
     "panel_ejemplo": "Example",
     "panel_real": "Chronological age · 38",
     "panel_nota": "Estimate from values in your blood test. Not a diagnosis.",
     "enlace": "How biological age is calculated",
     "edad_real": 38,
-    "edad_kuova": 34.2
+    "edad_kuova": 34.2,
+    "cta": "Join the waitlist"
   },
   "franja_pro": {
     "texto": "One point of access to understand your patients and give them the best care.",
@@ -485,7 +532,7 @@
   },
   "lista": {
     "titulo": "Know more. Live better",
-    "texto": "Leave your email and we'll let you know as soon as you can start keeping your health record.",
+    "texto": "Leave your email and we will let you know as soon as you can order your blood test and start your record.",
     "placeholder": "Your email",
     "boton": "Count me in",
     "enviando": "Sending…",

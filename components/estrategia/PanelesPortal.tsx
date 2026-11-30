@@ -152,8 +152,8 @@ export function PanelDieta() {
   );
 }
 
-// Cabecera de /profesionales (29/11): lo que un paciente de ejemplo comparte con su profesional. Cinco
-// datos a la vista y uno en gris, «no compartido»: enseña los datos y, a la vez, que decide el paciente.
+// Cabecera de /profesionales (29/11; con la evolución desde el 30/11, porque el profesional ve cómo cambia
+// cada dato): lo que un paciente de ejemplo comparte con su profesional. Cinco datos a la vista y uno en gris, «no compartido»: enseña los datos y, a la vez, que decide el paciente.
 const ICONO_FICHA: Record<string, JSX.Element> = {
   analitica: <path d="M12 3.5c3 3.6 5 6.6 5 9.2a5 5 0 0 1-10 0c0-2.6 2-5.6 5-9.2Z" />,
   sueno: <path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5Z" />,
@@ -173,6 +173,41 @@ function IconoFicha({ tipo, apagado }: { tipo: string; apagado?: boolean }) {
   );
 }
 
+// La evolución de cada dato, en pequeño: puntos unidos (analíticas, pocas medidas), línea (lo que se mide
+// cada día) o barras (por semana). Sin serie (una imagen), la marca de «compartido».
+function Evolucion({ serie, forma }: { serie?: number[]; forma?: string }) {
+  if (!serie || serie.length < 2) {
+    return (
+      <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+      </svg>
+    );
+  }
+  const W = 72;
+  const H = 28;
+  const max = Math.max(...serie);
+  const min = forma === "barras" ? 0 : Math.min(...serie);
+  const y = (v: number) => H - 3 - ((v - min) / (max - min || 1)) * (H - 6);
+  const x = (i: number) => 3 + (i / (serie.length - 1)) * (W - 6);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-7 w-[72px] shrink-0 text-accent" aria-hidden>
+      {forma === "barras" ? (
+        serie.map((v, i) => {
+          const ancho = (W - 6) / serie.length - 3;
+          return <rect key={i} x={3 + i * ((W - 6) / serie.length)} y={y(v)} width={ancho} height={H - 3 - y(v)} rx="1.5" fill="currentColor" opacity={i === serie.length - 1 ? 1 : 0.45} />;
+        })
+      ) : (
+        <>
+          <path d={serie.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ")} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={forma === "puntos" ? "1 4" : undefined} />
+          {(forma === "puntos" ? serie.map((_, i) => i) : [serie.length - 1]).map((i) => (
+            <circle key={i} cx={x(i)} cy={y(serie[i])} r="2.4" fill="currentColor" />
+          ))}
+        </>
+      )}
+    </svg>
+  );
+}
+
 export function FichaPaciente() {
   const f = c.ficha;
   return (
@@ -186,7 +221,10 @@ export function FichaPaciente() {
               <span className="block text-xs text-text-muted">{f.comparte}</span>
             </span>
           </p>
-          <span className="text-[11px] uppercase tracking-[0.1em] text-text-muted">{f.nota}</span>
+          <span className="text-right text-[11px] text-text-muted">
+            <span className="block uppercase tracking-[0.1em]">{f.nota}</span>
+            <span className="block">{f.periodo}</span>
+          </span>
         </div>
         <ul className="mt-4 divide-y divide-text/10">
           {f.filas.map((fila) => (
@@ -196,9 +234,7 @@ export function FichaPaciente() {
                 <span className="block truncate font-medium">{fila.titulo}</span>
                 <span className="block truncate text-xs text-text-muted">{fila.detalle}</span>
               </span>
-              <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M4.5 10.5l3.500 3.500 7.500-8" />
-              </svg>
+              <Evolucion serie={"serie" in fila ? fila.serie : undefined} forma={"forma" in fila ? fila.forma : undefined} />
             </li>
           ))}
           <li className="flex items-center gap-3 py-2.5 opacity-60">

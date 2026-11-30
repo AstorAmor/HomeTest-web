@@ -14,35 +14,74 @@
     "filas": [
       {
         "tipo": "analitica",
-        "titulo": "Analítica · marzo",
-        "detalle": "21 en rango · 3 fuera"
+        "titulo": "Ferritina",
+        "detalle": "18 → 31 → 52 µg/L · 3 analíticas",
+        "serie": [
+          18,
+          31,
+          52
+        ],
+        "forma": "puntos"
       },
       {
         "tipo": "sueno",
-        "titulo": "Sueño",
-        "detalle": "7 h 12 min de media"
+        "titulo": "Sueño profundo",
+        "detalle": "De 1 h 05 min a 1 h 42 min",
+        "serie": [
+          65,
+          62,
+          70,
+          74,
+          72,
+          81,
+          86,
+          90,
+          88,
+          96,
+          102
+        ],
+        "forma": "linea"
       },
       {
         "tipo": "pasos",
         "titulo": "Pasos",
-        "detalle": "8412 al día"
+        "detalle": "8412 al día de media",
+        "serie": [
+          6.1,
+          6.8,
+          7.4,
+          7.1,
+          8,
+          8.4
+        ],
+        "forma": "barras"
       },
       {
         "tipo": "entreno",
         "titulo": "Entrenamientos",
-        "detalle": "3 de 4 esta semana"
+        "detalle": "3 de 4 sesiones esta semana",
+        "serie": [
+          2,
+          3,
+          3,
+          4,
+          3,
+          3
+        ],
+        "forma": "barras"
       },
       {
         "tipo": "imagen",
         "titulo": "Resonancia de rodilla",
-        "detalle": "147 imágenes"
+        "detalle": "147 imágenes · 12 de marzo"
       }
     ],
     "oculto": {
       "titulo": "Estado de ánimo",
       "detalle": "No compartido"
     },
-    "pie": "Tu paciente decide qué comparte contigo."
+    "pie": "Tu paciente decide qué comparte contigo. Tú ves cómo cambia con el tiempo.",
+    "periodo": "Últimos 6 meses"
   },
   "roles_titulo": "¿Con quién trabajas?",
   "roles": [
