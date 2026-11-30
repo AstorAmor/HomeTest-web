@@ -8,7 +8,8 @@ import SoloALaVista from "./SoloALaVista";
 // entrenamientos); lejos, lo que se mide cada día (sueño, pulso, pasos, calorías, ánimo, ciclo). Giran
 // todos juntos, como un bloque: al no moverse unos respecto de otros, no se pueden pisar (las píldoras
 // anchas de antes sí se pisaban). Cada disco gira a la vez en sentido contrario para quedar derecho.
-// En el móvil van solo los iconos y los nombres se leen en una línea fija debajo.
+// Desde el bloque M del 30/11 no sale en el móvil (Portada2027 la oculta por debajo de lg) y ya no lleva la
+// tira con los 16 nombres debajo.
 // Con «reducir movimiento» se queda quieta (app/globals.css, .orbita y .orbita-latido).
 
 // Desde el 30/11, dieciséis: se suman vacunas y orina (lo que guardas) e hidratación y digestión (lo que
@@ -171,10 +172,6 @@ export default function Orbita({ copy }: { copy: Portada["hero"]["orbita"] }) {
           })}
         </div>
       </div>
-      {/* En el móvil los discos van sin nombre: se leen aquí */}
-      <p aria-hidden className="mx-auto mt-5 max-w-xs text-center text-[13px] leading-relaxed text-text-muted sm:hidden">
-        {[...copy.dentro, ...copy.fuera].map((it) => it.texto).join(" · ")}
-      </p>
     </SoloALaVista>
   );
 }

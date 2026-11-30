@@ -90,39 +90,45 @@ function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
   );
 }
 
-// 2. El problema, como tabla de dos columnas: lo de hoy, en gris; lo de Kuova, en verde. Al lado (debajo
-// en el móvil), la órbita con todo lo que Kuova junta en un sitio: es la respuesta a «están repartidos».
+// 3. El problema: lo de hoy, en gris; lo de Kuova, en verde. Bloque M4 del 30/11: en el móvil cada fila es
+// una tarjeta («Hoy» arriba, «Con Kuova» debajo), con tres a la vista y el resto tras «Ver más»; en
+// pantallas anchas, las dos columnas de siempre con todas las filas y la órbita al lado. La órbita no sale
+// en el móvil: allí repetía con iconos lo que las tarjetas ya dicen y costaba media pantalla.
 function Problema({ copy, orbita }: { copy: Portada["problema"]; orbita: Portada["hero"]["orbita"] }) {
+  const fila = (f: Portada["problema"]["filas"][number]) => (
+    <li key={f.hoy} className="mb-3 rounded-2xl border border-border bg-surface p-4 lg:mb-0 lg:grid lg:grid-cols-2 lg:gap-4 lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-0 lg:py-5">
+      <p className="text-[15px] text-text-muted lg:text-lg">
+        <span className={`${etiqueta} mb-1 block lg:hidden`}>{copy.col_hoy}</span>
+        {f.hoy}
+      </p>
+      <p className="mt-3 text-[15px] font-medium text-accent lg:mt-0 lg:text-lg lg:text-text">
+        <span className={`${etiqueta} mb-1 block text-accent-light lg:hidden`}>{copy.col_kuova}</span>
+        {f.kuova}
+      </p>
+    </li>
+  );
   return (
-    <section className="bg-bg py-12 sm:py-24">
+    <section className="bg-bg py-10 sm:py-24">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
           <div>
             <Reveal>
-              <h2 className="max-w-3xl text-balance font-display text-4xl font-normal leading-[1.1] tracking-tight text-text sm:text-5xl">
-            {copy.titulo} <span className="block text-accent-light">{copy.destacado}</span>
-          </h2>
-        </Reveal>
-        <Reveal delay={100}>
-          <table className="mt-10 w-full border-collapse text-left">
-            <thead>
-              <tr className="border-b border-text/20">
-                <th scope="col" className={`${etiqueta} w-1/2 pb-3 pr-4 text-text-muted`}>{copy.col_hoy}</th>
-                <th scope="col" className={`${etiqueta} w-1/2 pb-3 text-accent-light`}>{copy.col_kuova}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {copy.filas.map((f) => (
-                <tr key={f.hoy} className="border-b border-border align-top">
-                  <td className="py-4 pr-4 text-[15px] text-text-muted sm:py-5 sm:text-lg">{f.hoy}</td>
-                  <td className="py-4 text-[15px] font-medium text-text sm:py-5 sm:text-lg">{f.kuova}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+              <h2 className={`max-w-3xl ${h2}`}>
+                {copy.titulo} <span className="block text-accent-light">{copy.destacado}</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={100}>
+              <div aria-hidden className="mt-10 hidden grid-cols-2 gap-4 border-b border-text/20 pb-3 lg:grid">
+                <p className={`${etiqueta} text-text-muted`}>{copy.col_hoy}</p>
+                <p className={`${etiqueta} text-accent-light`}>{copy.col_kuova}</p>
+              </div>
+              <ul className="mt-7 lg:mt-0">{copy.filas.slice(0, copy.a_la_vista).map(fila)}</ul>
+              <Plegable abrir={copy.ver_mas} cerrar={copy.ver_menos} className="flex flex-col-reverse items-center lg:block" claseBoton="text-accent">
+                <ul className="w-full">{copy.filas.slice(copy.a_la_vista).map(fila)}</ul>
+              </Plegable>
             </Reveal>
           </div>
-          <Reveal delay={200}>
+          <Reveal delay={200} className="hidden lg:block">
             <Orbita copy={orbita} />
           </Reveal>
         </div>

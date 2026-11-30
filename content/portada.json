@@ -123,11 +123,15 @@
     "filas": [
       {
         "hoy": "El PDF de la analítica, perdido en el correo",
-        "kuova": "Cada analítica en tu historial, junto a las anteriores"
+        "kuova": "Cada analítica, junto a las anteriores"
       },
       {
         "hoy": "La resonancia, en un CD que tu portátil ya no lee",
         "kuova": "Tus imágenes médicas, en el móvil y en el navegador"
+      },
+      {
+        "hoy": "Diez minutos de consulta para volver a contar tu historia",
+        "kuova": "Llegas con tu evolución a la vista y compartes solo lo que eliges"
       },
       {
         "hoy": "Los informes, en webs que ya ni recuerdas",
@@ -135,13 +139,12 @@
       },
       {
         "hoy": "Las vacunas, en una cartilla de papel que ya no encuentras",
-        "kuova": "Tus vacunas, en tu historial, cada una con su fecha"
-      },
-      {
-        "hoy": "Diez minutos de consulta para volver a contar tu historia",
-        "kuova": "Llegas con tu historial y tu evolución a la vista. Compartes solo lo que eliges."
+        "kuova": "Tus vacunas, cada una con su fecha"
       }
-    ]
+    ],
+    "a_la_vista": 3,
+    "ver_mas": "Ver más",
+    "ver_menos": "Ver menos"
   },
   "recorrido": {
     "eyebrow": "Cómo funciona",

@@ -123,11 +123,15 @@
     "filas": [
       {
         "hoy": "The lab results PDF, lost in your inbox",
-        "kuova": "Every lab test in your record, next to the previous ones"
+        "kuova": "Every lab test, next to the previous ones"
       },
       {
         "hoy": "The MRI on a CD your laptop can no longer read",
         "kuova": "Your medical images on your phone and in your browser"
+      },
+      {
+        "hoy": "Ten minutes with the doctor to tell your story all over again",
+        "kuova": "You arrive with how you have changed in view, and share only what you choose"
       },
       {
         "hoy": "The reports, on websites you no longer remember",
@@ -135,13 +139,12 @@
       },
       {
         "hoy": "Your vaccines, on a paper card you can no longer find",
-        "kuova": "Your vaccines in your record, each with its date"
-      },
-      {
-        "hoy": "Ten minutes with the doctor to tell your story all over again",
-        "kuova": "You arrive with your record and how you have changed in view. You share only what you choose."
+        "kuova": "Your vaccines, each with its date"
       }
-    ]
+    ],
+    "a_la_vista": 3,
+    "ver_mas": "See more",
+    "ver_menos": "See less"
   },
   "recorrido": {
     "eyebrow": "How it works",
