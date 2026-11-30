@@ -70,7 +70,7 @@ export default function PanelEjercicios() {
   return (
     <div ref={ref} className="h-full">
       <Tarjeta titulo={e.titulo} extra={e.extra}>
-        <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto]">
+        <div className="grid items-start gap-4 sm:grid-cols-[1fr_auto]">
           <ul className="space-y-1">
             {e.lista.map((x, i) => (
               <li key={x.nombre}>
@@ -97,13 +97,13 @@ export default function PanelEjercicios() {
               <Figura lado="front" encima={encima} />
               <Figura lado="back" encima={encima} />
             </div>
-            <div className="mt-2 space-y-0.5 text-[11.5px]" aria-live="polite">
-              <p className="flex items-center gap-2">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-[#E0533F]" />
+            <div className="mt-2 h-[6.4em] w-[13.5rem] space-y-0.5 text-[11.5px] sm:w-[15rem]" aria-live="polite">
+              <p className="flex items-start gap-2">
+                <span className="mt-[0.3em] h-2 w-2 shrink-0 rounded-full bg-[#E0533F]" />
                 <span className="text-text-muted">{e.principal}:</span> {ej.principal.map(nombre).join(", ")}
               </p>
-              <p className="flex items-center gap-2">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-[#8A6CF0]" />
+              <p className="flex items-start gap-2">
+                <span className="mt-[0.3em] h-2 w-2 shrink-0 rounded-full bg-[#8A6CF0]" />
                 <span className="text-text-muted">{e.secundario}:</span> {ej.secundario.map(nombre).join(", ")}
               </p>
             </div>
