@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
 import { atribucionDe, datosPeticion, rpc, rutaDe } from "@/lib/medicion-servidor";
-import { COMUNIDADES, INTERESES, PROFESIONES } from "@/lib/espera";
+import { INTERESES } from "@/lib/espera";
 
 // Lista de espera: guarda el email en Supabase (proyecto HomeTest00) llamando a la función
 // join_waitlist (migraciones en hometest-app/supabase/migrations/…_waitlist.sql y …_web_medicion.sql),
@@ -9,8 +9,10 @@ import { COMUNIDADES, INTERESES, PROFESIONES } from "@/lib/espera";
 // y su país. Con la clave publicable solo se puede apuntar un email: la tabla no se puede leer
 // desde fuera. Variables en Vercel: SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY.
 //
+// Paciente o profesional (Astor, 30/11: sin pedir la profesión): se guarda ya en la columna `source`
+// («web» o «web-profesional»), que existe desde la primera migración y no necesita nada nuevo.
 // Estrategia 2027 (lib/launch.ts): además guarda la página del formulario (origen), la respuesta a
-// «¿Qué te interesa?» y, en el formulario de /profesionales, nombre, profesión y comunidad. Eso necesita
+// «¿Qué te interesa?» y el tipo en columnas propias. Eso necesita
 // la migración supabase/pendiente/20261127120000_waitlist_interes_profesionales.sql (SIN APLICAR):
 // mientras no esté, la función nueva no existe y el alta se guarda con la de siempre, sin esos datos.
 // Con la migración, join_waitlist dice si el email es nuevo y solo entonces sale el correo de
@@ -19,7 +21,6 @@ const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const deLista = <T extends string>(lista: readonly T[], v: unknown): T | null =>
   typeof v === "string" && (lista as readonly string[]).includes(v) ? (v as T) : null;
-const texto = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
@@ -33,11 +34,12 @@ export async function POST(req: Request) {
   }
 
   const a = atribucionDe(body.a);
+  const profesional = body.tipo === "profesional" || body.interes === "profesional";
   const peticion = datosPeticion(req);
   const base = {
     p_email: email,
     p_lang: body.lang === "es" ? "es" : "en",
-    p_source: "web",
+    p_source: profesional ? "web-profesional" : "web",
     p_canal: a.canal,
     p_fuente: a.fuente,
     p_medio: a.medio,
@@ -55,16 +57,12 @@ export async function POST(req: Request) {
 
   let res: Response | null;
   let nuevo = false;
-  const profesional = ESTRATEGIA_2027 && body.tipo === "profesional";
   if (ESTRATEGIA_2027) {
     res = await rpc("join_waitlist", {
       ...base,
       p_origen: typeof body.origen === "string" && /^[a-z0-9-]{1,40}$/.test(body.origen) ? body.origen : null,
       p_interes: profesional ? "profesional" : deLista(INTERESES, body.interes),
       p_tipo: profesional ? "profesional" : "persona",
-      p_profesion: profesional ? deLista(PROFESIONES, body.profesion) : null,
-      p_nombre: profesional ? texto(body.nombre, 100) : null,
-      p_comunidad: profesional ? deLista(COMUNIDADES, body.comunidad) : null,
     });
     if (res?.ok) nuevo = (await res.json().catch(() => false)) === true;
     // Sin la migración nueva, PostgREST no encuentra la función con estos parámetros: la de siempre

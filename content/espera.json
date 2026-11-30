@@ -1,12 +1,6 @@
 {
-  "_como_editar": "Textos de la lista de espera de la estrategia 2027 (pregunta «¿Qué te interesa?», página de gracias y formulario dentro de fichas y guías). Solo con NEXT_PUBLIC_ESTRATEGIA_2027 encendido (content/README.md).",
+  "_como_editar": "Textos de la lista de espera de la estrategia 2027 (paciente o profesional, página de gracias y formulario dentro de fichas y guías). Solo con NEXT_PUBLIC_ESTRATEGIA_2027 encendido (content/README.md).",
   "es": {
-    "interes_titulo": "¿Qué te interesa? (opcional)",
-    "intereses": [
-      { "id": "informes", "texto": "Guardar mis informes" },
-      { "id": "analisis", "texto": "Hacerme análisis" },
-      { "id": "profesional", "texto": "Soy profesional" }
-    ],
     "gracias": {
       "titulo_seo": "Ya estás en la lista · Kuova Health",
       "titulo": "Ya estás en la lista.",
@@ -14,8 +8,18 @@
       "texto_sin_correo": "Te escribiremos en cuanto puedas empezar a guardar tu historial.",
       "siguiente": "Mientras tanto",
       "pasos": [
-        { "titulo": "Lee cómo interpretar tu análisis", "texto": "Qué significa cada valor y qué rangos usa cada laboratorio, con sus fuentes.", "href": "/interpretar-analisis-de-sangre", "boton": "Leer la guía" },
-        { "titulo": "Síguenos en Instagram", "texto": "Lo que vamos construyendo y lo que aprendemos por el camino.", "href": "https://www.instagram.com/kuovahealth/", "boton": "Ir a Instagram" }
+        {
+          "titulo": "Lee cómo interpretar tu análisis",
+          "texto": "Qué significa cada valor y qué rangos usa cada laboratorio, con sus fuentes.",
+          "href": "/interpretar-analisis-de-sangre",
+          "boton": "Leer la guía"
+        },
+        {
+          "titulo": "Síguenos en Instagram",
+          "texto": "Lo que vamos construyendo y lo que aprendemos por el camino.",
+          "href": "https://www.instagram.com/kuovahealth/",
+          "boton": "Ir a Instagram"
+        }
       ],
       "volver": "Volver a la portada"
     },
@@ -28,15 +32,20 @@
       "error": "Algo ha fallado. Inténtalo de nuevo.",
       "nota": "Solo novedades del lanzamiento. Puedes darte de baja cuando quieras.",
       "privacidad": "Privacidad"
-    }
+    },
+    "tipo_titulo": "Me apunto como",
+    "tipos": [
+      {
+        "id": "persona",
+        "texto": "Paciente"
+      },
+      {
+        "id": "profesional",
+        "texto": "Profesional"
+      }
+    ]
   },
   "en": {
-    "interes_titulo": "What are you interested in? (optional)",
-    "intereses": [
-      { "id": "informes", "texto": "Keeping my reports" },
-      { "id": "analisis", "texto": "Getting lab tests" },
-      { "id": "profesional", "texto": "I'm a professional" }
-    ],
     "gracias": {
       "titulo_seo": "You're on the list · Kuova Health",
       "titulo": "You're on the list.",
@@ -44,8 +53,18 @@
       "texto_sin_correo": "We'll write to you as soon as you can start keeping your health record.",
       "siguiente": "In the meantime",
       "pasos": [
-        { "titulo": "Read how to interpret your blood test (Spanish)", "texto": "What each value means and which ranges each lab uses, with sources.", "href": "/interpretar-analisis-de-sangre", "boton": "Read the guide" },
-        { "titulo": "Follow us on Instagram", "texto": "What we're building and what we learn along the way.", "href": "https://www.instagram.com/kuovahealth/", "boton": "Go to Instagram" }
+        {
+          "titulo": "Read how to interpret your blood test (Spanish)",
+          "texto": "What each value means and which ranges each lab uses, with sources.",
+          "href": "/interpretar-analisis-de-sangre",
+          "boton": "Read the guide"
+        },
+        {
+          "titulo": "Follow us on Instagram",
+          "texto": "What we're building and what we learn along the way.",
+          "href": "https://www.instagram.com/kuovahealth/",
+          "boton": "Go to Instagram"
+        }
       ],
       "volver": "Back to the home page"
     },
@@ -58,6 +77,17 @@
       "error": "Something went wrong. Please try again.",
       "nota": "Launch news only. You can unsubscribe at any time.",
       "privacidad": "Privacy"
-    }
+    },
+    "tipo_titulo": "I'm signing up as",
+    "tipos": [
+      {
+        "id": "persona",
+        "texto": "Patient"
+      },
+      {
+        "id": "profesional",
+        "texto": "Professional"
+      }
+    ]
   }
 }

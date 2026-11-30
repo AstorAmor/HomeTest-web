@@ -168,41 +168,14 @@
   },
   "formulario": {
     "titulo": "Request access",
-    "texto": "We are opening the portal by specialty and by region. Leave your details and we'll write to you.",
-    "nombre": "Full name",
+    "texto": "We are opening the portal in stages. Leave your email and we'll write to you.",
     "email": "Work email",
-    "profesion": "Specialty",
-    "profesion_elige": "Choose your specialty",
-    "profesiones": [
-      {
-        "id": "medico",
-        "texto": "Medicine"
-      },
-      {
-        "id": "dietista-nutricionista",
-        "texto": "Nutrition"
-      },
-      {
-        "id": "entrenador",
-        "texto": "Fitness training"
-      },
-      {
-        "id": "psicologo",
-        "texto": "Psychology"
-      },
-      {
-        "id": "otra",
-        "texto": "Other"
-      }
-    ],
-    "comunidad": "Region",
-    "comunidad_elige": "Choose your region",
     "boton": "Request access",
     "enviando": "Sending…",
     "exito_titulo": "We have your request",
-    "exito_texto": "We'll write to you as soon as we open the portal to your specialty in your region.",
+    "exito_texto": "We'll write to you as soon as we open the portal.",
     "error": "Something went wrong. Please try again.",
-    "nota": "We use these details only to give you access to the portal and to write to you about it.",
+    "nota": "We use your email only to give you access to the portal and to write to you about it.",
     "privacidad": "Privacy"
   },
   "paginas": {

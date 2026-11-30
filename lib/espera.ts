@@ -4,28 +4,3 @@
 
 export const INTERESES = ["informes", "analisis", "profesional"] as const;
 export type Interes = (typeof INTERESES)[number];
-
-export const PROFESIONES = ["dietista-nutricionista", "entrenador", "medico", "psicologo", "otra"] as const;
-export type Profesion = (typeof PROFESIONES)[number];
-
-export const COMUNIDADES = [
-  "Andalucía",
-  "Aragón",
-  "Asturias",
-  "Canarias",
-  "Cantabria",
-  "Castilla-La Mancha",
-  "Castilla y León",
-  "Cataluña",
-  "Ceuta",
-  "Comunidad de Madrid",
-  "Comunidad Valenciana",
-  "Extremadura",
-  "Galicia",
-  "Illes Balears",
-  "La Rioja",
-  "Melilla",
-  "Murcia",
-  "Navarra",
-  "País Vasco",
-] as const;

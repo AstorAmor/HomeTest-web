@@ -168,41 +168,14 @@
   },
   "formulario": {
     "titulo": "Solicita acceso",
-    "texto": "Abrimos el portal por especialidades y por zonas. Déjanos tus datos y te escribimos.",
-    "nombre": "Nombre y apellidos",
+    "texto": "Abrimos el portal por fases. Déjanos tu email y te escribimos.",
     "email": "Email profesional",
-    "profesion": "Especialidad",
-    "profesion_elige": "Elige tu especialidad",
-    "profesiones": [
-      {
-        "id": "medico",
-        "texto": "Medicina"
-      },
-      {
-        "id": "dietista-nutricionista",
-        "texto": "Nutrición"
-      },
-      {
-        "id": "entrenador",
-        "texto": "Preparación física"
-      },
-      {
-        "id": "psicologo",
-        "texto": "Psicología"
-      },
-      {
-        "id": "otra",
-        "texto": "Otra"
-      }
-    ],
-    "comunidad": "Comunidad autónoma",
-    "comunidad_elige": "Elige tu comunidad",
     "boton": "Solicitar acceso",
     "enviando": "Enviando…",
     "exito_titulo": "Ya tenemos tu solicitud",
-    "exito_texto": "Te escribimos en cuanto abramos el portal a tu especialidad en tu zona.",
+    "exito_texto": "Te escribimos en cuanto abramos el portal.",
     "error": "Algo ha fallado. Inténtalo de nuevo.",
-    "nota": "Usamos estos datos solo para darte acceso al portal y escribirte sobre él.",
+    "nota": "Usamos tu email solo para darte acceso al portal y escribirte sobre él.",
     "privacidad": "Privacidad"
   },
   "paginas": {

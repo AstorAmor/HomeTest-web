@@ -18,7 +18,7 @@ type Estado = "idle" | "sending" | "done" | "error";
 // (lib/medicion.ts). Textos en content/inicio.json → "lista". Con la newsletter activa (lib/launch.ts),
 // una casilla aparte y sin marcar apunta también a Kuova Letter (doble confirmación por email); no
 // sale si este navegador ya se apuntó (lib/newsletter-navegador.ts).
-// Con ESTRATEGIA_2027 (lib/launch.ts): pregunta opcional «¿Qué te interesa?» (content/espera.json), la
+// Con ESTRATEGIA_2027 (lib/launch.ts): paciente o profesional (Astor, 30/11; content/espera.json), la
 // página del formulario como `origen` y, al apuntarse, la página de gracias /lista-de-espera/gracias.
 export default function FormularioEspera({ copy, lang, origen = "portada" }: { copy: Inicio["lista"]; lang: Lang; origen?: string }) {
   const router = useRouter();
@@ -38,7 +38,7 @@ export default function FormularioEspera({ copy, lang, origen = "portada" }: { c
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.get("email"), website: form.get("website"), lang, origen, interes: form.get("interes") || undefined, ...datosDeLlegada() }),
+        body: JSON.stringify({ email: form.get("email"), website: form.get("website"), lang, origen, tipo: form.get("tipo") || undefined, ...datosDeLlegada() }),
       });
       const datos = res.ok ? await res.json().catch(() => ({})) : {};
       setEstado(res.ok ? "done" : "error");
@@ -97,11 +97,11 @@ export default function FormularioEspera({ copy, lang, origen = "portada" }: { c
 
       {ESTRATEGIA_2027 && (
         <fieldset className="mt-4 text-center">
-          <legend className="mx-auto text-xs text-on-accent/70">{te.interes_titulo}</legend>
+          <legend className="mx-auto text-xs text-on-accent/70">{te.tipo_titulo}</legend>
           <div className="mt-2 flex flex-wrap justify-center gap-2">
-            {te.intereses.map((o) => (
+            {te.tipos.map((o, i) => (
               <label key={o.id} className="cursor-pointer">
-                <input type="radio" name="interes" value={o.id} className="peer sr-only" />
+                <input type="radio" name="tipo" value={o.id} defaultChecked={i === 0} className="peer sr-only" />
                 <span className="inline-flex rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-on-accent/80 transition-colors peer-checked:border-gold peer-checked:text-gold peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-gold">
                   {o.texto}
                 </span>

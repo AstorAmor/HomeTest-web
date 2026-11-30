@@ -7,23 +7,16 @@
 -- Qué añade a public.waitlist (todo opcional):
 --   origen     página del formulario: portada, historial, imagenes, profesionales, ficha, guia…
 --   interes    respuesta a «¿Qué te interesa?»: informes | analisis | profesional
---   tipo       persona | profesional (formulario de /profesionales)
---   profesion  dietista-nutricionista | entrenador | medico | psicologo | otra
---   nombre     solo en el formulario de profesionales
---   comunidad  comunidad autónoma (formulario de profesionales)
+--   tipo       persona | profesional (desde el 30/11 también en `source`: web | web-profesional)
 -- y join_waitlist devuelve true si el email es nuevo (para enviar el correo de bienvenida una sola vez).
 -- Si el email ya estaba, rellena los datos nuevos que falten sin pisar los que ya tenía.
 --
--- Privacidad: el nombre y la profesión de los profesionales son datos nuevos que la política de
--- privacidad aún no menciona (tarea de Astor con el abogado antes de encender el formulario).
+-- 30/11 (Astor): a los profesionales ya no se les pide nombre, profesión ni comunidad; solo el email.
 
 alter table public.waitlist
   add column if not exists origen text,
   add column if not exists interes text check (interes in ('informes', 'analisis', 'profesional')),
-  add column if not exists tipo text check (tipo in ('persona', 'profesional')),
-  add column if not exists profesion text check (profesion in ('dietista-nutricionista', 'entrenador', 'medico', 'psicologo', 'otra')),
-  add column if not exists nombre text,
-  add column if not exists comunidad text;
+  add column if not exists tipo text check (tipo in ('persona', 'profesional'));
 
 drop function public.join_waitlist(text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text);
 
@@ -46,10 +39,7 @@ create function public.join_waitlist(
   p_ciudad text default null,
   p_origen text default null,
   p_interes text default null,
-  p_tipo text default null,
-  p_profesion text default null,
-  p_nombre text default null,
-  p_comunidad text default null
+  p_tipo text default null
 )
 returns boolean
 language plpgsql
@@ -61,7 +51,7 @@ declare
 begin
   insert into public.waitlist (
     email, lang, source, canal, fuente, medio, campana, contenido, termino, referrer, click_id,
-    ruta, dispositivo, pais, region, ciudad, origen, interes, tipo, profesion, nombre, comunidad
+    ruta, dispositivo, pais, region, ciudad, origen, interes, tipo
   )
   values (
     lower(btrim(p_email)),
@@ -82,10 +72,7 @@ begin
     public._web_txt(p_ciudad, 100),
     lower(public._web_txt(p_origen, 40)),
     nullif(p_interes, ''),
-    nullif(p_tipo, ''),
-    nullif(p_profesion, ''),
-    public._web_txt(p_nombre, 100),
-    public._web_txt(p_comunidad, 40)
+    nullif(p_tipo, '')
   )
   on conflict (email) do nothing
   returning true into v_nuevo;
@@ -94,10 +81,7 @@ begin
     -- Ya estaba: completa lo que falte, sin pisar nada
     update public.waitlist w set
       interes = coalesce(w.interes, nullif(p_interes, '')),
-      tipo = coalesce(w.tipo, nullif(p_tipo, '')),
-      profesion = coalesce(w.profesion, nullif(p_profesion, '')),
-      nombre = coalesce(w.nombre, public._web_txt(p_nombre, 100)),
-      comunidad = coalesce(w.comunidad, public._web_txt(p_comunidad, 40))
+      tipo = coalesce(w.tipo, nullif(p_tipo, ''))
     where w.email = lower(btrim(p_email));
   end if;
 
@@ -105,5 +89,5 @@ begin
 end;
 $$;
 
-revoke all on function public.join_waitlist(text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text) from public;
-grant execute on function public.join_waitlist(text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text) to anon, authenticated;
+revoke all on function public.join_waitlist(text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text) from public;
+grant execute on function public.join_waitlist(text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text) to anon, authenticated;

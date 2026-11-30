@@ -100,7 +100,7 @@ export default function PaginaRol({ params }: { params: { rol: string } }) {
       </section>
 
       <PreguntasPagina titulo={ui.preguntas} preguntas={p.preguntas} />
-      <Solicitar origen={`profesionales-${r.id}`} profesion={r.id} />
+      <Solicitar origen={`profesionales-${r.id}`} />
 
       <section className="border-t border-border bg-bg-soft py-10">
         <Container>
