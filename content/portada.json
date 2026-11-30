@@ -163,7 +163,7 @@
       },
       {
         "id": "vigilar",
-        "motivo": "Tengo algo que vigilar",
+        "motivo": "Quiero controlar una enfermedad",
         "texto": "Cada marcador con su histórico, listo para enseñárselo a tu médico."
       },
       {
@@ -189,7 +189,7 @@
         "id": "mide",
         "etiqueta": "Mide",
         "titulo": "Conoce tu punto de partida",
-        "texto": "Una analítica en un centro; los resultados llegan solos a tu historial.",
+        "texto": "Una analítica en un centro cerca de ti; los resultados llegan solos a tu historial.",
         "imagen": "/images/inicio/laboratorio.jpg",
         "imagen_alt": "Manos con guantes y una pipeta sobre una placa en un laboratorio",
         "encuadre": "50% 45%",
@@ -472,9 +472,9 @@
     ],
     "visor": {
       "eyebrow": "Tu historial",
-      "titulo": "Tus informes e imágenes médicas, junto a tus analíticas",
+      "titulo": "Todos tus informes e imágenes médicas, en un único sitio",
       "destacado": "",
-      "texto": "Tus radiografías, resonancias y TAC, en la app y en el navegador, listos para compartir.",
+      "texto": "Radiografías, resonancias y TAC, junto a tus informes: en la app y en el navegador, fáciles de compartir con tus profesionales de confianza.",
       "enlace": "Cómo se guardan tus imágenes",
       "imagen": "/images/portada/visor-rodilla.webp",
       "cortes": "/images/portada/visor-rodilla-cortes.webp",
@@ -673,7 +673,10 @@
     "privacidad": "Privacidad"
   },
   "raices": {
-    "texto": "¿Antecedentes en tu familia? Ordénalos con un cuestionario y llévalos a tu médico.",
-    "enlace": "Conoce tus raíces"
+    "eyebrow": "Tus raíces",
+    "titulo": "Tu historia familiar tiene mucho que contar",
+    "texto": "Un cuestionario ordena los antecedentes de tu familia en un árbol que puedes llevar a tu médico.",
+    "enlace": "Conoce tus raíces",
+    "nota": "Árbol de ejemplo."
   }
 }

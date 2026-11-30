@@ -580,6 +580,12 @@ html:has(.prelaunch-home) body {
     display: none;
   }
 }
+@media (min-width: 1024px) {
+  /* Sin apilar (ventanas anchas pero muy bajas): una debajo de otra, con su separación */
+  .paso-apilado {
+    margin-bottom: 1.5rem;
+  }
+}
 @media (min-width: 1024px) and (min-height: 660px) {
   .paso-apilado {
     position: sticky;
@@ -588,6 +594,12 @@ html:has(.prelaunch-home) body {
     top: calc(5.5rem + var(--paso, 0) * 2.75rem);
     height: calc(100vh - 5.5rem - 3 * 2.75rem - 1rem);
     max-height: 44rem;
+    /* Recorrido entre una tarjeta y la siguiente: la que está a la vista se queda sola un rato antes de que
+       la siguiente empiece a subir (Astor, 30/11: «se superpone demasiado pronto») */
+    margin-bottom: 45vh;
+  }
+  .paso-apilado:last-child {
+    margin-bottom: 0;
   }
   .paso-apilado .paso-franja {
     height: 2.75rem;

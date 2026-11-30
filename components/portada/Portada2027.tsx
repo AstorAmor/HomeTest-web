@@ -47,7 +47,8 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
       <Problema copy={copy.problema} orbita={copy.hero.orbita} />
       {PORTADA_MOTIVOS && <TuMotivo copy={copy.motivos} />}
       <Recorrido copy={copy.recorrido} />
-      <Historial visor={copy.recorrido.visor} informes={copy.recorrido.informes} raices={copy.raices} lang={lang} />
+      <Historial visor={copy.recorrido.visor} informes={copy.recorrido.informes} lang={lang} />
+      <Raices copy={copy.raices} lang={lang} />
       <Profesionales copy={copy.profesionales} />
       <Compromisos copy={copy.compromisos} />
       {/* «Kuova nace en Madrid…» (copy.quien) va en el pie: components/layout/Footer.tsx */}
@@ -93,21 +94,14 @@ function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
   );
 }
 
-// 3. El problema: lo de hoy, en gris; lo de Kuova, en verde. Bloque M4 del 30/11: en el móvil cada fila es
-// una tarjeta («Hoy» arriba, «Con Kuova» debajo), con tres a la vista y el resto tras «Ver más»; en
-// pantallas anchas, las dos columnas de siempre con todas las filas y la órbita al lado. La órbita no sale
-// en el móvil: allí repetía con iconos lo que las tarjetas ya dicen y costaba media pantalla.
+// 3. El problema, en dos columnas: lo de hoy, en gris; lo de Kuova, en verde. En el móvil, tres filas a la
+// vista y el resto tras «Ver más» (bloque M4 del 30/11; Astor probó las tarjetas apiladas y prefirió las dos
+// columnas). En pantallas anchas, todas las filas y la órbita al lado; en el móvil la órbita no sale.
 function Problema({ copy, orbita }: { copy: Portada["problema"]; orbita: Portada["hero"]["orbita"] }) {
   const fila = (f: Portada["problema"]["filas"][number]) => (
-    <li key={f.hoy} className="mb-3 rounded-2xl border border-border bg-surface p-4 lg:mb-0 lg:grid lg:grid-cols-2 lg:gap-4 lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-0 lg:py-5">
-      <p className="text-[15px] text-text-muted lg:text-lg">
-        <span className={`${etiqueta} mb-1 block lg:hidden`}>{copy.col_hoy}</span>
-        {f.hoy}
-      </p>
-      <p className="mt-3 text-[15px] font-medium text-accent lg:mt-0 lg:text-lg lg:text-text">
-        <span className={`${etiqueta} mb-1 block text-accent-light lg:hidden`}>{copy.col_kuova}</span>
-        {f.kuova}
-      </p>
+    <li key={f.hoy} className="grid grid-cols-2 gap-4 border-b border-border py-4 lg:py-5">
+      <p className="text-[15px] text-text-muted sm:text-lg">{f.hoy}</p>
+      <p className="text-[15px] font-medium text-text sm:text-lg">{f.kuova}</p>
     </li>
   );
   return (
@@ -121,12 +115,12 @@ function Problema({ copy, orbita }: { copy: Portada["problema"]; orbita: Portada
               </h2>
             </Reveal>
             <Reveal delay={100}>
-              <div aria-hidden className="mt-10 hidden grid-cols-2 gap-4 border-b border-text/20 pb-3 lg:grid">
+              <div aria-hidden className="mt-7 grid grid-cols-2 gap-4 border-b border-text/20 pb-3 sm:mt-10">
                 <p className={`${etiqueta} text-text-muted`}>{copy.col_hoy}</p>
                 <p className={`${etiqueta} text-accent-light`}>{copy.col_kuova}</p>
               </div>
-              <ul className="mt-7 lg:mt-0">{copy.filas.slice(0, copy.a_la_vista).map(fila)}</ul>
-              <Plegable abrir={copy.ver_mas} cerrar={copy.ver_menos} className="flex flex-col-reverse items-center lg:block" claseBoton="text-accent">
+              <ul>{copy.filas.slice(0, copy.a_la_vista).map(fila)}</ul>
+              <Plegable abrir={copy.ver_mas} cerrar={copy.ver_menos} className="flex flex-col-reverse items-center lg:block" claseBoton="mt-1 text-accent">
                 <ul className="w-full">{copy.filas.slice(copy.a_la_vista).map(fila)}</ul>
               </Plegable>
             </Reveal>
@@ -148,7 +142,7 @@ function TuMotivo({ copy }: { copy: Portada["motivos"] }) {
         <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <Reveal>
             <h2 className={h2}>
-              {copy.titulo} <span className="text-accent-light">{copy.destacado}</span>
+              {copy.titulo} {copy.destacado}
             </h2>
           </Reveal>
           <Reveal delay={100}>
@@ -189,7 +183,7 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
                 aria-roledescription="slide"
                 aria-label={`${i + 1} ${copy.de} ${copy.pasos.length}: ${paso.etiqueta}`}
                 style={{ "--paso": i } as CSSProperties}
-                className="paso-apilado relative isolate flex w-[88%] shrink-0 snap-center scroll-mt-24 flex-col overflow-hidden rounded-[2rem] bg-ink text-[#F0EFE6] lg:mb-6 lg:w-auto lg:shadow-[0_-24px_50px_-30px_rgb(14_42_36/0.6)] lg:last:mb-0"
+                className="paso-apilado relative isolate flex w-full shrink-0 snap-center scroll-mt-24 flex-col overflow-hidden rounded-[2rem] bg-ink text-[#F0EFE6] lg:w-auto lg:shadow-[0_-24px_50px_-30px_rgb(14_42_36/0.6)] lg:last:mb-0"
               >
                 {/* La foto de fondo, con un velo oscuro: más denso a la izquierda (el texto) y arriba (la franja) */}
                 <Image src={paso.imagen} alt={paso.imagen_alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="-z-20 object-cover" style={{ objectPosition: paso.encuadre }} />
@@ -230,9 +224,9 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
 // 6. Tu historial: informes de laboratorio e imágenes médicas en un solo bloque (bloque M7 del 30/11; antes
 // eran dos secciones). Franja oscura con el texto y, al lado, el visor con la resonancia de ejemplo y la
 // fila del PDF con sus marcadores. Debajo del texto, la línea de «Tus raíces».
-function Historial({ visor, informes, raices, lang }: { visor: Portada["recorrido"]["visor"]; informes: Portada["recorrido"]["informes"]; raices: Portada["raices"]; lang: Lang }) {
+function Historial({ visor, informes, lang }: { visor: Portada["recorrido"]["visor"]; informes: Portada["recorrido"]["informes"]; lang: Lang }) {
   return (
-    <section className="bg-bg py-10 sm:py-24">
+    <section className="bg-bg pb-5 pt-10 sm:pb-8 sm:pt-24">
       <Container>
         <Reveal>
           <div className="relative isolate grid items-center gap-6 overflow-hidden rounded-[2rem] bg-ink p-5 text-on-accent sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
@@ -243,14 +237,11 @@ function Historial({ visor, informes, raices, lang }: { visor: Portada["recorrid
                 {visor.titulo}
                 {visor.destacado && <span className="text-gold"> {visor.destacado}</span>}
               </h2>
-              <p className="mt-4 max-w-md text-on-accent/80">{informes.texto}</p>
-              <p className="mt-3 max-w-md text-on-accent/80">{visor.texto}</p>
+              <p className="mt-4 max-w-md text-on-accent/80">{visor.texto}</p>
+              <p className="mt-3 max-w-md text-on-accent/80">{informes.texto}</p>
               <Link href={localePath(lang, "/imagenes-medicas")} className={`${enlace} mt-1 text-gold decoration-gold/40 hover:decoration-gold`}>
                 {visor.enlace} →
               </Link>
-              <div className="mt-2 max-w-md border-t border-white/10 pt-3">
-                <Raices copy={raices} lang={lang} />
-              </div>
             </div>
             <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
               <PanelVisor v={visor} />
@@ -274,16 +265,50 @@ function FondoCapas() {
   );
 }
 
-// Tus raíces (bloque M del 30/11): fuera de la portada la asesoría y el análisis genético (brief §10). Queda
-// una línea con el cuestionario de antecedentes, como orientación, y el enlace a /conoce-tus-raices.
+// Tus raíces, bajo el historial: el cuestionario de antecedentes como orientación, con el enlace a
+// /conoce-tus-raices y un árbol de tres generaciones con la notación de siempre (cuadrados y círculos;
+// rellenos, los familiares con antecedentes). Datos de ejemplo. Astor (30/11) prefirió el bloque con el
+// árbol a la línea suelta; sin la asesoría ni el análisis genético, que no se comunican (brief §10).
 function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
+  // [x, y, círculo, con antecedentes]
+  const nodos: [number, number, boolean, boolean][] = [
+    [60, 22, false, false], [110, 22, true, true], [210, 22, false, false], [260, 22, true, false],
+    [85, 82, true, false], [235, 82, false, true], [35, 82, false, false],
+    [160, 142, true, false],
+  ];
   return (
-    <p className="text-[15px] text-on-accent/75">
-      {copy.texto}{" "}
-      <Link href={localePath(lang, "/conoce-tus-raices")} className="py-3.5 font-semibold text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
-        {copy.enlace} →
-      </Link>
-    </p>
+    <section className="bg-bg pb-10 sm:pb-24">
+      <Container>
+        <Reveal>
+          <div className="grid items-center gap-6 rounded-[2rem] border border-border bg-bg-soft p-5 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+            <div>
+              <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
+              <h2 className="mt-3 text-balance font-display text-[1.75rem] font-normal leading-[1.1] tracking-tight text-text sm:text-5xl">{copy.titulo}</h2>
+              <p className="mt-4 max-w-md text-text-muted">{copy.texto}</p>
+              <Link href={localePath(lang, "/conoce-tus-raices")} className={`${enlace} mt-1 text-accent decoration-accent/30 hover:decoration-accent`}>
+                {copy.enlace} →
+              </Link>
+            </div>
+            <div className="rounded-3xl bg-surface p-5 shadow-[0_30px_60px_-40px_rgb(14_42_36/0.5)] sm:p-7">
+              <svg viewBox="0 0 300 170" className="mx-auto w-full max-w-md" aria-hidden>
+                <g stroke="currentColor" className="text-text/30" strokeWidth="1.5" fill="none">
+                  <path d="M60 22H110M85 22V60H35V82M85 60V82M210 22H260M235 22V82M85 82V112H235V82M160 112V142" />
+                </g>
+                {nodos.map(([x, y, circulo, marcado], i) =>
+                  circulo ? (
+                    <circle key={i} cx={x} cy={y} r="11" fill={marcado ? "#C9A36B" : "#FAF8F3"} stroke={i === 7 ? "#0E2A24" : "#7A8C86"} strokeWidth={i === 7 ? 2.5 : 1.5} />
+                  ) : (
+                    <rect key={i} x={x - 11} y={y - 11} width="22" height="22" rx="2" fill={marcado ? "#C9A36B" : "#FAF8F3"} stroke="#7A8C86" strokeWidth="1.5" />
+                  ),
+                )}
+                <path d="M134 168L146 156M146 156h-7M146 156v7" stroke="#0E2A24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              </svg>
+              <p className="mt-2 text-center text-xs text-text-muted">{copy.nota}</p>
+            </div>
+          </div>
+        </Reveal>
+      </Container>
+    </section>
   );
 }
 
@@ -337,7 +362,7 @@ function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
         <Image src="/images/inicio/capas-claro.jpg" alt="" fill sizes="100vw" className="hidden object-cover sm:block" />
       </div>
       <Container>
-        <div className="grid items-center gap-7 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
+        <div className="grid items-center gap-7 md:grid-cols-[1.3fr_1fr] lg:gap-10">
           <Reveal>
             <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
             <h2 className={`mt-3 ${h2}`}>
@@ -353,7 +378,7 @@ function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
               </Link>
             </div>
           </Reveal>
-          <Reveal delay={100} className="flex justify-center lg:justify-end">
+          <Reveal delay={100} className="flex justify-center md:justify-end">
             <MedallonEdad m={copy} lang={lang} />
           </Reveal>
         </div>

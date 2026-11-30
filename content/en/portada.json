@@ -163,7 +163,7 @@
       },
       {
         "id": "vigilar",
-        "motivo": "I have something to keep an eye on",
+        "motivo": "I want to keep a condition under control",
         "texto": "Every marker with its history, ready to show your doctor."
       },
       {
@@ -189,7 +189,7 @@
         "id": "mide",
         "etiqueta": "Measure",
         "titulo": "Know your baseline",
-        "texto": "A blood test at a centre; the results go into your record on their own.",
+        "texto": "A blood test at a centre near you; the results go into your record on their own.",
         "imagen": "/images/inicio/laboratorio.jpg",
         "imagen_alt": "Gloved hands with a pipette over a plate in a laboratory",
         "encuadre": "50% 45%",
@@ -472,9 +472,9 @@
     ],
     "visor": {
       "eyebrow": "Your health record",
-      "titulo": "Your medical reports and images, next to your blood tests",
+      "titulo": "All your medical reports and images, in one place",
       "destacado": "",
-      "texto": "Your X-rays, MRIs and CT scans, in the app and in your browser, ready to share.",
+      "texto": "X-rays, MRIs and CT scans, next to your reports: in the app and in your browser, easy to share with the professionals you trust.",
       "enlace": "How your images are kept",
       "imagen": "/images/portada/visor-rodilla.webp",
       "cortes": "/images/portada/visor-rodilla-cortes.webp",
@@ -673,7 +673,10 @@
     "privacidad": "Privacy"
   },
   "raices": {
-    "texto": "A history in your family? Put it in order with a questionnaire and take it to your doctor.",
-    "enlace": "Know your roots"
+    "eyebrow": "Your roots",
+    "titulo": "Your family history has a lot to tell",
+    "texto": "A questionnaire puts your family's history into a tree you can take to your doctor.",
+    "enlace": "Know your roots",
+    "nota": "Sample tree."
   }
 }

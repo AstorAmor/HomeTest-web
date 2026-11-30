@@ -56,7 +56,7 @@ export default function MedallonEdad({ m, lang }: { m: Portada["mas_lejos"]; lan
       <p className="text-xs font-bold uppercase tracking-[0.14em] text-text-muted">
         {m.panel_titulo} <span className="font-medium normal-case tracking-normal">· {m.panel_ejemplo}</span>
       </p>
-      <div className={`relative mt-4 aspect-square w-[min(56vw,330px)] lg:mt-5 transition-[transform,opacity] duration-1000 ease-out motion-reduce:transition-none ${on ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}>
+      <div className={`relative mt-4 aspect-square w-[min(56vw,330px)] md:w-[min(34vw,330px)] lg:mt-5 transition-[transform,opacity] duration-1000 ease-out motion-reduce:transition-none ${on ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}>
         {/* Halo dorado detrás */}
         <div aria-hidden className="absolute -inset-[14%] rounded-full bg-[radial-gradient(closest-side,rgb(201_163_107/0.4),rgb(201_163_107/0.12)_60%,transparent)] blur-2xl" />
         <div className="absolute inset-0 overflow-hidden rounded-full shadow-[0_34px_70px_-28px_rgb(14_42_36/0.7)]">

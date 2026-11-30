@@ -29,10 +29,10 @@ export default function PanelPaso({ id, pasos }: { id: string; pasos: Pasos }) {
         </p>
         <p className="mt-2 flex gap-4 text-sm">
           <span>
-            <b className="font-display text-2xl font-normal text-[#83D6B4]">{a.en_rango}</b> {a.en_rango_texto}
+            <b className="text-xl font-semibold tabular-nums text-[#83D6B4]">{a.en_rango}</b> {a.en_rango_texto}
           </span>
           <span>
-            <b className="font-display text-2xl font-normal text-[#D8B978]">{a.fuera}</b> {a.fuera_texto}
+            <b className="text-xl font-semibold tabular-nums text-[#D8B978]">{a.fuera}</b> {a.fuera_texto}
           </span>
         </p>
         <ul className="mt-3 space-y-2.5 border-t border-white/10 pt-3">
