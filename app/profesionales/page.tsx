@@ -8,7 +8,8 @@ import { FichaPaciente, PanelAgenda, PanelDieta, PanelEntreno, PanelVideollamada
 import Solicitar from "@/components/estrategia/Solicitar";
 import IconoPro from "@/components/estrategia/IconoPro";
 import Container from "@/components/ui/Container";
-import c from "@/content/profesionales.json";
+import { getLang, localePath } from "@/lib/i18n";
+import { profesionalesDe, UI_PRO } from "@/lib/profesionales";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
 import { imagenOg } from "@/lib/og";
 import { tarjetaSocial, tituloSeo } from "@/lib/seo";
@@ -21,16 +22,22 @@ import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
+  const lang = getLang();
+  const c = profesionalesDe(lang);
   const title = tituloSeo(c.titulo_seo);
-  return { title, description: c.descripcion, alternates: { canonical: "/profesionales" }, ...tarjetaSocial(title, c.descripcion, "/profesionales", imagenOg("/profesionales")?.url) };
+  return { title, description: c.descripcion, alternates: { canonical: localePath(lang, "/profesionales"), languages: { es: "/profesionales", en: "/en/profesionales" } }, ...tarjetaSocial(title, c.descripcion, localePath(lang, "/profesionales"), imagenOg(localePath(lang, "/profesionales"))?.url) };
 }
 
 export default function Profesionales() {
   if (!ESTRATEGIA_2027) notFound();
+  const lang = getLang();
+  const c = profesionalesDe(lang);
+  const ui = UI_PRO[lang];
+  const ruta = (x: string) => localePath(lang, x);
 
   return (
-    <div lang="es" className="bg-bg">
-      {jsonLdPagina({ path: "/profesionales", nombre: c.titulo_seo, descripcion: c.descripcion, migas: [{ nombre: "Profesionales", path: "/profesionales" }] }).map((d, i) => (
+    <div lang={lang} className="bg-bg">
+      {jsonLdPagina({ lang, path: ruta("/profesionales"), nombre: c.titulo_seo, descripcion: c.descripcion, migas: [{ nombre: ui.profesionales, path: ruta("/profesionales") }] }).map((d, i) => (
         <JsonLd key={i} data={d} />
       ))}
 
@@ -53,7 +60,7 @@ export default function Profesionales() {
             <Reveal key={r.id} delay={i * 60}>
               <li className="h-full">
                 <Link
-                  href={`/profesionales/${r.id}`}
+                  href={ruta(`/profesionales/${r.id}`)}
                   className="group flex h-full flex-col rounded-3xl border border-border bg-surface p-7 transition-colors hover:border-gold/60"
                 >
                   <h3 className="flex items-center gap-4 font-display text-3xl font-normal tracking-tight text-text">
@@ -71,7 +78,7 @@ export default function Profesionales() {
                     ))}
                   </ul>
                   <span className="mt-6 text-sm font-semibold text-accent">
-                    Más sobre {r.especialidad.toLowerCase()} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                    {ui.mas_sobre(r.especialidad)} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </Link>
               </li>

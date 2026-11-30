@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useEnPantalla, useMenosMovimiento } from "@/components/inicio/escenas/animacion";
-import c from "@/content/profesionales.json";
-import { Tarjeta } from "./PanelesPortal";
+import type { Profesionales } from "@/lib/profesionales";
+import { Tarjeta } from "./Tarjeta";
 
 // Biblioteca de ejercicios del portal del entrenador (/profesionales/entrenador). Desde la cuarta tanda del
 // 30/11 (Astor: «tenemos avatares en la app, ultra realistas… usa estos»; «la biblioteca ocupa mucho»), con
@@ -12,8 +12,8 @@ import { Tarjeta } from "./PanelesPortal";
 // elegido: el principal en rojo y el secundario en violeta, como en la app. A la vista pasa sola de un
 // ejercicio a otro; también se elige con un clic. Con «reducir movimiento» se queda en el primero.
 
-const e = c.portal_roles.entrenador.ejercicios;
-type Musculo = keyof typeof e.musculos;
+type Ejercicios = Profesionales["portal_roles"]["entrenador"]["ejercicios"];
+type Musculo = keyof Ejercicios["musculos"];
 
 // Cada músculo, en qué capas de la figura se ve (de frente o de espaldas)
 const CAPAS: Record<Musculo, string[]> = {
@@ -50,7 +50,7 @@ function Figura({ lado, encima }: { lado: "front" | "back"; encima: string[] }) 
   );
 }
 
-export default function PanelEjercicios() {
+export default function PanelEjercicios({ e }: { e: Ejercicios }) {
   const ref = useRef<HTMLDivElement>(null);
   const visible = useEnPantalla(ref, 0.3);
   const menos = useMenosMovimiento();
@@ -61,7 +61,7 @@ export default function PanelEjercicios() {
     if (!visible || menos || tocado) return;
     const t = setInterval(() => setSel((i) => (i + 1) % e.lista.length), 2600);
     return () => clearInterval(t);
-  }, [visible, menos, tocado]);
+  }, [visible, menos, tocado, e.lista.length]);
 
   const ej = e.lista[sel];
   const nombre = (m: string) => e.musculos[m as Musculo] ?? m;

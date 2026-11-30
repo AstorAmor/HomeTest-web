@@ -57,8 +57,8 @@ export default function RootLayout({
     marca: { nombre: marca.nombre },
     // Estrategia 2027 (encargo web, W6): «Profesionales» ocupa el sitio de «Privacidad», que sigue en la portada y el pie
     nav:
-      ESTRATEGIA_2027 && lang === "es"
-        ? { ...nav, enlaces: nav.enlaces.map((e) => (e.href === "/#privacidad" ? { label: "Profesionales", href: "/profesionales" } : e)) }
+      ESTRATEGIA_2027
+        ? { ...nav, enlaces: nav.enlaces.map((e) => (e.href === "/#privacidad" ? { label: lang === "en" ? "Professionals" : "Profesionales", href: "/profesionales" } : e)) }
         : nav,
     ui: { idioma_cambiar: ui.idioma_cambiar, idioma_cambiar_codigo: ui.idioma_cambiar_codigo, abrir_menu: ui.abrir_menu },
   };

@@ -14,6 +14,10 @@ const NUEVAS: Record<string, { label: string; href: string }[]> = {
   ],
   Empresa: [{ label: "Quiénes somos", href: "/quienes-somos" }],
 };
+// En inglés, solo /profesionales (desde el 30/11); el resto de páginas nuevas existe solo en español
+const NUEVAS_EN: Record<string, { label: string; href: string }[]> = {
+  Product: [{ label: "For professionals", href: "/profesionales" }],
+};
 
 export default function Footer() {
   const lang = getLang();
@@ -21,7 +25,9 @@ export default function Footer() {
   const footer =
     ESTRATEGIA_2027 && lang === "es"
       ? { ...textos, columnas: textos.columnas.map((c) => ({ ...c, enlaces: c.titulo === "Empresa" ? [...(NUEVAS[c.titulo] ?? []), ...c.enlaces] : [...c.enlaces, ...(NUEVAS[c.titulo] ?? [])] })) }
-      : textos;
+      : ESTRATEGIA_2027
+        ? { ...textos, columnas: textos.columnas.map((c) => ({ ...c, enlaces: [...c.enlaces, ...(NUEVAS_EN[c.titulo] ?? [])] })) }
+        : textos;
 
   return (
     <footer className="border-t border-border bg-bg-soft">

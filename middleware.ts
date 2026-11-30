@@ -17,7 +17,6 @@ const SOLO_ES = [
   "/conoce-tus-raices",
   "/historial-de-salud",
   "/imagenes-medicas",
-  "/profesionales",
   "/quienes-somos",
 ];
 

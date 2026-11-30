@@ -1,24 +1,15 @@
 import Image from "next/image";
-import c from "@/content/profesionales.json";
+import { prof as c, perezoso } from "@/lib/profesionales-servidor";
+import { Tarjeta } from "./Tarjeta";
+
+export { Tarjeta };
 
 // El portal del profesional, por dentro (/profesionales, comentarios de Astor del 28/11): agenda,
 // videollamada, entrenamiento y menú semanal, dibujados con código y datos de ejemplo, con el cristal oscuro
 // de la app (.vidrio). La videollamada se enseña por decisión de Astor (28/11), aunque el encargo web la
 // daba por bloqueada (Anexo C, apartado 4.2). Nada de cobros, facturas ni recetas.
 
-const p = c.portal;
-
-export function Tarjeta({ titulo, extra, children }: { titulo: string; extra: string; children: React.ReactNode }) {
-  return (
-    <div className="vidrio flex h-full flex-col p-5 text-[14px]">
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="text-base font-semibold">{titulo}</p>
-        <p className="text-xs text-text-muted">{extra}</p>
-      </div>
-      <div className="mt-4 flex-1">{children}</div>
-    </div>
-  );
-}
+const p = perezoso(() => c.portal);
 
 // Agenda y videollamada aceptan los datos de cada especialidad (content/profesionales.json → portal_roles)
 export function PanelAgenda({ a = p.agenda }: { a?: typeof p.agenda }) {

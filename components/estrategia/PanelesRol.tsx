@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Reveal from "@/components/landing/Reveal";
 import Container from "@/components/ui/Container";
-import c from "@/content/profesionales.json";
+import { prof as c, perezoso } from "@/lib/profesionales-servidor";
 import { FichaPaciente, PanelAgenda, PanelVideollamada, Tarjeta } from "./PanelesPortal";
 import PanelEjercicios from "./PanelEjercicios";
 
@@ -11,7 +11,7 @@ import PanelEjercicios from "./PanelEjercicios";
 // semana con fotos, macros y videollamada informal. Medicina: videoconsulta y analíticas. Psicología:
 // agenda y ficha. Datos de ejemplo en content/profesionales.json → portal_roles.
 
-const r = c.portal_roles;
+const r = perezoso(() => c.portal_roles);
 
 function PanelPrograma() {
   const pl = r.entrenador.plan;
@@ -403,7 +403,7 @@ export default function PortalRol({ rol }: { rol: string }) {
   // Los de ANCHOS van a todo el ancho; el resto, de dos en dos
   if (rol === "entrenador") {
     const e = r.entrenador;
-    paneles = [<PanelDefinicion key="def" />, <PanelRevision key="rev" />, <PanelVideollamada key="v" v={e.videollamada} />, <PanelEjercicios key="ej" />, <PanelPdf key="pdf" />, <PanelPrograma key="p" />, <PanelAgenda key="a" a={e.agenda} />];
+    paneles = [<PanelDefinicion key="def" />, <PanelRevision key="rev" />, <PanelVideollamada key="v" v={e.videollamada} />, <PanelEjercicios key="ej" e={e.ejercicios} />, <PanelPdf key="pdf" />, <PanelPrograma key="p" />, <PanelAgenda key="a" a={e.agenda} />];
   } else if (rol === "dietista-nutricionista") {
     const n = r["dietista-nutricionista"];
     // Primero los macros y la videollamada (Astor, 30/11); luego la herramienta del menú, a todo el ancho

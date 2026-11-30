@@ -72,14 +72,14 @@ export function EnlaceFlecha({ href, children }: { href: string; children: React
 }
 
 // WebPage + migas de pan, para Google y los asistentes
-export function jsonLdPagina({ path, nombre, descripcion, migas }: { path: string; nombre: string; descripcion: string; migas: { nombre: string; path: string }[] }) {
+export function jsonLdPagina({ lang = "es", path, nombre, descripcion, migas }: { lang?: "es" | "en"; path: string; nombre: string; descripcion: string; migas: { nombre: string; path: string }[] }) {
   return [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: nombre,
       description: descripcion,
-      inLanguage: "es",
+      inLanguage: lang,
       url: `${SITE_URL}${path}`,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       publisher: { "@id": `${SITE_URL}/#organization` },

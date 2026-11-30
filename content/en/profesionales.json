@@ -1,0 +1,1262 @@
+{
+  "_como_editar": "Pages /profesionales and /profesionales/<rol> (2027 strategy), English version of content/profesionales.json. Same structure: change only the text in quotes. Only shown with NEXT_PUBLIC_ESTRATEGIA_2027 on (content/README.md). Do not write: prices, commission figures, «0 %», payments, invoices, prescriptions or any feature blocked in the portal (Annex C, section 4.2). Nutritionists and trainers first; the doctor, understated. Specialties instead of professions (Medicine, Nutrition, Fitness training, Psychology), gender-neutral (Astor, 28/11). The portal inside: calendar, video call, workouts and diets (video call since 28/11 by Astor's decision, although the web brief had it as blocked; no payments).",
+  "actualizado": "2026-11-28",
+  "titulo_seo": "Kuova for professionals: your patients, with their health record in order",
+  "descripcion": "For dietitian-nutritionists, trainers, doctors and psychologists: your patients share their blood tests, their progress and what they track with you, and you give them back a plan.",
+  "eyebrow": "For professionals",
+  "titulo": "Your patients arrive with their health record in order",
+  "texto": "Kuova is the platform where your patients keep their health record and decide what to share with you: they come to the appointment with their blood tests in order and their progress in view. You give them back a plan built on their data.",
+  "cta": "Request access",
+  "ficha": {
+    "paciente": "Laura M.",
+    "comparte": "shares with you",
+    "nota": "Example",
+    "filas": [
+      {
+        "tipo": "analitica",
+        "titulo": "Ferritin",
+        "detalle": "18 → 31 → 52 µg/L · 3 blood tests",
+        "serie": [
+          18,
+          31,
+          52
+        ],
+        "forma": "puntos"
+      },
+      {
+        "tipo": "sueno",
+        "titulo": "Deep sleep",
+        "detalle": "From 1 h 05 min to 1 h 42 min",
+        "serie": [
+          65,
+          62,
+          70,
+          74,
+          72,
+          81,
+          86,
+          90,
+          88,
+          96,
+          102
+        ],
+        "forma": "linea"
+      },
+      {
+        "tipo": "pasos",
+        "titulo": "Steps",
+        "detalle": "8412 a day on average",
+        "serie": [
+          6.1,
+          6.8,
+          7.4,
+          7.1,
+          8,
+          8.4
+        ],
+        "forma": "barras"
+      },
+      {
+        "tipo": "entreno",
+        "titulo": "Workouts",
+        "detalle": "3 of 4 sessions this week",
+        "serie": [
+          2,
+          3,
+          3,
+          4,
+          3,
+          3
+        ],
+        "forma": "barras"
+      },
+      {
+        "tipo": "imagen",
+        "titulo": "Knee MRI",
+        "detalle": "147 images · 12 March"
+      }
+    ],
+    "oculto": {
+      "titulo": "Mood",
+      "detalle": "Not shared"
+    },
+    "pie": "Your patient decides what to share with you. You see how it changes over time.",
+    "periodo": "Last 6 months"
+  },
+  "roles_titulo": "Who do you work with?",
+  "roles": [
+    {
+      "id": "dietista-nutricionista",
+      "especialidad": "Nutrition",
+      "nombre": "Nutritionist",
+      "corto": "Nutritionists",
+      "beneficios": [
+        "The meal plan, with your patient's blood test in front of you",
+        "Their progress between appointments, without asking for it on WhatsApp",
+        "Your patients have the meal plan in their app, with their shopping list"
+      ]
+    },
+    {
+      "id": "entrenador",
+      "especialidad": "Fitness training",
+      "nombre": "Trainer",
+      "corto": "Trainers",
+      "beneficios": [
+        "What you prescribe and what your client does, set by set",
+        "Their sleep and resting heart rate, if they share them with you",
+        "The programme in their app, with weights and rest times"
+      ]
+    },
+    {
+      "id": "medico",
+      "especialidad": "Medicine",
+      "nombre": "Doctor",
+      "corto": "Doctors",
+      "beneficios": [
+        "The patient's blood tests, in order and with their trend",
+        "Their reports and images, in the same place",
+        "The patient decides what you see"
+      ]
+    },
+    {
+      "id": "psicologo",
+      "especialidad": "Psychology",
+      "nombre": "Psychologist",
+      "corto": "Psychologists",
+      "beneficios": [
+        "How they have slept and how their mood has been between sessions",
+        "Only what your patient decides to share",
+        "Your notes, kept apart from other professionals' notes"
+      ]
+    }
+  ],
+  "unico": {
+    "eyebrow": "What no one else has",
+    "titulo": "Blood tests, medical history, workouts and diets on one platform",
+    "texto": "To make the best decisions about your patients' health. Each professional sees what the patient opens to them."
+  },
+  "que_no_es": {
+    "eyebrow": "The rules",
+    "puntos": [
+      {
+        "titulo": "No one buys a ranking",
+        "texto": "Kuova does not rank professionals by what they pay."
+      },
+      {
+        "titulo": "Clinical judgement is yours",
+        "texto": "Kuova organises the data. You make the decisions."
+      }
+    ]
+  },
+  "datos": {
+    "eyebrow": "Data and compliance",
+    "titulo": "Health data, handled as health data",
+    "puntos": [
+      {
+        "titulo": "Hosted in the European Union",
+        "texto": "With restricted access and a log of who opens each piece of data."
+      },
+      {
+        "titulo": "The patient decides",
+        "texto": "They choose what each professional sees and can withdraw it at any time."
+      },
+      {
+        "titulo": "Two-factor authentication required",
+        "texto": "To sign in to the professional portal, every time."
+      }
+    ]
+  },
+  "formulario": {
+    "titulo": "Request access",
+    "texto": "We are opening the portal by specialty and by region. Leave your details and we'll write to you.",
+    "nombre": "Full name",
+    "email": "Work email",
+    "profesion": "Specialty",
+    "profesion_elige": "Choose your specialty",
+    "profesiones": [
+      {
+        "id": "medico",
+        "texto": "Medicine"
+      },
+      {
+        "id": "dietista-nutricionista",
+        "texto": "Nutrition"
+      },
+      {
+        "id": "entrenador",
+        "texto": "Fitness training"
+      },
+      {
+        "id": "psicologo",
+        "texto": "Psychology"
+      },
+      {
+        "id": "otra",
+        "texto": "Other"
+      }
+    ],
+    "comunidad": "Region",
+    "comunidad_elige": "Choose your region",
+    "boton": "Request access",
+    "enviando": "Sending…",
+    "exito_titulo": "We have your request",
+    "exito_texto": "We'll write to you as soon as we open the portal to your specialty in your region.",
+    "error": "Something went wrong. Please try again.",
+    "nota": "We use these details only to give you access to the portal and to write to you about it.",
+    "privacidad": "Privacy"
+  },
+  "paginas": {
+    "dietista-nutricionista": {
+      "titulo_seo": "Kuova for nutritionists: the meal plan, with the blood test in front of you",
+      "descripcion": "Your patients share their blood tests and progress with you, and you give them back a meal plan built on their data, which they see in their app with their shopping list.",
+      "titulo": "The meal plan, with your patient's blood test in front of you",
+      "texto": "Your patients keep their blood tests in Kuova and share them with you. You prepare their meal plan with that data and they have it in their app, with their shopping list.",
+      "bloques": [
+        {
+          "titulo": "What you see",
+          "texto": "The blood tests your patient shares, ordered by date with their previous values alongside. You see what has changed since the last appointment before it starts."
+        },
+        {
+          "titulo": "What you give back",
+          "texto": "A weekly meal plan with its macros: breakfasts, lunches and dinners. You start from your templates and adjust it to their blood tests, their tastes and the time they have."
+        },
+        {
+          "titulo": "Between appointments",
+          "texto": "Your patient has the meal plan in their app and writes to you through the Kuova inbox when a question comes up. Everything is in one place, with no searching through WhatsApp."
+        },
+        {
+          "titulo": "How you start",
+          "texto": "You invite your patients with a link or a QR code. They create their account and decide what to share with you."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "ya-uso",
+          "pregunta": "I already use other software for meal plans. Do I have to stop?",
+          "respuesta": "No. Kuova is built for what your software lacks: your patient's blood tests and progress, shared by them. Start with a few patients and decide for yourself."
+        },
+        {
+          "id": "que-ve",
+          "pregunta": "Which of my patient's data can I see?",
+          "respuesta": "The data your patient decides to share with you. They can open their blood tests to you but not their watch data, for example, and withdraw access at any time."
+        },
+        {
+          "id": "otros",
+          "pregunta": "What if my patient also sees a doctor or a trainer?",
+          "respuesta": "Each professional sees what the patient opens to them. If they open it to both of you, you both work with the same data."
+        }
+      ]
+    },
+    "entrenador": {
+      "titulo_seo": "Kuova for trainers: what you prescribe and what they do, set by set",
+      "descripcion": "A programme with sets, weights and rest times, prescribed versus done set by set, and your client's sleep and heart rate if they share them with you. In their app.",
+      "titulo": "What you prescribe and what your client does, set by set",
+      "texto": "Your client trains with your programme in their app and logs every set. You see prescribed versus done and, if they share it, how they slept and their resting heart rate.",
+      "bloques": [
+        {
+          "titulo": "What you prescribe",
+          "texto": "A programme with exercises, sets, weights and rest between sets. You arrange it your way and your client has it in their app."
+        },
+        {
+          "titulo": "What they do",
+          "texto": "Every set they log, next to the one you prescribed: weight and reps, session by session. You see where they fall short and where they have room to spare."
+        },
+        {
+          "titulo": "What you don't see in the gym",
+          "texto": "Their sleep and resting heart rate from their watch, and their blood tests, if they share them with you. You adjust the load with more to go on than how they look when they walk in."
+        },
+        {
+          "titulo": "How you start",
+          "texto": "You invite your clients with a link or a QR code. They create their account and decide what to share with you."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "ya-uso",
+          "pregunta": "I already use a training app. What does Kuova add?",
+          "respuesta": "What your client does outside the gym: their sleep, resting heart rate and blood tests, shared by them, next to what you prescribed and what they did."
+        },
+        {
+          "id": "que-ve",
+          "pregunta": "Which of my client's data can I see?",
+          "respuesta": "The data your client decides to share with you, and they can withdraw it at any time."
+        },
+        {
+          "id": "apunta",
+          "pregunta": "Does my client have to log every set?",
+          "respuesta": "If they want you to see done versus prescribed, yes: in their app they tick off each set with its weight and reps."
+        }
+      ]
+    },
+    "medico": {
+      "titulo_seo": "Kuova for doctors: the patient arrives with their blood tests in order",
+      "descripcion": "Your patients share their blood tests with their trend, their reports and their medical images with you. They decide what you see.",
+      "titulo": "The patient arrives with their blood tests in order",
+      "texto": "Your patients keep their blood tests, reports and medical images in Kuova and decide what you see. They come to the appointment with their progress in view.",
+      "bloques": [
+        {
+          "titulo": "What you see",
+          "texto": "The blood tests the patient shares, with the trend of each value, and their reports and medical images in the same place."
+        },
+        {
+          "titulo": "What the patient decides",
+          "texto": "What you see and for how long. They can open their blood tests to you but not their daily log, and withdraw access at any time."
+        },
+        {
+          "titulo": "Your notes",
+          "texto": "You write your notes for each appointment in the portal, with your templates, and export them as PDF."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "historia",
+          "pregunta": "Does it replace my medical records software?",
+          "respuesta": "No. Kuova adds what your software lacks: the data the patient brings and decides to share with you, in order."
+        },
+        {
+          "id": "que-ve",
+          "pregunta": "Which of the patient's data can I see?",
+          "respuesta": "The data the patient decides to share with you, and they can withdraw it at any time."
+        },
+        {
+          "id": "seguridad",
+          "pregunta": "How is access protected?",
+          "respuesta": "The data is hosted in the European Union, every access is logged and the portal always requires two-factor authentication."
+        }
+      ]
+    },
+    "psicologo": {
+      "titulo_seo": "Kuova for psychologists: how your patient's weeks have gone",
+      "descripcion": "If your patient shares it, you see how they have slept and how their mood and energy have been between sessions. They decide what you see.",
+      "titulo": "How your patient's weeks have gone, if they choose to share it",
+      "texto": "Your patients log their mood and energy in Kuova in a few seconds, and their watch tracks their sleep. If they share it with you, you start each session knowing how their weeks have gone.",
+      "bloques": [
+        {
+          "titulo": "What you see",
+          "texto": "Their sleep, mood and energy day by day, only if your patient shares them with you."
+        },
+        {
+          "titulo": "What stays out",
+          "texto": "Whatever your patient does not open to you. And their other professionals do not see your notes."
+        },
+        {
+          "titulo": "How you start",
+          "texto": "You invite your patients with a link or a QR code. They create their account and decide what to share with you."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "que-ve",
+          "pregunta": "Which of my patient's data can I see?",
+          "respuesta": "Only the data your patient decides to share with you, and they can withdraw it at any time."
+        },
+        {
+          "id": "notas",
+          "pregunta": "Who sees my notes?",
+          "respuesta": "You do. Each professional's notes are their own."
+        },
+        {
+          "id": "seguridad",
+          "pregunta": "How is access protected?",
+          "respuesta": "The data is hosted in the European Union, every access is logged and the portal always requires two-factor authentication."
+        }
+      ]
+    }
+  },
+  "portal": {
+    "eyebrow": "The portal, inside",
+    "titulo": "Your practice, organised in one place",
+    "nota": "Illustrations with sample data.",
+    "agenda": {
+      "titulo": "Calendar",
+      "dia": "Tuesday 14",
+      "citas": [
+        {
+          "hora": "09:30",
+          "paciente": "Laura M.",
+          "tipo": "Blood test review"
+        },
+        {
+          "hora": "11:00",
+          "paciente": "Daniel R.",
+          "tipo": "First appointment"
+        },
+        {
+          "hora": "12:30",
+          "paciente": "Marta G.",
+          "tipo": "Plan follow-up"
+        },
+        {
+          "hora": "16:00",
+          "paciente": "Pablo S.",
+          "tipo": "Follow-up video call"
+        },
+        {
+          "hora": "17:30",
+          "paciente": "Irene C.",
+          "tipo": "Weekly meal plan delivery"
+        }
+      ],
+      "solicitud": "1 new request"
+    },
+    "videollamada": {
+      "titulo": "Video call",
+      "estado": "In progress",
+      "duracion": "18:42",
+      "paciente": "Laura M.",
+      "tu": "Dr Vidal",
+      "compartido_titulo": "Shared in the call",
+      "compartido": "October blood test",
+      "foto": "/images/portal/videollamada-paciente.webp",
+      "foto_alt": "Woman of about 38 on a video call from her living room",
+      "foto_tu": "/images/portal/videollamada-profesional.webp"
+    },
+    "entreno": {
+      "titulo": "Workout",
+      "sesion": "Strength · day A",
+      "cabecera": [
+        "Exercise",
+        "Sets",
+        "Kg",
+        "Rest"
+      ],
+      "filas": [
+        [
+          "Squat",
+          "4 × 6",
+          "70",
+          "2 min"
+        ],
+        [
+          "Bench press",
+          "4 × 8",
+          "45",
+          "90 s"
+        ],
+        [
+          "Barbell row",
+          "3 × 10",
+          "40",
+          "90 s"
+        ],
+        [
+          "Romanian deadlift",
+          "3 × 8",
+          "60",
+          "2 min"
+        ],
+        [
+          "Lunges",
+          "3 × 12",
+          "20",
+          "90 s"
+        ],
+        [
+          "Plank",
+          "3 × 45 s",
+          "—",
+          "60 s"
+        ]
+      ]
+    },
+    "dieta": {
+      "titulo": "Weekly meal plan",
+      "dia": "Monday",
+      "comidas": [
+        {
+          "nombre": "Breakfast",
+          "plato": "Natural yoghurt, oats, walnuts and blueberries",
+          "foto": "/images/portal/desayuno.webp"
+        },
+        {
+          "nombre": "Lunch",
+          "plato": "Lentil and vegetable stew",
+          "foto": "/images/portal/comida.webp"
+        },
+        {
+          "nombre": "Dinner",
+          "plato": "Hake en papillote with brown rice",
+          "foto": "/images/portal/cena.webp"
+        }
+      ],
+      "macros": [
+        {
+          "nombre": "Protein",
+          "valor": "112 g"
+        },
+        {
+          "nombre": "Carbs",
+          "valor": "210 g"
+        },
+        {
+          "nombre": "Fat",
+          "valor": "64 g"
+        }
+      ],
+      "kcal": "1860 kcal"
+    }
+  },
+  "portal_roles": {
+    "_como_editar": "The portal inside on /profesionales/<rol> (Astor, 30/11): calendar, video call (informal for training and nutrition), and each specialty's own tools. Sample data; no prices, payments or prescriptions. The video call photos are generated (not real people).",
+    "titulo": "Your portal, inside",
+    "nota": "Illustrations with sample data.",
+    "entrenador": {
+      "agenda": {
+        "titulo": "Calendar",
+        "dia": "Thursday 16",
+        "citas": [
+          {
+            "hora": "07:30",
+            "paciente": "Daniel R.",
+            "tipo": "In-person session · strength"
+          },
+          {
+            "hora": "09:00",
+            "paciente": "Marta G.",
+            "tipo": "Video call · technique review"
+          },
+          {
+            "hora": "13:00",
+            "paciente": "Pablo S.",
+            "tipo": "New programme · 8 weeks"
+          },
+          {
+            "hora": "18:30",
+            "paciente": "Irene C.",
+            "tipo": "In-person session · running"
+          }
+        ],
+        "solicitud": "1 new request"
+      },
+      "videollamada": {
+        "titulo": "Video call",
+        "estado": "In progress",
+        "duracion": "12:05",
+        "paciente": "Marta G.",
+        "tu": "You",
+        "compartido_titulo": "Shared in the call",
+        "compartido": "Yesterday's session · 16 of 16 sets",
+        "foto": "/images/portal/videollamada-clienta.webp",
+        "foto_alt": "Woman in sportswear on a video call from her living room after training",
+        "foto_tu": "/images/portal/videollamada-entrenador.webp"
+      },
+      "ejercicios": {
+        "titulo": "Exercise library",
+        "extra": "With video and muscles",
+        "buscar": "Search by exercise or muscle",
+        "principal": "Primary",
+        "secundario": "Secondary",
+        "lista": [
+          {
+            "nombre": "Bench press",
+            "material": "Barbell",
+            "principal": [
+              "pecho"
+            ],
+            "secundario": [
+              "hombros",
+              "triceps"
+            ]
+          },
+          {
+            "nombre": "Squat",
+            "material": "Barbell",
+            "principal": [
+              "cuadriceps",
+              "gluteos"
+            ],
+            "secundario": [
+              "isquios",
+              "lumbar"
+            ]
+          },
+          {
+            "nombre": "Barbell row",
+            "material": "Barbell",
+            "principal": [
+              "dorsales"
+            ],
+            "secundario": [
+              "biceps",
+              "trapecio",
+              "hombros"
+            ]
+          },
+          {
+            "nombre": "Romanian deadlift",
+            "material": "Barbell",
+            "principal": [
+              "isquios",
+              "gluteos"
+            ],
+            "secundario": [
+              "lumbar",
+              "antebrazos"
+            ]
+          },
+          {
+            "nombre": "Plank",
+            "material": "No equipment",
+            "principal": [
+              "abdominales"
+            ],
+            "secundario": [
+              "oblicuos",
+              "hombros"
+            ]
+          }
+        ],
+        "musculos": {
+          "pecho": "Chest",
+          "hombros": "Shoulders",
+          "triceps": "Triceps",
+          "biceps": "Biceps",
+          "antebrazos": "Forearms",
+          "abdominales": "Abs",
+          "oblicuos": "Obliques",
+          "cuadriceps": "Quadriceps",
+          "gemelos": "Calves",
+          "trapecio": "Trapezius",
+          "dorsales": "Lats",
+          "lumbar": "Lower back",
+          "gluteos": "Glutes",
+          "isquios": "Hamstrings"
+        },
+        "delante": "Front",
+        "detras": "Back"
+      },
+      "plan": {
+        "titulo": "Programme",
+        "extra": "Strength · week 3 of 8",
+        "cliente": "Marta G.",
+        "dias": [
+          {
+            "dia": "M",
+            "sesion": "Strength · day A",
+            "detalle": "6 exercises · 55 min",
+            "hecho": true
+          },
+          {
+            "dia": "T",
+            "sesion": "Rest",
+            "detalle": "",
+            "hecho": null
+          },
+          {
+            "dia": "W",
+            "sesion": "Strength · day B",
+            "detalle": "5 exercises · 50 min",
+            "hecho": true
+          },
+          {
+            "dia": "T",
+            "sesion": "Easy run",
+            "detalle": "30 min · heart rate 130-145",
+            "hecho": true
+          },
+          {
+            "dia": "F",
+            "sesion": "Strength · day A",
+            "detalle": "6 exercises · 55 min",
+            "hecho": false
+          },
+          {
+            "dia": "S",
+            "sesion": "Mobility",
+            "detalle": "20 min",
+            "hecho": false
+          },
+          {
+            "dia": "S",
+            "sesion": "Rest",
+            "detalle": "",
+            "hecho": null
+          }
+        ],
+        "cumplido": "Sessions done this block",
+        "cumplido_valor": "11 of 12",
+        "cumplido_n": 0.92
+      },
+      "definicion": {
+        "titulo": "Marta G.'s programme",
+        "extra": "Strength · day A",
+        "asistente": "Draft from their goal",
+        "asistente_detalle": "You choose days, minutes, level and where they train; Kuova drafts the routine and you change, adjust or add exercises.",
+        "ajustes": [
+          "3 days a week",
+          "55 min",
+          "Intermediate",
+          "Gym"
+        ],
+        "ejercicios": [
+          {
+            "nombre": "Bench press",
+            "nota": "Lower the bar over 3 seconds and pause briefly on the chest.",
+            "series": [
+              [
+                "1",
+                "8",
+                "45",
+                "90 s"
+              ],
+              [
+                "2",
+                "8",
+                "45",
+                "90 s"
+              ],
+              [
+                "3",
+                "6",
+                "50",
+                "2 min"
+              ],
+              [
+                "4",
+                "6",
+                "50",
+                "2 min"
+              ]
+            ]
+          },
+          {
+            "nombre": "Barbell row",
+            "nota": "",
+            "series": [
+              [
+                "1-3",
+                "10",
+                "40",
+                "90 s"
+              ]
+            ]
+          }
+        ],
+        "cabecera": [
+          "Set",
+          "Reps",
+          "Kg",
+          "Rest"
+        ],
+        "anadir": "Add set",
+        "progresion": [
+          "More kg, fewer reps",
+          "Fewer kg, more reps"
+        ],
+        "nota_titulo": "Note for your client",
+        "enviar": "Send to client"
+      },
+      "revision": {
+        "titulo": "Prescribed and done",
+        "extra": "Yesterday's session · Marta G.",
+        "pautado": "Prescribed",
+        "hecho": "Done",
+        "ejercicios": [
+          {
+            "nombre": "Squat",
+            "marca": "",
+            "series": [
+              [
+                "6 × 70 kg",
+                "6 × 70 kg",
+                "igual"
+              ],
+              [
+                "6 × 70 kg",
+                "6 × 72.5 kg",
+                "mas"
+              ],
+              [
+                "6 × 70 kg",
+                "6 × 72.5 kg",
+                "mas"
+              ],
+              [
+                "6 × 70 kg",
+                "5 × 72.5 kg",
+                "menos"
+              ]
+            ]
+          },
+          {
+            "nombre": "Bench press",
+            "marca": "Different order",
+            "series": [
+              [
+                "8 × 45 kg",
+                "8 × 45 kg",
+                "igual"
+              ],
+              [
+                "8 × 45 kg",
+                "8 × 45 kg",
+                "igual"
+              ],
+              [
+                "6 × 50 kg",
+                "6 × 50 kg",
+                "igual"
+              ]
+            ]
+          },
+          {
+            "nombre": "Lateral raises",
+            "marca": "Added by your client",
+            "series": [
+              [
+                "—",
+                "12 × 8 kg",
+                "extra"
+              ]
+            ]
+          }
+        ],
+        "resumen": "You see what your client has completed, set by set, against what you prescribed"
+      },
+      "pdf": {
+        "titulo": "PDF report",
+        "extra": "Programme and history",
+        "texto": "Your client exports their programme set by set and what they trained over 1, 3 or 6 months, with a summary per exercise. Also as text, to paste wherever they like.",
+        "archivo": "kuova-training-6-months.pdf",
+        "cabecera": [
+          "Exercise",
+          "Sessions",
+          "Best set"
+        ],
+        "filas": [
+          [
+            "Squat",
+            "24",
+            "6 × 75 kg"
+          ],
+          [
+            "Bench press",
+            "23",
+            "6 × 52.5 kg"
+          ],
+          [
+            "Romanian deadlift",
+            "18",
+            "8 × 70 kg"
+          ],
+          [
+            "Barbell row",
+            "22",
+            "10 × 45 kg"
+          ]
+        ],
+        "periodos": [
+          "1 month",
+          "3 months",
+          "6 months",
+          "All"
+        ]
+      }
+    },
+    "dietista-nutricionista": {
+      "agenda": {
+        "titulo": "Calendar",
+        "dia": "Tuesday 14",
+        "citas": [
+          {
+            "hora": "09:30",
+            "paciente": "Laura M.",
+            "tipo": "Blood test review"
+          },
+          {
+            "hora": "11:00",
+            "paciente": "Daniel R.",
+            "tipo": "First appointment"
+          },
+          {
+            "hora": "16:00",
+            "paciente": "Pablo S.",
+            "tipo": "Follow-up video call"
+          },
+          {
+            "hora": "17:30",
+            "paciente": "Irene C.",
+            "tipo": "Weekly meal plan delivery"
+          }
+        ],
+        "solicitud": "1 new request"
+      },
+      "videollamada": {
+        "titulo": "Video call",
+        "estado": "In progress",
+        "duracion": "21:16",
+        "paciente": "Laura M.",
+        "tu": "You",
+        "compartido_titulo": "Shared in the call",
+        "compartido": "March blood test · ferritin and vitamin D",
+        "foto": "/images/portal/videollamada-paciente.webp",
+        "foto_alt": "Woman of about 38 on a video call from her living room",
+        "foto_tu": "/images/portal/videollamada-nutricionista.webp"
+      },
+      "semana": {
+        "titulo": "Weekly meal plan",
+        "extra": "Lunches · week 2",
+        "dias": [
+          {
+            "dia": "Monday",
+            "plato": "Lentil and vegetable stew",
+            "foto": "/images/portal/comida.webp",
+            "kcal": "640 kcal"
+          },
+          {
+            "dia": "Tuesday",
+            "plato": "Chicken and chickpea stew",
+            "foto": "/images/portal/receta-chicken-chickpea-stew.webp",
+            "kcal": "610 kcal"
+          },
+          {
+            "dia": "Wednesday",
+            "plato": "Cod with chickpeas",
+            "foto": "/images/portal/receta-cod-chickpea-stew.webp",
+            "kcal": "580 kcal"
+          },
+          {
+            "dia": "Thursday",
+            "plato": "Lentil curry",
+            "foto": "/images/portal/receta-lentil-curry.webp",
+            "kcal": "620 kcal"
+          },
+          {
+            "dia": "Friday",
+            "plato": "Garlic prawns with courgette",
+            "foto": "/images/portal/receta-garlic-prawns-zucchini.webp",
+            "kcal": "520 kcal"
+          },
+          {
+            "dia": "Saturday",
+            "plato": "Greek salad",
+            "foto": "/images/portal/receta-greek-salad.webp",
+            "kcal": "490 kcal"
+          }
+        ],
+        "tentempies_titulo": "Snacks",
+        "tentempies": [
+          {
+            "plato": "Greek yoghurt with kiwi",
+            "foto": "/images/portal/receta-greek-yogurt-kiwi.webp"
+          },
+          {
+            "plato": "Hummus with carrots",
+            "foto": "/images/portal/receta-hummus-carrots.webp"
+          }
+        ]
+      },
+      "macros": {
+        "titulo": "Macros",
+        "extra": "Daily average · week 2",
+        "kcal": "1860",
+        "kcal_unidad": "kcal a day",
+        "reparto": [
+          {
+            "nombre": "Protein",
+            "gramos": "112 g",
+            "pct": 24
+          },
+          {
+            "nombre": "Carbs",
+            "gramos": "210 g",
+            "pct": 45
+          },
+          {
+            "nombre": "Fat",
+            "gramos": "64 g",
+            "pct": 31
+          }
+        ],
+        "dias_titulo": "Protein per day",
+        "objetivo": "Target 110 g",
+        "objetivo_n": 110,
+        "dias": [
+          [
+            "M",
+            118
+          ],
+          [
+            "T",
+            104
+          ],
+          [
+            "W",
+            112
+          ],
+          [
+            "T",
+            96
+          ],
+          [
+            "F",
+            121
+          ],
+          [
+            "S",
+            108
+          ],
+          [
+            "S",
+            115
+          ]
+        ]
+      },
+      "planificador": {
+        "titulo": "Laura M.'s weekly meal plan",
+        "extra": "Draft · week 2",
+        "asistente": "Draft from their blood test and goals",
+        "asistente_detalle": "Kuova drafts the meal plan from what your patient shares with you; you change dishes, portions and notes before sending it.",
+        "fuera_titulo": "Outside the lab range, shared",
+        "fuera": [
+          "Vitamin D"
+        ],
+        "ajustes": [
+          [
+            "Allergies",
+            "Nuts"
+          ],
+          [
+            "Diet",
+            "Omnivore"
+          ],
+          [
+            "Budget",
+            "€50 a week"
+          ],
+          [
+            "Time per meal",
+            "30 min"
+          ]
+        ],
+        "comidas": [
+          "Breakfast",
+          "Lunch",
+          "Dinner"
+        ],
+        "dias": [
+          "M",
+          "T",
+          "W",
+          "T",
+          "F",
+          "S",
+          "S"
+        ],
+        "fotos": [
+          [
+            "desayuno",
+            "comida",
+            "cena"
+          ],
+          [
+            "receta-greek-yogurt-kiwi",
+            "receta-chicken-chickpea-stew",
+            "receta-greek-salad"
+          ],
+          [
+            "desayuno",
+            "receta-cod-chickpea-stew",
+            "receta-garlic-prawns-zucchini"
+          ],
+          [
+            "receta-greek-yogurt-kiwi",
+            "receta-lentil-curry",
+            "cena"
+          ],
+          [
+            "desayuno",
+            "receta-chicken-chickpea-stew",
+            "receta-greek-salad"
+          ],
+          [
+            "receta-greek-yogurt-kiwi",
+            "comida",
+            "receta-garlic-prawns-zucchini"
+          ],
+          [
+            "desayuno",
+            "receta-cod-chickpea-stew",
+            "cena"
+          ]
+        ],
+        "resumen": [
+          [
+            "Oily fish",
+            "3"
+          ],
+          [
+            "Pulses",
+            "4"
+          ],
+          [
+            "Red meat",
+            "1"
+          ],
+          [
+            "Cost",
+            "~€46"
+          ]
+        ],
+        "nota_titulo": "Note for your patient",
+        "nota": "Oily fish three days this week. We'll review it with your next blood test.",
+        "enviar": "Send to patient",
+        "envio": "It reaches their app with the recipes and the shopping list."
+      }
+    },
+    "medico": {
+      "agenda": {
+        "titulo": "Calendar",
+        "dia": "Monday 13",
+        "citas": [
+          {
+            "hora": "10:00",
+            "paciente": "Laura M.",
+            "tipo": "Video consultation · blood test review"
+          },
+          {
+            "hora": "11:30",
+            "paciente": "Javier P.",
+            "tipo": "In-person appointment"
+          },
+          {
+            "hora": "13:00",
+            "paciente": "Ana B.",
+            "tipo": "Video consultation · follow-up"
+          },
+          {
+            "hora": "17:00",
+            "paciente": "Pablo S.",
+            "tipo": "MRI review"
+          }
+        ],
+        "solicitud": "2 new requests"
+      },
+      "videollamada": {
+        "titulo": "Video consultation",
+        "estado": "In progress",
+        "duracion": "08:31",
+        "paciente": "Laura M.",
+        "tu": "Dr Vidal",
+        "compartido_titulo": "Shared in the consultation",
+        "compartido": "March blood test · 3 previous blood tests",
+        "foto": "/images/portal/videollamada-paciente.webp",
+        "foto_alt": "Woman of about 38 on a video call from her living room",
+        "foto_tu": "/images/portal/videollamada-profesional.webp"
+      },
+      "analiticas": {
+        "titulo": "Blood tests",
+        "extra": "Laura M. · March versus September",
+        "rango": "In green, the lab range",
+        "anterior": "Previous",
+        "marcadores": [
+          {
+            "nombre": "Glucose",
+            "valor": "89",
+            "antes": "92",
+            "unidad": "mg/dL",
+            "n": 89,
+            "m": 92,
+            "min": 70,
+            "max": 100,
+            "escala": [
+              55,
+              125
+            ],
+            "estado": "Within range"
+          },
+          {
+            "nombre": "LDL cholesterol",
+            "valor": "128",
+            "antes": "141",
+            "unidad": "mg/dL",
+            "n": 128,
+            "m": 141,
+            "min": 0,
+            "max": 130,
+            "escala": [
+              40,
+              190
+            ],
+            "estado": "Within range"
+          },
+          {
+            "nombre": "Ferritin",
+            "valor": "52",
+            "antes": "31",
+            "unidad": "µg/L",
+            "n": 52,
+            "m": 31,
+            "min": 30,
+            "max": 300,
+            "escala": [
+              0,
+              160
+            ],
+            "estado": "Within range"
+          },
+          {
+            "nombre": "Vitamin D",
+            "valor": "24.6",
+            "antes": "27.1",
+            "unidad": "ng/mL",
+            "n": 24.6,
+            "m": 27.1,
+            "min": 30,
+            "max": 100,
+            "escala": [
+              10,
+              60
+            ],
+            "estado": "Below range"
+          },
+          {
+            "nombre": "TSH",
+            "valor": "2.1",
+            "antes": "2.3",
+            "unidad": "mIU/L",
+            "n": 2.1,
+            "m": 2.3,
+            "min": 0.4,
+            "max": 4,
+            "escala": [
+              0,
+              5.5
+            ],
+            "estado": "Within range"
+          }
+        ],
+        "pie": "Your notes stay in your file; the patient decides which data you see."
+      }
+    },
+    "psicologo": {
+      "agenda": {
+        "titulo": "Calendar",
+        "dia": "Wednesday 15",
+        "citas": [
+          {
+            "hora": "10:00",
+            "paciente": "Irene C.",
+            "tipo": "Video call · follow-up"
+          },
+          {
+            "hora": "12:00",
+            "paciente": "Daniel R.",
+            "tipo": "First appointment"
+          },
+          {
+            "hora": "17:00",
+            "paciente": "Ana B.",
+            "tipo": "In-person session"
+          },
+          {
+            "hora": "18:30",
+            "paciente": "Pablo S.",
+            "tipo": "Video call · follow-up"
+          }
+        ],
+        "solicitud": "1 new request"
+      }
+    }
+  }
+}

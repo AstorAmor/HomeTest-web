@@ -2,6 +2,7 @@ import historial from "@/content/historial.json";
 import imagenes from "@/content/imagenes.json";
 import newsletter from "@/content/newsletter.json";
 import profesionales from "@/content/profesionales.json";
+import { profesionalesDe, UI_PRO } from "./profesionales";
 import quienes from "@/content/quienes-somos.json";
 import { getArticle } from "./knowledge";
 import { ESTRATEGIA_2027 } from "./launch";
@@ -24,6 +25,15 @@ const FIJAS: Record<string, DatosOg> = {
 
 // La dirección de la página (sin la barra inicial), partida en trozos: ["longevidad"], ["biomarcadores", "ferritina"]...
 export function datosOg(ruta: string[]): DatosOg | null {
+  // En inglés, solo /en/profesionales y sus especialidades (desde el 30/11)
+  if (ruta[0] === "en") {
+    const [, a, b, ...resto] = ruta;
+    if (a !== "profesionales" || resto.length) return null;
+    const en = profesionalesDe("en");
+    if (!b) return { titulo: en.titulo, categoria: "For professionals" };
+    const r = en.roles.find((x) => x.id === b);
+    return r ? { titulo: en.paginas[r.id as keyof typeof en.paginas].titulo, categoria: UI_PRO.en.kuova_para(r.corto) } : null;
+  }
   const [a, b, ...resto] = ruta;
   if (resto.length) return null;
   if (!b) {

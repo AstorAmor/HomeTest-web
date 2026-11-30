@@ -14,7 +14,7 @@ import RielPasos from "./RielPasos";
 import InformeLaboratorio from "./InformeLaboratorio";
 import IconoPro from "../estrategia/IconoPro";
 import type { Portada } from "@/lib/content";
-import type { Lang } from "@/lib/i18n";
+import { localePath, type Lang } from "@/lib/locale";
 
 // Portada de la estrategia 2027 (encargo web de la revisión integral del 27/11/2026, tarea W3).
 // Orden (comentarios de Astor del 28/11): promesa · el problema (Hoy / Con Kuova), con la órbita de datos
@@ -32,7 +32,7 @@ const etiqueta = "text-xs font-semibold uppercase tracking-[0.18em]";
 export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang }) {
   return (
     <>
-      <Hero copy={copy.hero} />
+      <Hero copy={copy.hero} lang={lang} />
       {/* La analítica va lo primero tras la promesa (Astor, 30/11: «el valor son las analíticas») */}
       <MasLejos copy={copy.mas_lejos} lang={lang} />
       <Problema copy={copy.problema} orbita={copy.hero.orbita} />
@@ -40,7 +40,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
       <Visor copy={copy.recorrido.visor} />
       <Informes copy={copy.recorrido.informes} />
       <Profesionales copy={copy.profesionales} />
-      <FranjaPro copy={copy.franja_pro} />
+      <FranjaPro copy={copy.franja_pro} lang={lang} />
       <Compromisos copy={copy.compromisos} />
       <Quien copy={copy.quien} />
       <Preguntas copy={copy.preguntas} />
@@ -51,7 +51,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
 
 // 1. La promesa, con el vídeo de la portada de fondo, sin nada delante.
 // El velo crema es más denso en el móvil (de arriba abajo) para que el subtítulo se lea sobre el vídeo.
-function Hero({ copy }: { copy: Portada["hero"] }) {
+function Hero({ copy, lang }: { copy: Portada["hero"]; lang: Lang }) {
   return (
     <section className="relative isolate flex min-h-screen min-h-[100svh] flex-col overflow-hidden bg-bg-soft">
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -74,7 +74,7 @@ function Hero({ copy }: { copy: Portada["hero"] }) {
               <a href="#lista-de-espera" className={`${boton} bg-accent text-on-accent hover:bg-accent-hover`}>
                 {copy.cta}
               </a>
-              <Link href="/profesionales" className={`${boton} border border-accent/20 bg-white/50 text-accent backdrop-blur hover:bg-white/75`}>
+              <Link href={localePath(lang, "/profesionales")} className={`${boton} border border-accent/20 bg-white/50 text-accent backdrop-blur hover:bg-white/75`}>
                 {copy.cta_2}
               </Link>
             </div>
@@ -332,7 +332,7 @@ function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
 }
 
 // 5. Franja para profesionales: una frase y el enlace
-function FranjaPro({ copy }: { copy: Portada["franja_pro"] }) {
+function FranjaPro({ copy, lang }: { copy: Portada["franja_pro"]; lang: Lang }) {
   return (
     <section className="bg-accent py-12 text-on-accent sm:py-14">
       <Container>
@@ -341,7 +341,7 @@ function FranjaPro({ copy }: { copy: Portada["franja_pro"] }) {
             <p className="font-display text-2xl sm:text-3xl">{copy.texto}</p>
             <p className="mt-3 max-w-2xl text-sm text-on-accent/70">{copy.sub}</p>
           </div>
-          <Link href="/profesionales" className={`${boton} shrink-0 bg-gold text-ink hover:bg-[#d6b47f]`}>
+          <Link href={localePath(lang, "/profesionales")} className={`${boton} shrink-0 bg-gold text-ink hover:bg-[#d6b47f]`}>
             {copy.enlace}
           </Link>
         </div>

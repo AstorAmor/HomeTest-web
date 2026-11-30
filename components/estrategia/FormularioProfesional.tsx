@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
-import c from "@/content/profesionales.json";
+import type { Profesionales } from "@/lib/profesionales";
+import type { Lang } from "@/lib/locale";
 import { COMUNIDADES } from "@/lib/espera";
 import { datosDeLlegada, medir } from "@/lib/medicion";
 
@@ -12,8 +13,7 @@ type Estado = "idle" | "sending" | "done" | "error";
 // por /api/waitlist con tipo=profesional (necesita la migración pendiente
 // supabase/pendiente/20261127120000_waitlist_interes_profesionales.sql; sin ella se guarda solo el email).
 // Textos en content/profesionales.json → "formulario".
-export default function FormularioProfesional({ origen, profesion }: { origen: string; profesion?: string }) {
-  const f = c.formulario;
+export default function FormularioProfesional({ f, lang, origen, profesion }: { f: Profesionales["formulario"]; lang: Lang; origen: string; profesion?: string }) {
   const [estado, setEstado] = useState<Estado>("idle");
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
@@ -33,7 +33,7 @@ export default function FormularioProfesional({ origen, profesion }: { origen: s
           comunidad: form.get("comunidad"),
           tipo: "profesional",
           origen,
-          lang: "es",
+          lang,
           ...datosDeLlegada(),
         }),
       });
