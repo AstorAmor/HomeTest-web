@@ -688,3 +688,13 @@ html:has(.prelaunch-home) body {
 @media (max-width: 639px) and (prefers-reduced-motion: reduce) {
   .mazo-reloj > * { transition: none; }
 }
+
+/* Los cuatro pasos de la portada en el móvil (components/portada/CarrilPasos.tsx): un carril que se desliza
+   de lado, sin barra de desplazamiento a la vista. A partir de lg deja de ser carril (lg:block). */
+.carril-pasos {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.carril-pasos::-webkit-scrollbar {
+  display: none;
+}

@@ -148,7 +148,7 @@
   },
   "recorrido": {
     "eyebrow": "How it works",
-    "titulo": "Four steps to take charge of your health",
+    "titulo": "Measure, log, understand, act",
     "destacado": "",
     "paso": "Step",
     "nota": "Illustrations with sample data.",
@@ -157,12 +157,7 @@
         "id": "mide",
         "etiqueta": "Measure",
         "titulo": "Know your baseline",
-        "texto": "Book your appointment in the app and get a comprehensive blood test at a collection centre. Your results go straight into your record, each against the lab's range and your own history.",
-        "puntos": [
-          "Heart, metabolism, nutrients, thyroid and hormones",
-          "Booked in the app; blood draw at a centre",
-          "Every marker, with its history"
-        ],
+        "texto": "A blood test at a centre; the results go into your record on their own.",
         "imagen": "/images/inicio/laboratorio.jpg",
         "imagen_alt": "Gloved hands with a pipette over a plate in a laboratory",
         "encuadre": "50% 45%",
@@ -254,12 +249,7 @@
         "id": "registra",
         "etiqueta": "Log",
         "titulo": "Your day to day, logged",
-        "texto": "What your watch measures comes in on its own: sleep, heart rate and activity. You add the rest: a check-in that takes seconds and your reports and medical images, with a photo or a PDF.",
-        "puntos": [
-          "Sleep, heart rate and activity from your watch",
-          "Energy and mood, from 0 to 10",
-          "X-rays, MRIs and reports, in one place"
-        ],
+        "texto": "Your watch, a check-in that takes seconds and your reports.",
         "imagen": "/images/portada/mide-pulsera.webp",
         "imagen_alt": "Arm of a person walking on a path at sunrise, with a green activity band on the wrist",
         "encuadre": "50% 50%",
@@ -334,13 +324,8 @@
       {
         "id": "entiende",
         "etiqueta": "Understand",
-        "titulo": "Your data, with its meaning and context",
-        "texto": "Every biomarker, against your lab's range and your own history, next to how you slept, trained and ate.",
-        "puntos": [
-          "Every value, against its range and your history",
-          "What has changed since your last lab test",
-          "Lab test, watch and check-in on one timeline"
-        ],
+        "titulo": "Your data, in context",
+        "texto": "Every value, against its range and your history.",
         "imagen": "/images/inicio/microscopio.jpg",
         "imagen_alt": "Microscope objectives against a dark green background",
         "encuadre": "50% 40%",
@@ -384,12 +369,7 @@
         "id": "actua",
         "etiqueta": "Act",
         "titulo": "A plan that starts from your data",
-        "texto": "Your nutritionist and your trainer prepare your diet and your training with what you share with them. Months later you repeat the blood test and see what has changed.",
-        "puntos": [
-          "Weekly menu, with photos and macros",
-          "Training, set by set",
-          "New blood test: each biomarker against the last one"
-        ],
+        "texto": "Your nutritionist and your trainer work with what you share with them.",
         "imagen": "/images/inicio/press-banca.jpg",
         "imagen_alt": "Man doing a dumbbell bench press in a gym",
         "encuadre": "50% 30%",
@@ -675,7 +655,10 @@
           "dentro": true
         }
       ]
-    }
+    },
+    "anterior": "Previous step",
+    "siguiente": "Next step",
+    "de": "of"
   },
   "profesionales": {
     "eyebrow": "With your professionals",

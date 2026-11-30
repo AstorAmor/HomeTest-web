@@ -148,7 +148,7 @@
   },
   "recorrido": {
     "eyebrow": "Cómo funciona",
-    "titulo": "Cuatro pasos para tomar las riendas de tu salud",
+    "titulo": "Mide, registra, entiende, actúa",
     "destacado": "",
     "paso": "Paso",
     "nota": "Ilustraciones con datos de ejemplo.",
@@ -157,12 +157,7 @@
         "id": "mide",
         "etiqueta": "Mide",
         "titulo": "Conoce tu punto de partida",
-        "texto": "Solicita tu cita desde la app y hazte una analítica de sangre completa en un centro de extracción. Tus resultados llegan solos a tu historial, cada uno frente al rango del laboratorio y a tu propio histórico.",
-        "puntos": [
-          "Corazón, metabolismo, nutrientes, tiroides y hormonas",
-          "Cita desde la app; extracción en un centro",
-          "Cada marcador, con su histórico"
-        ],
+        "texto": "Una analítica en un centro; los resultados llegan solos a tu historial.",
         "imagen": "/images/inicio/laboratorio.jpg",
         "imagen_alt": "Manos con guantes y una pipeta sobre una placa en un laboratorio",
         "encuadre": "50% 45%",
@@ -254,12 +249,7 @@
         "id": "registra",
         "etiqueta": "Registra",
         "titulo": "Tu día a día, registrado",
-        "texto": "Lo que mide tu reloj llega solo: sueño, pulso y actividad. Tú añades el resto: un check-in de unos segundos y tus informes e imágenes médicas, con una foto o un PDF.",
-        "puntos": [
-          "Sueño, pulso y actividad desde tu reloj",
-          "Energía y ánimo, de 0 a 10",
-          "Radiografías, resonancias e informes, en un mismo sitio"
-        ],
+        "texto": "Tu reloj, un check-in de segundos y tus informes.",
         "imagen": "/images/portada/mide-pulsera.webp",
         "imagen_alt": "Brazo de una persona que camina por un sendero al amanecer, con una pulsera de actividad verde en la muñeca",
         "encuadre": "50% 50%",
@@ -334,13 +324,8 @@
       {
         "id": "entiende",
         "etiqueta": "Entiende",
-        "titulo": "Tus datos, con su significado y su contexto",
-        "texto": "Cada biomarcador, frente al rango de tu laboratorio y a tu propio histórico, junto a cómo has dormido, entrenado y comido.",
-        "puntos": [
-          "Cada valor, frente a su rango y a tu histórico",
-          "Qué ha cambiado desde tu última analítica",
-          "Analítica, reloj y check-in en una misma línea"
-        ],
+        "titulo": "Tus datos, con su contexto",
+        "texto": "Cada valor, frente a su rango y a tu histórico.",
         "imagen": "/images/inicio/microscopio.jpg",
         "imagen_alt": "Objetivos de un microscopio sobre fondo verde oscuro",
         "encuadre": "50% 40%",
@@ -384,12 +369,7 @@
         "id": "actua",
         "etiqueta": "Actúa",
         "titulo": "Un plan que parte de tus datos",
-        "texto": "Tu nutricionista y tu preparador físico preparan tu dieta y tu entrenamiento con lo que les compartes. Meses después repites la analítica y ves qué ha cambiado.",
-        "puntos": [
-          "Menú semanal, con fotos y macros",
-          "Entrenamiento serie a serie",
-          "Nueva analítica: cada biomarcador frente al anterior"
-        ],
+        "texto": "Tu nutricionista y tu preparador físico trabajan con lo que les compartes.",
         "imagen": "/images/inicio/press-banca.jpg",
         "imagen_alt": "Hombre haciendo press de banca con mancuernas en un gimnasio",
         "encuadre": "50% 30%",
@@ -675,7 +655,10 @@
           "dentro": true
         }
       ]
-    }
+    },
+    "anterior": "Paso anterior",
+    "siguiente": "Paso siguiente",
+    "de": "de"
   },
   "profesionales": {
     "eyebrow": "Con tus profesionales",

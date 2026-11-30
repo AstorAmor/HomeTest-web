@@ -12,6 +12,8 @@ import MedallonEdad from "./MedallonEdad";
 import AreasAnalitica from "./AreasAnalitica";
 import RielPasos from "./RielPasos";
 import Plegable from "./Plegable";
+import CarrilPasos from "./CarrilPasos";
+import PanelPaso from "./PanelPaso";
 import InformeLaboratorio from "./InformeLaboratorio";
 import IconoPro from "../estrategia/IconoPro";
 import type { Portada } from "@/lib/content";
@@ -137,69 +139,68 @@ function Problema({ copy, orbita }: { copy: Portada["problema"]; orbita: Portada
   );
 }
 
-// 3. Mide · Registra · Entiende · Actúa. Desde el 30/11 (Astor, a la manera de Lucis), cada paso es una
-// tarjeta oscura con la foto a sangre de fondo, el texto encima a la izquierda y las tarjetas de cristal de
-// la app a la derecha (EscenaSola). La cabecera de cada tarjeta (número y título) es una franja fija: en
-// pantallas anchas y altas las tarjetas se quedan arriba y la siguiente sube y se posa encima dejando a la
-// vista la franja de las anteriores, así que al bajar se van acumulando los títulos de los pasos ya vistos
-// (.paso-apilado en globals.css: solo CSS). En el móvil, una debajo de otra, con la escena bajo el texto.
+// 5. Mide · Registra · Entiende · Actúa. Cada paso es una tarjeta oscura con la foto a sangre de fondo
+// (Astor, 30/11, a la manera de Lucis): etiqueta, titular, una frase y un panel, sin viñetas (bloque M5).
+// En el móvil, un paso a la vista y los demás deslizando (CarrilPasos), con un panel sencillo y de letra
+// legible (PanelPaso). En pantallas anchas y altas las tarjetas se apilan al bajar, cada una dejando a la
+// vista la franja de las anteriores (.paso-apilado en globals.css), con las escenas animadas a la derecha.
 function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
   return (
     <section id="como-funciona" className="scroll-mt-20 bg-bg-soft">
       <Container>
-        <Reveal className="mx-auto max-w-2xl pt-14 text-center sm:pt-24">
+        <Reveal className="mx-auto max-w-2xl pt-10 text-center sm:pt-24">
           <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
-          <h2 className="mt-4 text-balance font-display text-4xl font-normal tracking-tight text-text sm:text-6xl">
-            {copy.titulo}{copy.destacado && <span className="text-accent-light"> {copy.destacado}</span>}
+          <h2 className={`mt-3 sm:text-6xl ${h2}`}>
+            {copy.titulo}
+            {copy.destacado && <span className="text-accent-light"> {copy.destacado}</span>}
           </h2>
         </Reveal>
-        <div className="pb-6 pt-6 sm:pt-10">
-        <RielPasos pasos={copy.pasos.map((p) => ({ id: p.id, titulo: p.titulo }))} />
-        <ol>
-          {copy.pasos.map((paso, i) => (
-            <li
-              key={paso.id}
-              id={paso.id}
-              style={{ "--paso": i } as CSSProperties}
-              className="paso-apilado relative isolate mb-5 scroll-mt-24 overflow-hidden rounded-[2rem] bg-ink text-[#F0EFE6] shadow-[0_-24px_50px_-30px_rgb(14_42_36/0.6)] lg:mb-6 lg:flex lg:flex-col lg:last:mb-0"
-            >
-              {/* La foto de fondo, con un velo oscuro: más denso a la izquierda (el texto) y arriba (la franja) */}
-              <Image src={paso.imagen} alt={paso.imagen_alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="-z-20 object-cover" style={{ objectPosition: paso.encuadre }} />
-              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/90 via-ink/75 to-ink/90 lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/60 lg:to-ink/25" />
-              <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-ink/70 to-transparent" />
+        <div className="pb-4 pt-6 sm:pt-10 lg:pb-6">
+          <RielPasos pasos={copy.pasos.map((p) => ({ id: p.id, titulo: p.titulo }))} />
+          <CarrilPasos
+            etiquetas={copy.pasos.map((p) => p.etiqueta)}
+            textos={{ nombre: copy.eyebrow, paso: copy.paso, de: copy.de, anterior: copy.anterior, siguiente: copy.siguiente }}
+          >
+            {copy.pasos.map((paso, i) => (
+              <li
+                key={paso.id}
+                id={paso.id}
+                aria-roledescription="slide"
+                aria-label={`${i + 1} ${copy.de} ${copy.pasos.length}: ${paso.etiqueta}`}
+                style={{ "--paso": i } as CSSProperties}
+                className="paso-apilado relative isolate flex w-[88%] shrink-0 snap-center scroll-mt-24 flex-col overflow-hidden rounded-[2rem] bg-ink text-[#F0EFE6] lg:mb-6 lg:w-auto lg:shadow-[0_-24px_50px_-30px_rgb(14_42_36/0.6)] lg:last:mb-0"
+              >
+                {/* La foto de fondo, con un velo oscuro: más denso a la izquierda (el texto) y arriba (la franja) */}
+                <Image src={paso.imagen} alt={paso.imagen_alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="-z-20 object-cover" style={{ objectPosition: paso.encuadre }} />
+                <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/90 via-ink/75 to-ink/90 lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/60 lg:to-ink/25" />
+                <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-ink/70 to-transparent" />
 
-              {/* La franja: lo que queda a la vista cuando la tarjeta siguiente se posa encima */}
-              <div className="paso-franja flex h-14 shrink-0 items-center gap-4 border-b border-white/10 px-6 sm:px-10 lg:px-12">
-                <span className="font-display text-lg tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
-                {/* En el móvil no se apilan: la franja lleva solo la etiqueta, para no repetir el título */}
-                <p aria-hidden className="hidden min-w-0 flex-1 truncate text-lg font-medium lg:block">{paso.titulo}</p>
-                <span className={`${etiqueta} text-[#F0EFE6]/55 lg:ml-0`}>{paso.etiqueta}</span>
-              </div>
+                {/* La franja: lo que queda a la vista cuando la tarjeta siguiente se posa encima */}
+                <div className="paso-franja flex h-12 shrink-0 items-center gap-4 border-b border-white/10 px-5 sm:px-10 lg:h-14 lg:px-12">
+                  <span className="font-display text-lg tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
+                  {/* En el móvil no se apilan: la franja lleva solo la etiqueta, para no repetir el título */}
+                  <p aria-hidden className="hidden min-w-0 flex-1 truncate text-lg font-medium lg:block">
+                    {paso.titulo}
+                  </p>
+                  <span className={`${etiqueta} text-[#F0EFE6]/70 lg:ml-0`}>{paso.etiqueta}</span>
+                </div>
 
-              <div className="grid flex-1 items-center gap-8 p-6 pt-7 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:px-12 lg:py-8">
-                <Reveal>
-                  <h3 className="paso-titulo font-display text-3xl font-normal leading-[1.1] tracking-tight sm:text-[2.6rem]">{paso.titulo}</h3>
-                  <p className="paso-texto mt-4 max-w-lg text-[17px] text-[#F0EFE6]/80">{paso.texto}</p>
-                  <ul className="paso-puntos mt-5 space-y-2.5">
-                    {paso.puntos.map((punto) => (
-                      <li key={punto} className="flex items-start gap-3 text-[15px]">
-                        <svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 shrink-0 text-[#83D6B4]" aria-hidden>
-                          <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
-                          <path d="M6.3 10.2l2.4 2.4 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        {punto}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-                {/* Sin aparición propia: la tarjeta del paso no debe verse vacía ni un momento */}
-                <EscenaSola escena={paso.escena} />
-              </div>
-            </li>
-          ))}
-        </ol>
+                <div className="grid flex-1 content-start items-center gap-5 p-5 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:content-normal lg:gap-12 lg:px-12 lg:py-8">
+                  <div>
+                    <h3 className="paso-titulo font-display text-[1.7rem] font-normal leading-[1.1] tracking-tight sm:text-[2.6rem]">{paso.titulo}</h3>
+                    <p className="paso-texto mt-3 max-w-lg text-base text-[#F0EFE6]/85 sm:text-[17px] lg:mt-4">{paso.texto}</p>
+                  </div>
+                  <div className="lg:hidden">
+                    <PanelPaso id={paso.id} pasos={copy.pasos} />
+                  </div>
+                  {/* Sin aparición propia: la tarjeta del paso no debe verse vacía ni un momento */}
+                  <EscenaSola escena={paso.escena} className="hidden lg:block" />
+                </div>
+              </li>
+            ))}
+          </CarrilPasos>
         </div>
-        <p className="pb-10 text-center text-xs text-text-muted">{copy.nota}</p>
+        <p className="pb-8 text-center text-xs text-text-muted">{copy.nota}</p>
       </Container>
     </section>
   );
