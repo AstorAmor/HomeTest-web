@@ -56,6 +56,8 @@ La web nueva del encargo del 27/11/2026 (`Revisión integral 2026-11-27/01 Encar
 - **En local** está encendida por defecto (`npm run dev`); con `NEXT_PUBLIC_ESTRATEGIA_2027=false` se ve la web de hoy. En `proyectos/.claude/launch.json`, la configuración «hometest-web-estrategia» (puerto 3003) la sirve encendida y sin pre-lanzamiento.
 - **Antes de encenderla:** aplicar en Supabase `supabase/pendiente/20261127120000_waitlist_interes_profesionales.sql` (sin ella la lista de espera guarda solo el email, sin origen, interés ni los datos del profesional); crear en Brevo la plantilla de bienvenida (`content/correo-bienvenida.md`) y poner su número en `BREVO_PLANTILLA_BIENVENIDA` (sin ella no se envía nada); y, si hay revisor médico confirmado, rellenarlo en `lib/autoria.ts`.
 
+**Un segundo interruptor, `NEXT_PUBLIC_PORTADA_MOTIVOS`** (`PORTADA_MOTIVOS` en `lib/launch.ts`, bloque M del 30/11): el bloque «¿Cuál es tu motivo?» de la portada (`portada.json` → `motivos`, `components/portada/Motivos.tsx`). Apagado en kuovahealth.com hasta que Astor apruebe los cinco textos; encendido en local y en la vista previa de la rama. Se enciende igual: la variable a `true` en Vercel (Production) y volver a publicar.
+
 Qué depende del interruptor (con él apagado, las páginas nuevas dan 404 y no salen en el sitemap):
 
 | Qué | Dónde |

@@ -11,6 +11,7 @@ const DIRECCION_VERCEL = [{ type: "host", value: "hometest-web.vercel.app" }];
 if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "estrategia-2027") {
   process.env.NEXT_PUBLIC_ESTRATEGIA_2027 = "true";
   process.env.NEXT_PUBLIC_ESTRATEGIA_2027_EN = "true";
+  process.env.NEXT_PUBLIC_PORTADA_MOTIVOS = "true";
   process.env.NEXT_PUBLIC_PRELAUNCH = "false";
 }
 
