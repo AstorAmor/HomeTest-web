@@ -39,7 +39,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
       <Recorrido copy={copy.recorrido} />
       <Visor copy={copy.recorrido.visor} lang={lang} />
       <Informes copy={copy.recorrido.informes} />
-      <Raices copy={copy.raices} lang={lang} />
+      <Raices copy={copy.raices} />
       <Profesionales copy={copy.profesionales} />
       <FranjaPro copy={copy.franja_pro} lang={lang} />
       <Compromisos copy={copy.compromisos} />
@@ -256,11 +256,11 @@ function Informes({ copy }: { copy: Portada["recorrido"]["informes"] }) {
   );
 }
 
-// Tus raíces (Astor, 01/12), bajo imágenes e informes: el cuestionario de antecedentes, la asesoría genética
-// y, cuando tiene sentido, el análisis genético, que pide el asesor (RD 942/2025: el análisis genético
-// necesita petición). A la derecha, un árbol de tres generaciones con la notación de los asesores
+// Tus raíces (Astor, 01/12), bajo imágenes e informes: cuestionario de antecedentes, asesoría genética,
+// análisis genético y consulta explicativa. Sin enlace a las preguntas (Astor). El análisis lo valora y lo
+// pide el asesor (RD 942/2025: el análisis genético necesita petición). A la derecha, un árbol de tres generaciones con la notación de los asesores
 // (cuadrados y círculos; rellenos, los familiares con antecedentes). Datos de ejemplo.
-function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
+function Raices({ copy }: { copy: Portada["raices"] }) {
   // [x, y, círculo, con antecedentes]
   const nodos: [number, number, boolean, boolean][] = [
     [60, 22, false, false], [110, 22, true, true], [210, 22, false, false], [260, 22, true, false],
@@ -276,13 +276,9 @@ function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
               <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
               <h2 className="mt-4 text-balance font-display text-3xl font-normal tracking-tight text-text sm:text-5xl">{copy.titulo}</h2>
               <p className="mt-5 max-w-md text-text-muted">{copy.texto}</p>
-              <Link href={localePath(lang, "/conoce-tus-raices")} className="mt-6 inline-flex text-sm font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
-                {copy.enlace} →
-              </Link>
             </div>
             <div className="rounded-3xl bg-surface p-5 shadow-[0_30px_60px_-40px_rgb(14_42_36/0.5)] sm:p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">{copy.arbol}</p>
-              <svg viewBox="0 0 300 170" className="mt-4 w-full" aria-hidden>
+              <svg viewBox="0 0 300 170" className="w-full" aria-hidden>
                 <g stroke="currentColor" className="text-text/30" strokeWidth="1.5" fill="none">
                   <path d="M60 22H110M85 22V60H35V82M85 60V82M210 22H260M235 22V82M85 82V112H235V82M160 112V142" />
                 </g>
@@ -298,8 +294,16 @@ function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
               <ol className="mt-5 grid gap-2">
                 {copy.pasos.map((p, i) => (
                   <li key={p} className="flex items-center gap-2.5 rounded-xl border border-border px-3 py-2 text-[13px] text-text">
+                    {/* La asesoría, con una persona (Astor, 01/12); el resto, numerados */}
                     <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${i === 1 ? "bg-accent text-on-accent" : "bg-accent/10 text-accent"}`}>
-                      {i === 1 ? <IconoPro id="genetica" className="h-3.5 w-3.5" /> : i + 1}
+                      {i === 1 ? (
+                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                          <circle cx="12" cy="8" r="3.5" />
+                          <path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5" />
+                        </svg>
+                      ) : (
+                        i + 1
+                      )}
                     </span>
                     {p}
                   </li>

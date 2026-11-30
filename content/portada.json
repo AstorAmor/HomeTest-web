@@ -870,14 +870,13 @@
   },
   "raices": {
     "eyebrow": "Tus raíces",
-    "titulo": "Tu historia familiar, también en tu historial",
-    "texto": "Empieza por el cuestionario de antecedentes familiares de cáncer y corazón. Si tus respuestas lo aconsejan, un asesor genético lo revisa contigo y, cuando tiene sentido, te pide un análisis genético. El resultado queda en tu historial, junto a lo demás.",
-    "enlace": "Ver las preguntas",
-    "arbol": "Tu familia, en tres generaciones",
+    "titulo": "Tu historia familiar tiene mucho que contar",
+    "texto": "Un cuestionario de antecedentes. Según tus respuestas, un asesor genético puede revisarlo contigo y valorar pruebas complementarias para arrojar más luz sobre tu situación.",
     "pasos": [
       "Cuestionario de antecedentes",
       "Asesoría genética",
-      "Análisis genético, si tiene sentido"
+      "Análisis genético",
+      "Consulta explicativa"
     ]
   }
 }

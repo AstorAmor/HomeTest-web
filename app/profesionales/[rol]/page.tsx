@@ -10,7 +10,7 @@ import Container from "@/components/ui/Container";
 import es from "@/content/profesionales.json";
 import { getLang, localePath } from "@/lib/i18n";
 import { profesionalesDe, UI_PRO } from "@/lib/profesionales";
-import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { ESTRATEGIA_2027, ESTRATEGIA_2027_EN } from "@/lib/launch";
 import { imagenOg } from "@/lib/og";
 import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
@@ -39,7 +39,7 @@ export function generateMetadata({ params }: { params: { rol: string } }): Metad
   if (!d) return {};
   const title = tituloSeo(d.p.titulo_seo);
   const url = localePath(getLang(), `/profesionales/${params.rol}`);
-  return { title, description: d.p.descripcion, alternates: { canonical: url, languages: { es: `/profesionales/${params.rol}`, en: `/en/profesionales/${params.rol}` } }, ...tarjetaSocial(title, d.p.descripcion, url, imagenOg(url)?.url) };
+  return { title, description: d.p.descripcion, alternates: { canonical: url, ...(ESTRATEGIA_2027_EN ? { languages: { es: `/profesionales/${params.rol}`, en: `/en/profesionales/${params.rol}` } } : {}) }, ...tarjetaSocial(title, d.p.descripcion, url, imagenOg(url)?.url) };
 }
 
 export default function PaginaRol({ params }: { params: { rol: string } }) {

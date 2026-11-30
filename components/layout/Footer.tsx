@@ -3,7 +3,7 @@ import Container from "../ui/Container";
 import Logo from "../ui/Logo";
 import { getContent } from "@/lib/content";
 import { getLang, localePath } from "@/lib/i18n";
-import { ESTRATEGIA_2027, NEWSLETTER } from "@/lib/launch";
+import { ESTRATEGIA_2027, ESTRATEGIA_2027_EN, NEWSLETTER } from "@/lib/launch";
 
 // Estrategia 2027 (encargo web, W4-W7): las páginas nuevas, solo en español y con el interruptor encendido
 const NUEVAS: Record<string, { label: string; href: string }[]> = {
@@ -30,7 +30,7 @@ export default function Footer() {
   const footer =
     ESTRATEGIA_2027 && lang === "es"
       ? { ...textos, columnas: textos.columnas.map((c) => ({ ...c, enlaces: c.titulo === "Empresa" ? [...(NUEVAS[c.titulo] ?? []), ...c.enlaces] : [...c.enlaces, ...(NUEVAS[c.titulo] ?? [])] })) }
-      : ESTRATEGIA_2027
+      : ESTRATEGIA_2027_EN
         ? { ...textos, columnas: textos.columnas.map((c) => ({ ...c, enlaces: c.titulo === "Company" ? [...(NUEVAS_EN[c.titulo] ?? []), ...c.enlaces] : [...c.enlaces, ...(NUEVAS_EN[c.titulo] ?? [])] })) }
         : textos;
 

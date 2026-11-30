@@ -10,7 +10,7 @@ import IconoPro from "@/components/estrategia/IconoPro";
 import Container from "@/components/ui/Container";
 import { getLang, localePath } from "@/lib/i18n";
 import { profesionalesDe, UI_PRO } from "@/lib/profesionales";
-import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { ESTRATEGIA_2027, ESTRATEGIA_2027_EN } from "@/lib/launch";
 import { imagenOg } from "@/lib/og";
 import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 
@@ -25,7 +25,7 @@ export function generateMetadata(): Metadata {
   const lang = getLang();
   const c = profesionalesDe(lang);
   const title = tituloSeo(c.titulo_seo);
-  return { title, description: c.descripcion, alternates: { canonical: localePath(lang, "/profesionales"), languages: { es: "/profesionales", en: "/en/profesionales" } }, ...tarjetaSocial(title, c.descripcion, localePath(lang, "/profesionales"), imagenOg(localePath(lang, "/profesionales"))?.url) };
+  return { title, description: c.descripcion, alternates: { canonical: localePath(lang, "/profesionales"), ...(ESTRATEGIA_2027_EN ? { languages: { es: "/profesionales", en: "/en/profesionales" } } : {}) }, ...tarjetaSocial(title, c.descripcion, localePath(lang, "/profesionales"), imagenOg(localePath(lang, "/profesionales"))?.url) };
 }
 
 export default function Profesionales() {

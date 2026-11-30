@@ -870,14 +870,13 @@
   },
   "raices": {
     "eyebrow": "Your roots",
-    "titulo": "Your family history, in your record too",
-    "texto": "Start with the family history questionnaire on cancer and heart disease. If your answers point that way, a genetic counsellor reviews them with you and, when it makes sense, requests a genetic test. The result stays in your record, next to everything else.",
-    "enlace": "See the questions",
-    "arbol": "Your family, across three generations",
+    "titulo": "Your family history has a lot to tell",
+    "texto": "A family history questionnaire. Depending on your answers, a genetic counsellor can review it with you and consider further tests to shed more light on your situation.",
     "pasos": [
       "Family history questionnaire",
       "Genetic counselling",
-      "Genetic test, when it makes sense"
+      "Genetic test",
+      "Explanatory consultation"
     ]
   }
 }

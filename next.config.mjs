@@ -10,7 +10,15 @@ const DIRECCION_VERCEL = [{ type: "host", value: "hometest-web.vercel.app" }];
 // del panel de Vercel. Solo cambia cómo se compila esa rama; kuovahealth.com sigue igual.
 if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "estrategia-2027") {
   process.env.NEXT_PUBLIC_ESTRATEGIA_2027 = "true";
+  process.env.NEXT_PUBLIC_ESTRATEGIA_2027_EN = "true";
   process.env.NEXT_PUBLIC_PRELAUNCH = "false";
+}
+
+// Publicada en kuovahealth.com el 01/12 (Astor: «publica en español ya»): en producción, la web nueva en
+// español; el inglés sigue como antes hasta que se encienda NEXT_PUBLIC_ESTRATEGIA_2027_EN. Para volver a
+// la web anterior, quitar estas líneas y publicar.
+if (process.env.VERCEL_ENV === "production") {
+  process.env.NEXT_PUBLIC_ESTRATEGIA_2027 = "true";
 }
 
 /** @type {import('next').NextConfig} */

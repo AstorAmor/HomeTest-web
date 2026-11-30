@@ -35,3 +35,11 @@ export const NEWSLETTER = process.env.NODE_ENV !== "production" || process.env.N
 export const ESTRATEGIA_2027 =
   process.env.NEXT_PUBLIC_ESTRATEGIA_2027 === "true" ||
   (process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_ESTRATEGIA_2027 !== "false");
+
+// El inglés de la estrategia 2027 (la portada nueva en /en y las páginas nuevas en /en/...), aparte desde el
+// 01/12: Astor publica primero en español. Apagado, /en sigue con la portada de antes y las páginas nuevas
+// solo existen en español. Encendido en la vista previa de la rama (next.config.mjs) y en local.
+export const ESTRATEGIA_2027_EN =
+  ESTRATEGIA_2027 &&
+  (process.env.NEXT_PUBLIC_ESTRATEGIA_2027_EN === "true" ||
+    (process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_ESTRATEGIA_2027_EN !== "false"));

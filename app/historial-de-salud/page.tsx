@@ -7,7 +7,7 @@ import { IconoDoc, PanelHistorial } from "@/components/portada/Paneles";
 import Container from "@/components/ui/Container";
 import { getContent } from "@/lib/content";
 import { getLang, localePath } from "@/lib/i18n";
-import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { ESTRATEGIA_2027, ESTRATEGIA_2027_EN } from "@/lib/launch";
 import { paginas2027, UI_2027 } from "@/lib/paginas2027";
 import { imagenOg } from "@/lib/og";
 import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
@@ -22,7 +22,7 @@ export function generateMetadata(): Metadata {
   const c = paginas2027(lang).historial;
   const url = localePath(lang, "/historial-de-salud");
   const title = tituloSeo(c.titulo_seo);
-  return { title, description: c.descripcion, alternates: { canonical: url, languages: { es: "/historial-de-salud", en: "/en/historial-de-salud" } }, ...tarjetaSocial(title, c.descripcion, url, imagenOg(url)?.url) };
+  return { title, description: c.descripcion, alternates: { canonical: url, ...(ESTRATEGIA_2027_EN ? { languages: { es: "/historial-de-salud", en: "/en/historial-de-salud" } } : {}) }, ...tarjetaSocial(title, c.descripcion, url, imagenOg(url)?.url) };
 }
 
 export default function HistorialDeSalud() {

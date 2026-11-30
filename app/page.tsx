@@ -9,12 +9,12 @@ import Portada2027 from "@/components/portada/Portada2027";
 import { Intro, ListaEspera, Preguntas, Privacidad } from "@/components/inicio/Secciones";
 import { getContent } from "@/lib/content";
 import { getLang } from "@/lib/i18n";
-import { ESTRATEGIA_2027, PRELAUNCH } from "@/lib/launch";
+import { ESTRATEGIA_2027, ESTRATEGIA_2027_EN, PRELAUNCH } from "@/lib/launch";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
   const meta = pageMetadata("home", "/");
-  if (!ESTRATEGIA_2027 || PRELAUNCH) return meta;
+  if (!ESTRATEGIA_2027 || PRELAUNCH || (getLang() === "en" && !ESTRATEGIA_2027_EN)) return meta;
   // Portada nueva: su propio título y descripción (content/portada.json → seo)
   const { title, description } = getContent(getLang()).portada.seo;
   return { ...meta, title, description, openGraph: { ...meta.openGraph, title, description }, twitter: { ...meta.twitter, title, description } };
@@ -30,7 +30,7 @@ export default function Home() {
   const { inicio, portada } = getContent(lang);
 
   // Estrategia 2027 (lib/launch.ts): la portada nueva; los siete pasos de abajo se quedan sin usar
-  if (ESTRATEGIA_2027)
+  if (ESTRATEGIA_2027 && (lang === "es" || ESTRATEGIA_2027_EN))
     return (
       <>
         <JsonLd data={serviceJsonLd(lang)} />

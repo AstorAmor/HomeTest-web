@@ -6,7 +6,7 @@ import { Bloque, Cabecera, etiqueta, jsonLdPagina } from "@/components/estrategi
 import Container from "@/components/ui/Container";
 import { REVISOR } from "@/lib/autoria";
 import { getLang, localePath } from "@/lib/i18n";
-import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { ESTRATEGIA_2027, ESTRATEGIA_2027_EN } from "@/lib/launch";
 import { paginas2027, UI_2027 } from "@/lib/paginas2027";
 import { imagenOg } from "@/lib/og";
 import { tarjetaSocial, tituloSeo } from "@/lib/seo";
@@ -21,7 +21,7 @@ export function generateMetadata(): Metadata {
   const c = paginas2027(lang).quienes;
   const url = localePath(lang, "/quienes-somos");
   const title = tituloSeo(`${c.titulo_seo} · Kuova Health`);
-  return { title, description: c.descripcion, alternates: { canonical: url, languages: { es: "/quienes-somos", en: "/en/quienes-somos" } }, ...tarjetaSocial(title, c.descripcion, url, imagenOg(url)?.url) };
+  return { title, description: c.descripcion, alternates: { canonical: url, ...(ESTRATEGIA_2027_EN ? { languages: { es: "/quienes-somos", en: "/en/quienes-somos" } } : {}) }, ...tarjetaSocial(title, c.descripcion, url, imagenOg(url)?.url) };
 }
 
 export default function QuienesSomos() {
