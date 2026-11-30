@@ -665,3 +665,19 @@ html:has(.prelaunch-home) body {
     animation: none;
   }
 }
+
+/* Paso 02 de la portada, en el móvil: las tres tarjetas del reloj en un mazo (EscenaRegistro). La de delante
+   (data-pos 0) se ve entera; las otras dos asoman por debajo, sin su contenido. En sm y más, una lista. */
+.mazo-puntos { display: none; }
+@media (max-width: 639px) {
+  .mazo-reloj { grid-template-columns: 1fr; padding-bottom: 1.5em; cursor: pointer; }
+  .mazo-reloj > * { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; transition: transform 450ms ease, opacity 450ms ease; }
+  .mazo-reloj > [data-pos="0"] { z-index: 3; }
+  .mazo-reloj > [data-pos="1"] { z-index: 2; transform: translateY(0.75em) scale(0.94); opacity: 0.8; }
+  .mazo-reloj > [data-pos="2"] { z-index: 1; transform: translateY(1.5em) scale(0.88); opacity: 0.55; }
+  .mazo-reloj > [data-pos="1"] > *, .mazo-reloj > [data-pos="2"] > * { visibility: hidden; }
+  .mazo-puntos { display: flex; }
+}
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+  .mazo-reloj > * { transition: none; }
+}

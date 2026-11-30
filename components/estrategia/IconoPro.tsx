@@ -15,6 +15,14 @@ const ICONOS: Record<string, JSX.Element> = {
       <circle cx="19" cy="10.5" r="2" />
     </>
   ),
+  // Asesoría genética (Astor, 01/12): la doble hélice
+  genetica: (
+    <>
+      <path d="M8 3c0 4.5 8 4.5 8 9s-8 4.5-8 9" />
+      <path d="M16 3c0 4.5-8 4.5-8 9s8 4.5 8 9" />
+      <path d="M9.5 6h5M9.5 18h5M10.5 9.5h3M10.5 14.5h3" />
+    </>
+  ),
   psicologia: (
     <>
       <path d="M4 11.5a8 7 0 1 1 3.5 5.8L4 19.5l1-3.6a6.8 6.8 0 0 1-1-4.4Z" />

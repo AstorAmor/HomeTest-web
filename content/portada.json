@@ -709,6 +709,12 @@
         "icono": "psicologia",
         "nombre": "Psicólogo",
         "devuelve": "Un apoyo que tiene en cuenta tu sueño, tu actividad y tu estado físico, para ayudarte de forma integral."
+      },
+      {
+        "id": "asesor-genetico",
+        "icono": "genetica",
+        "nombre": "Asesor genético",
+        "devuelve": "Tu historia familiar y tus antecedentes ordenados antes de la consulta, para decidir contigo si tiene sentido un análisis genético."
       }
     ]
   },
@@ -716,7 +722,7 @@
     "eyebrow": "Tu analítica Kuova",
     "titulo": "La salud que no se ve",
     "destacado": "se lee en la sangre",
-    "texto": "Un seguimiento exhaustivo, en laboratorios especializados. Un panel de marcadores diseñado para darte una visión completa de tu salud, y otros paneles que puedes añadir según tus objetivos. Tus resultados entran solos en tu historial, con tu edad KUOVA. Una analítica de seguimiento te dice qué ha cambiado.",
+    "texto": "Un seguimiento exhaustivo, en laboratorios especializados. Un panel de marcadores diseñado para darte una visión completa de tu salud. Todo, al alcance de tu mano.",
     "panel_titulo": "Tu edad KUOVA",
     "panel_ejemplo": "Ejemplo",
     "panel_real": "Edad cronológica · 38",
@@ -861,5 +867,17 @@
     "error": "Algo ha fallado. Inténtalo de nuevo.",
     "nota": "Solo novedades del lanzamiento, sin spam. Puedes darte de baja cuando quieras.",
     "privacidad": "Privacidad"
+  },
+  "raices": {
+    "eyebrow": "Tus raíces",
+    "titulo": "Tu historia familiar, también en tu historial",
+    "texto": "Empieza por el cuestionario de antecedentes familiares de cáncer y corazón. Si tus respuestas lo aconsejan, un asesor genético lo revisa contigo y, cuando tiene sentido, te pide un análisis genético. El resultado queda en tu historial, junto a lo demás.",
+    "enlace": "Ver las preguntas",
+    "arbol": "Tu familia, en tres generaciones",
+    "pasos": [
+      "Cuestionario de antecedentes",
+      "Asesoría genética",
+      "Análisis genético, si tiene sentido"
+    ]
   }
 }

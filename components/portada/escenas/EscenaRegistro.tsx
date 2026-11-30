@@ -1,6 +1,7 @@
 "use client";
 
-import { escalon, useFases } from "@/components/inicio/escenas/animacion";
+import { useEffect, useState } from "react";
+import { escalon, useFases, useMenosMovimiento } from "@/components/inicio/escenas/animacion";
 import { BarraCiclo, COLOR_FASE, Cara, ReglaMini } from "@/components/inicio/escenas/EscenaDiario";
 import { TarjetaCorazon, TarjetaPasos, TarjetaSueno, type DatosReloj } from "./TarjetasReloj";
 
@@ -28,7 +29,9 @@ export interface DatosRegistro extends DatosReloj {
 // Paso «Registra» de la portada 2027, en dos columnas (Astor, 30/11). A la izquierda, lo que se registra
 // solo: sueño, pasos y corazón, desde el reloj. A la derecha, lo que añades tú: el check-in del día y tu
 // historial (la resonancia, el informe en PDF, una vacuna). La analítica ya no va aquí: es el paso 01.
-// En el móvil, una columna debajo de la otra. Datos de ejemplo (content/portada.json).
+// En el móvil, una columna debajo de la otra, y las tres tarjetas del reloj en un mazo (Astor, 01/12: menos
+// scroll): una delante y las otras asomando detrás; pasan solas o con un toque (globals.css, .mazo-reloj).
+// Datos de ejemplo (content/portada.json).
 const FASES_ESCENA = [250, 150, 450, 450, 450] as const;
 
 export default function EscenaRegistro({ datos, activa }: { datos: DatosRegistro; activa: boolean }) {
@@ -37,16 +40,29 @@ export default function EscenaRegistro({ datos, activa }: { datos: DatosRegistro
   const nombre = "text-[0.8em] text-text-muted";
   const rotulo = "mb-[0.5em] inline-flex rounded-full bg-[#0E2A24]/85 px-[0.8em] py-[0.25em] text-[0.58em] font-semibold uppercase tracking-[0.1em] text-[#F0EFE6]";
   const on = fase >= 1;
+  const menos = useMenosMovimiento();
+  const [frente, setFrente] = useState(0);
+  useEffect(() => {
+    if (!activa || menos) return;
+    const t = setInterval(() => setFrente((f) => (f + 1) % 3), 3200);
+    return () => clearInterval(t);
+  }, [activa, menos]);
+  const pos = (i: number) => (i - frente + 3) % 3;
 
   return (
     <div className="grid w-[90%] gap-[0.7em] sm:w-[90%] sm:grid-cols-2">
       {/* Lo que se registra solo */}
       <div>
         <p className={rotulo}>{datos.col_solo}</p>
-        <div className="grid grid-cols-2 gap-[0.55em]">
-          <TarjetaSueno datos={datos} on={on} activa={activa} className="col-span-2" />
-          <TarjetaPasos datos={datos} on={on} className="col-span-2 sm:col-span-2" />
-          <TarjetaCorazon datos={datos} on={on} activa={activa} className="col-span-2" />
+        <div className="mazo-reloj grid gap-[0.55em]" onClick={() => setFrente((f) => (f + 1) % 3)}>
+          <TarjetaSueno datos={datos} on={on} activa={activa} posicion={pos(0)} />
+          <TarjetaPasos datos={datos} on={on} posicion={pos(1)} />
+          <TarjetaCorazon datos={datos} on={on} activa={activa} posicion={pos(2)} />
+        </div>
+        <div aria-hidden className="mazo-puntos mt-[0.5em] justify-center gap-[0.35em]">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className={`h-[0.4em] w-[0.4em] rounded-full transition-colors ${i === frente ? "bg-[#0E2A24]" : "bg-[#0E2A24]/30"}`} />
+          ))}
         </div>
       </div>
 

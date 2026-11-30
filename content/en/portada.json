@@ -709,6 +709,12 @@
         "icono": "psicologia",
         "nombre": "Psychologist",
         "devuelve": "Support that takes your sleep, activity and physical state into account, to help you as a whole."
+      },
+      {
+        "id": "asesor-genetico",
+        "icono": "genetica",
+        "nombre": "Genetic counsellor",
+        "devuelve": "Your family history and medical records in order before the appointment, to decide with you whether a genetic test makes sense."
       }
     ]
   },
@@ -716,7 +722,7 @@
     "eyebrow": "Your Kuova blood test",
     "titulo": "The health you can't see",
     "destacado": "shows in your blood",
-    "texto": "Thorough follow-up, in specialised labs. A panel of markers designed to give you a complete view of your health, and other panels you can add depending on your goals. Your results go straight into your record, with your KUOVA age. A follow-up blood test tells you what has changed.",
+    "texto": "Thorough follow-up, in specialised laboratories. A panel of markers designed to give you a complete view of your health. All of it, within reach.",
     "panel_titulo": "Your KUOVA age",
     "panel_ejemplo": "Example",
     "panel_real": "Chronological age · 38",
@@ -861,5 +867,17 @@
     "error": "Something went wrong. Please try again.",
     "nota": "Launch news only, no spam. You can unsubscribe at any time.",
     "privacidad": "Privacy"
+  },
+  "raices": {
+    "eyebrow": "Your roots",
+    "titulo": "Your family history, in your record too",
+    "texto": "Start with the family history questionnaire on cancer and heart disease. If your answers point that way, a genetic counsellor reviews them with you and, when it makes sense, requests a genetic test. The result stays in your record, next to everything else.",
+    "enlace": "See the questions",
+    "arbol": "Your family, across three generations",
+    "pasos": [
+      "Family history questionnaire",
+      "Genetic counselling",
+      "Genetic test, when it makes sense"
+    ]
   }
 }

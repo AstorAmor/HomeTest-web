@@ -1,8 +1,8 @@
 "use client";
 
 // Lo que llega solo del reloj, en tres tarjetas de cristal (paso «Registra» de la portada 2027): el sueño
-// como reparto de fases, los pasos con su objetivo y la semana, y el corazón, con un trazo de latidos que
-// se dibuja (un adorno de pulso, no un electrocardiograma: la app no hace esa prueba).
+// como reparto de fases, los pasos con su objetivo y la semana, y el corazón, con el pulso en reposo de cada
+// día de la semana y su media (Astor, 01/12: nada que parezca un electrocardiograma).
 export interface DatosReloj {
   reloj: string;
   sueno: { titulo: string; total: string; fases: { nombre: string; minutos: number }[] };
@@ -16,13 +16,18 @@ const COLOR_FASE = ["#2F8F70", "#D8B978", "rgb(131 214 180 / 0.55)", "rgb(240 23
 const PROGRESO_PASOS = 0.84;
 const SEMANA = [6.2, 8.9, 7.4, 10.1, 5.8, 9.3, 8.4];
 
-// Tres latidos sobre una línea base
-const LATIDOS = "M0 16 H14 l3 -3 3 3 h5 l3 5 4 -19 4 22 3 -8 h6 l4 -4 4 4 H74 l3 -3 3 3 h5 l3 5 4 -19 4 22 3 -8 h6 l4 -4 4 4 H134 l3 -3 3 3 h5 l3 5 4 -19 4 22 3 -8 h6 l4 -4 4 4 H200";
+// Pulso en reposo de cada día de la semana (lpm); el último, el de hoy (content/portada.json → corazon.valor)
+const REPOSO = [57, 55, 56, 58, 55, 53, 54];
+const R_MIN = 50;
+const R_MAX = 61;
+const xDia = (i: number) => 8 + (i * 184) / (REPOSO.length - 1);
+const yLpm = (v: number) => 4 + ((R_MAX - v) / (R_MAX - R_MIN)) * 30;
+const MEDIA = REPOSO.reduce((s, v) => s + v, 0) / REPOSO.length;
 
-export function TarjetaSueno({ datos, on, activa, className = "" }: { datos: DatosReloj; on: boolean; activa: boolean; className?: string }) {
+export function TarjetaSueno({ datos, on, activa, className = "", posicion = 0 }: { datos: DatosReloj; on: boolean; activa: boolean; className?: string; posicion?: number }) {
   const minutos = datos.sueno.fases.reduce((s, f) => s + f.minutos, 0) || 1;
   return (
-    <div className={`vidrio p-[0.9em] ${className}`}>
+    <div className={`vidrio p-[0.9em] ${className}`} data-pos={posicion}>
       <p className="mb-[0.45em] flex items-center gap-[0.45em] text-[0.56em] font-semibold uppercase tracking-[0.1em] text-text-muted">
         <span className="latido h-[0.6em] w-[0.6em] rounded-full bg-accent" style={{ animationPlayState: activa ? "running" : "paused" }} />
         {datos.reloj}
@@ -52,9 +57,9 @@ export function TarjetaSueno({ datos, on, activa, className = "" }: { datos: Dat
   );
 }
 
-export function TarjetaPasos({ datos, on, className = "" }: { datos: DatosReloj; on: boolean; className?: string }) {
+export function TarjetaPasos({ datos, on, className = "", posicion = 0 }: { datos: DatosReloj; on: boolean; className?: string; posicion?: number }) {
   return (
-    <div className={`vidrio p-[0.9em] ${className}`}>
+    <div className={`vidrio p-[0.9em] ${className}`} data-pos={posicion}>
       <div className="flex items-center gap-[0.7em]">
         <svg viewBox="0 0 40 40" className="h-[2.7em] w-[2.7em] shrink-0 -rotate-90" aria-hidden>
           <circle cx="20" cy="20" r={R} fill="none" stroke="rgb(240 239 230 / 0.12)" strokeWidth="3.5" />
@@ -98,9 +103,9 @@ export function TarjetaPasos({ datos, on, className = "" }: { datos: DatosReloj;
   );
 }
 
-export function TarjetaCorazon({ datos, on, activa, className = "" }: { datos: DatosReloj; on: boolean; activa: boolean; className?: string }) {
+export function TarjetaCorazon({ datos, on, activa, className = "", posicion = 0 }: { datos: DatosReloj; on: boolean; activa: boolean; className?: string; posicion?: number }) {
   return (
-    <div className={`vidrio p-[0.9em] ${className}`}>
+    <div className={`vidrio p-[0.9em] ${className}`} data-pos={posicion}>
       <div className="flex items-center justify-between">
         <p className="text-[0.74em] text-text-muted">{datos.corazon.titulo}</p>
         <svg viewBox="0 0 24 24" className="corazon-late h-[1.05em] w-[1.05em] text-[#E58A7B]" style={{ animationPlayState: activa ? "running" : "paused" }} fill="currentColor" aria-hidden>
@@ -118,14 +123,26 @@ export function TarjetaCorazon({ datos, on, activa, className = "" }: { datos: D
           <span className="mt-[0.2em] block text-[0.58em] text-text-muted">{datos.corazon.hrv}</span>
         </span>
       </div>
+      {/* La semana: un punto por día y la media, discontinua */}
       <svg
-        viewBox="0 0 200 32"
-        className="mt-[0.5em] h-auto w-full overflow-visible"
-        style={{ clipPath: on ? "inset(-20% 0 -20% 0)" : "inset(-20% 100% -20% 0)", transition: on ? "clip-path 1800ms ease-out 200ms" : "none" }}
+        viewBox="0 0 200 38"
+        className="mt-[0.55em] h-auto w-full overflow-visible"
+        style={{ clipPath: on ? "inset(-20% -5% -20% -5%)" : "inset(-20% 105% -20% -5%)", transition: on ? "clip-path 1400ms ease-out 200ms" : "none" }}
         aria-hidden
       >
-        <path d={LATIDOS} fill="none" stroke="#E58A7B" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+        <line x1="0" x2="200" y1={yLpm(MEDIA)} y2={yLpm(MEDIA)} stroke="rgb(240 239 230 / 0.25)" strokeWidth="1" strokeDasharray="3 3" />
+        <polyline points={REPOSO.map((v, i) => `${xDia(i)},${yLpm(v)}`).join(" ")} fill="none" stroke="#E58A7B" strokeOpacity="0.55" strokeWidth="1.5" strokeLinejoin="round" />
+        {REPOSO.map((v, i) => (
+          <circle key={i} cx={xDia(i)} cy={yLpm(v)} r={i === REPOSO.length - 1 ? 3.6 : 2.6} fill="#E58A7B" fillOpacity={i === REPOSO.length - 1 ? 1 : 0.7} />
+        ))}
       </svg>
+      <div className="mt-[0.2em] flex justify-between">
+        {datos.pasos.dias.map((d, i) => (
+          <span key={i} className="w-[1.4em] text-center text-[0.52em] leading-none text-text-muted">
+            {d}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
