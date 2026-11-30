@@ -11,7 +11,9 @@ import SoloALaVista from "./SoloALaVista";
 // En el móvil van solo los iconos y los nombres se leen en una línea fija debajo.
 // Con «reducir movimiento» se queda quieta (app/globals.css, .orbita y .orbita-latido).
 
-type Icono = "animo" | "ciclo" | "corazon" | "sueno" | "pasos" | "calorias" | "sangre" | "imagen" | "informe" | "alergia" | "dieta" | "entreno";
+// Desde el 30/11, dieciséis: se suman vacunas y orina (lo que guardas) e hidratación y digestión (lo que
+// apuntas cada día). Astor las quiere como iconos aquí, no en la tabla de texto.
+type Icono = "animo" | "ciclo" | "corazon" | "sueno" | "pasos" | "calorias" | "sangre" | "imagen" | "informe" | "alergia" | "dieta" | "entreno" | "vacuna" | "orina" | "agua" | "digestion";
 
 const ICONO: Record<Icono, JSX.Element> = {
   animo: (
@@ -70,6 +72,24 @@ const ICONO: Record<Icono, JSX.Element> = {
     </>
   ),
   entreno: <path d="M6.500 8v8M17.500 8v8M3.500 10v4M20.500 10v4M6.500 12h11" />,
+  // Vacunas: una jeringa en diagonal
+  vacuna: <path d="M17 3.5l3.5 3.5M18.7 5.3l-2.4 2.4M15.5 6.5l2 2M16.5 7.5l-8.8 8.8-3.2.7.7-3.2 8.8-8.8M10.5 10.5l1 1M8.5 12.5l1 1M4.9 19.1l-1.4 1.4" />,
+  // Orina: un tubo de muestra con su tapón
+  orina: (
+    <>
+      <path d="M9 3.5h6M10 3.5v13.5a2 2 0 0 0 4 0V3.5" />
+      <path d="M10 11h4" />
+    </>
+  ),
+  // Hidratación: un vaso de agua
+  agua: (
+    <>
+      <path d="M6 4h12l-1.6 15a1.8 1.8 0 0 1-1.8 1.5H9.4a1.8 1.8 0 0 1-1.8-1.5z" />
+      <path d="M7 10c1.7-1 3.3 1 5 0s3.3 1 5 0" />
+    </>
+  ),
+  // Digestión: el contorno del estómago
+  digestion: <path d="M9.5 3.5v3.2c0 1.6-1 2.6-2.3 3.4C5.6 11.1 4.5 12.6 4.5 15a5 5 0 0 0 5 5c2.4 0 3.7-1.5 5.2-2.4 1.9-1.2 4.8-1.1 4.8-4.6 0-2.9-2.6-4.1-4.6-3.4-1.3.4-2.4.2-2.9-.9-.4-.8-.5-1.9-.5-3.2V3.5" />,
 };
 
 const CERCA = 25; // % del lado: lo que guardas

@@ -5,11 +5,12 @@ import Container from "../ui/Container";
 import Reveal from "../landing/Reveal";
 import HeroVideo from "../inicio/HeroVideo";
 import { ListaEspera, Preguntas } from "../inicio/Secciones";
-import Escenario from "../inicio/Escenario";
+import { EscenaSola } from "../inicio/Escenario";
 import Orbita from "./Orbita";
 import { PanelVisor } from "./Paneles";
 import MedallonEdad from "./MedallonEdad";
 import AreasAnalitica from "./AreasAnalitica";
+import IconoPro from "../estrategia/IconoPro";
 import type { Portada } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 
@@ -122,9 +123,12 @@ function Problema({ copy, orbita }: { copy: Portada["problema"]; orbita: Portada
   );
 }
 
-// 3. Mide · Registra · Entiende · Actúa: cada paso con su texto a un lado y, al otro, una foto con su
-// escena animada de cristal (Escenario, el de la portada anterior; escenas nuevas en ./escenas).
-// En el móvil, la escena debajo del texto.
+// 3. Mide · Registra · Entiende · Actúa. Desde el 30/11 (Astor, a la manera de Lucis), cada paso es una
+// tarjeta oscura con la foto a sangre de fondo, el texto encima a la izquierda y las tarjetas de cristal de
+// la app a la derecha (EscenaSola). La cabecera de cada tarjeta (número y título) es una franja fija: en
+// pantallas anchas y altas las tarjetas se quedan arriba y la siguiente sube y se posa encima dejando a la
+// vista la franja de las anteriores, así que al bajar se van acumulando los títulos de los pasos ya vistos
+// (.paso-apilado en globals.css: solo CSS). En el móvil, una debajo de otra, con la escena bajo el texto.
 function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
   return (
     <section id="como-funciona" className="scroll-mt-20 bg-bg-soft">
@@ -135,28 +139,35 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
             {copy.titulo}{copy.destacado && <span className="text-accent-light"> {copy.destacado}</span>}
           </h2>
         </Reveal>
-        {/* Cada paso es una tarjeta. En pantallas anchas y altas se quedan fijas arriba y la siguiente sube
-            y se posa encima, dejando ver el borde de las anteriores (.paso-apilado en globals.css: solo CSS,
-            sin JavaScript). En el móvil van una debajo de otra, juntas. */}
         <ol className="pb-6 pt-6 sm:pt-10">
           {copy.pasos.map((paso, i) => (
             <li
               key={paso.id}
               id={paso.id}
               style={{ "--paso": i } as CSSProperties}
-              className="paso-apilado mb-5 scroll-mt-24 rounded-[2rem] border border-border/70 bg-bg p-6 shadow-[0_-18px_40px_-28px_rgb(14_42_36/0.35)] sm:p-10 lg:mb-16 lg:flex lg:min-h-[33rem] lg:items-center lg:p-12 lg:last:mb-0"
+              className="paso-apilado relative isolate mb-5 scroll-mt-24 overflow-hidden rounded-[2rem] bg-ink text-[#F0EFE6] shadow-[0_-24px_50px_-30px_rgb(14_42_36/0.6)] lg:mb-6 lg:flex lg:flex-col lg:last:mb-0"
             >
-              <div className="grid w-full items-center gap-8 lg:grid-cols-[1fr_1.12fr] lg:gap-14">
-                <Reveal className={i % 2 ? "lg:order-2" : ""}>
-                  <p className={`${etiqueta} text-accent-light`}>
-                    {copy.paso} {String(i + 1).padStart(2, "0")} <span aria-hidden>·</span> {paso.etiqueta}
-                  </p>
-                  <h3 className="mt-4 text-balance font-display text-4xl font-normal leading-[1.08] tracking-tight text-text sm:text-5xl">{paso.titulo}</h3>
-                  <p className="mt-5 max-w-lg text-lg text-text-muted">{paso.texto}</p>
-                  <ul className="mt-6 space-y-2.5">
+              {/* La foto de fondo, con un velo oscuro: más denso a la izquierda (el texto) y arriba (la franja) */}
+              <Image src={paso.imagen} alt={paso.imagen_alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="-z-20 object-cover" style={{ objectPosition: paso.encuadre }} />
+              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/90 via-ink/75 to-ink/90 lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/60 lg:to-ink/25" />
+              <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-ink/70 to-transparent" />
+
+              {/* La franja: lo que queda a la vista cuando la tarjeta siguiente se posa encima */}
+              <div className="flex h-14 shrink-0 items-center gap-4 border-b border-white/10 px-6 sm:px-10 lg:h-[3.25rem] lg:px-12">
+                <span className="font-display text-lg tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
+                {/* En el móvil no se apilan: la franja lleva solo la etiqueta, para no repetir el título */}
+                <p aria-hidden className="hidden min-w-0 flex-1 truncate text-lg font-medium lg:block">{paso.titulo}</p>
+                <span className={`${etiqueta} text-[#F0EFE6]/55 lg:ml-0`}>{paso.etiqueta}</span>
+              </div>
+
+              <div className="grid flex-1 items-center gap-8 p-6 pt-7 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:px-12 lg:py-8">
+                <Reveal>
+                  <h3 className="font-display text-3xl font-normal leading-[1.1] tracking-tight sm:text-[2.6rem]">{paso.titulo}</h3>
+                  <p className="mt-4 max-w-lg text-[17px] text-[#F0EFE6]/80">{paso.texto}</p>
+                  <ul className="mt-5 space-y-2.5">
                     {paso.puntos.map((punto) => (
-                      <li key={punto} className="flex items-start gap-3 text-[15px] text-text">
-                        <svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 shrink-0 text-accent-light" aria-hidden>
+                      <li key={punto} className="flex items-start gap-3 text-[15px]">
+                        <svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 shrink-0 text-[#83D6B4]" aria-hidden>
                           <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
                           <path d="M6.3 10.2l2.4 2.4 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
@@ -166,9 +177,7 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
                   </ul>
                 </Reveal>
                 {/* Sin aparición propia: la tarjeta del paso no debe verse vacía ni un momento */}
-                <div>
-                  <Escenario imagen={paso.imagen} alt={paso.imagen_alt} video={null} encuadre={paso.encuadre} escena={paso.escena} movilDebajo />
-                </div>
+                <EscenaSola escena={paso.escena} />
               </div>
             </li>
           ))}
@@ -205,30 +214,6 @@ function Visor({ copy }: { copy: Portada["recorrido"]["visor"] }) {
   );
 }
 
-// Iconos de cada profesional, a línea como los de la app
-const ICONO_PRO: Record<string, JSX.Element> = {
-  nutricion: (
-    <>
-      <path d="M12 7c-2.5-2-7-1.2-7 3.8 0 4.6 3.4 9.7 7 9.7s7-5.1 7-9.7C19 5.8 14.5 5 12 7Z" />
-      <path d="M12 7c0-2 1-3.5 3-4" />
-    </>
-  ),
-  entreno: <path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11" />,
-  medicina: (
-    <>
-      <path d="M6 3.5v5a4 4 0 0 0 8 0v-5" />
-      <path d="M10 12.5v2a4.5 4.5 0 0 0 9 0v-2" />
-      <circle cx="19" cy="10.5" r="2" />
-    </>
-  ),
-  psicologia: (
-    <>
-      <path d="M4 11.5a8 7 0 1 1 3.5 5.8L4 19.5l1-3.6a6.8 6.8 0 0 1-1-4.4Z" />
-      <path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01" strokeWidth="2.2" />
-    </>
-  ),
-};
-
 // 5. Un bloque por profesional: su icono, el nombre grande y lo que te aporta
 function Profesionales({ copy }: { copy: Portada["profesionales"] }) {
   return (
@@ -246,9 +231,7 @@ function Profesionales({ copy }: { copy: Portada["profesionales"] }) {
                 <Reveal delay={i * 70} className="grid gap-1 py-4 sm:grid-cols-[15rem_1fr] sm:gap-6 sm:py-6">
                   <h3 className="flex items-center gap-3 font-display text-2xl font-normal text-accent">
                     <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/20 bg-accent/5">
-                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                        {ICONO_PRO[r.icono]}
-                      </svg>
+                      <IconoPro id={r.icono} />
                     </span>
                     {r.nombre}
                   </h3>

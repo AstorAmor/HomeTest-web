@@ -495,5 +495,492 @@
       ],
       "kcal": "1860 kcal"
     }
+  },
+  "portal_roles": {
+    "_como_editar": "El portal por dentro en /profesionales/<rol> (Astor, 30/11): agenda, videollamada (informal en entrenamiento y nutrición), y lo propio de cada especialidad. Datos de ejemplo; nada de precios, cobros ni recetas. Las fotos de las videollamadas son generadas (no son personas reales).",
+    "titulo": "Tu portal, por dentro",
+    "nota": "Ilustraciones con datos de ejemplo.",
+    "entrenador": {
+      "agenda": {
+        "titulo": "Agenda",
+        "dia": "Jueves 16",
+        "citas": [
+          {
+            "hora": "07:30",
+            "paciente": "Daniel R.",
+            "tipo": "Sesión presencial · fuerza"
+          },
+          {
+            "hora": "09:00",
+            "paciente": "Marta G.",
+            "tipo": "Videollamada · revisión de técnica"
+          },
+          {
+            "hora": "13:00",
+            "paciente": "Pablo S.",
+            "tipo": "Nuevo programa · 8 semanas"
+          },
+          {
+            "hora": "18:30",
+            "paciente": "Irene C.",
+            "tipo": "Sesión presencial · carrera"
+          }
+        ],
+        "solicitud": "1 solicitud nueva"
+      },
+      "videollamada": {
+        "titulo": "Videollamada",
+        "estado": "En curso",
+        "duracion": "12:05",
+        "paciente": "Marta G.",
+        "tu": "Tú",
+        "compartido_titulo": "Compartido en la llamada",
+        "compartido": "Sesión de ayer · 16 de 16 series",
+        "foto": "/images/portal/videollamada-clienta.webp",
+        "foto_alt": "Mujer en ropa de deporte, en una videollamada desde el salón de su casa después de entrenar",
+        "foto_tu": "/images/portal/videollamada-entrenador.webp"
+      },
+      "ejercicios": {
+        "titulo": "Biblioteca de ejercicios",
+        "extra": "Por músculo y material",
+        "buscar": "Buscar por ejercicio o músculo",
+        "principal": "Principal",
+        "secundario": "Secundario",
+        "lista": [
+          {
+            "nombre": "Press de banca",
+            "material": "Barra",
+            "principal": [
+              "pecho"
+            ],
+            "secundario": [
+              "hombros",
+              "triceps"
+            ]
+          },
+          {
+            "nombre": "Sentadilla",
+            "material": "Barra",
+            "principal": [
+              "cuadriceps",
+              "gluteos"
+            ],
+            "secundario": [
+              "isquios",
+              "lumbar"
+            ]
+          },
+          {
+            "nombre": "Remo con barra",
+            "material": "Barra",
+            "principal": [
+              "dorsales"
+            ],
+            "secundario": [
+              "biceps",
+              "trapecio",
+              "hombros"
+            ]
+          },
+          {
+            "nombre": "Peso muerto rumano",
+            "material": "Barra",
+            "principal": [
+              "isquios",
+              "gluteos"
+            ],
+            "secundario": [
+              "lumbar",
+              "antebrazos"
+            ]
+          },
+          {
+            "nombre": "Plancha",
+            "material": "Sin material",
+            "principal": [
+              "abdominales"
+            ],
+            "secundario": [
+              "oblicuos",
+              "hombros"
+            ]
+          }
+        ],
+        "musculos": {
+          "pecho": "Pecho",
+          "hombros": "Hombros",
+          "triceps": "Tríceps",
+          "biceps": "Bíceps",
+          "antebrazos": "Antebrazos",
+          "abdominales": "Abdominales",
+          "oblicuos": "Oblicuos",
+          "cuadriceps": "Cuádriceps",
+          "gemelos": "Gemelos",
+          "trapecio": "Trapecio",
+          "dorsales": "Dorsales",
+          "lumbar": "Lumbar",
+          "gluteos": "Glúteos",
+          "isquios": "Isquiotibiales"
+        },
+        "delante": "Delante",
+        "detras": "Detrás"
+      },
+      "plan": {
+        "titulo": "Programa",
+        "extra": "Fuerza · semana 3 de 8",
+        "cliente": "Marta G.",
+        "dias": [
+          {
+            "dia": "L",
+            "sesion": "Fuerza · día A",
+            "detalle": "6 ejercicios · 55 min",
+            "hecho": true
+          },
+          {
+            "dia": "M",
+            "sesion": "Descanso",
+            "detalle": "",
+            "hecho": null
+          },
+          {
+            "dia": "X",
+            "sesion": "Fuerza · día B",
+            "detalle": "5 ejercicios · 50 min",
+            "hecho": true
+          },
+          {
+            "dia": "J",
+            "sesion": "Carrera suave",
+            "detalle": "30 min · pulso 130-145",
+            "hecho": true
+          },
+          {
+            "dia": "V",
+            "sesion": "Fuerza · día A",
+            "detalle": "6 ejercicios · 55 min",
+            "hecho": false
+          },
+          {
+            "dia": "S",
+            "sesion": "Movilidad",
+            "detalle": "20 min",
+            "hecho": false
+          },
+          {
+            "dia": "D",
+            "sesion": "Descanso",
+            "detalle": "",
+            "hecho": null
+          }
+        ],
+        "cumplido": "Sesiones hechas este bloque",
+        "cumplido_valor": "11 de 12",
+        "cumplido_n": 0.92
+      }
+    },
+    "dietista-nutricionista": {
+      "agenda": {
+        "titulo": "Agenda",
+        "dia": "Martes 14",
+        "citas": [
+          {
+            "hora": "09:30",
+            "paciente": "Laura M.",
+            "tipo": "Revisión de analítica"
+          },
+          {
+            "hora": "11:00",
+            "paciente": "Daniel R.",
+            "tipo": "Primera consulta"
+          },
+          {
+            "hora": "16:00",
+            "paciente": "Pablo S.",
+            "tipo": "Videollamada de seguimiento"
+          },
+          {
+            "hora": "17:30",
+            "paciente": "Irene C.",
+            "tipo": "Entrega del menú semanal"
+          }
+        ],
+        "solicitud": "1 solicitud nueva"
+      },
+      "videollamada": {
+        "titulo": "Videollamada",
+        "estado": "En curso",
+        "duracion": "21:16",
+        "paciente": "Laura M.",
+        "tu": "Tú",
+        "compartido_titulo": "Compartido en la llamada",
+        "compartido": "Analítica de marzo · ferritina y vitamina D",
+        "foto": "/images/portal/videollamada-paciente.webp",
+        "foto_alt": "Mujer de unos 38 años en una videollamada desde el salón de su casa",
+        "foto_tu": "/images/portal/videollamada-nutricionista.webp"
+      },
+      "semana": {
+        "titulo": "Menú semanal",
+        "extra": "Comidas · semana 2",
+        "dias": [
+          {
+            "dia": "Lunes",
+            "plato": "Lentejas estofadas con verduras",
+            "foto": "/images/portal/comida.webp",
+            "kcal": "640 kcal"
+          },
+          {
+            "dia": "Martes",
+            "plato": "Pollo guisado con garbanzos",
+            "foto": "/images/portal/receta-chicken-chickpea-stew.webp",
+            "kcal": "610 kcal"
+          },
+          {
+            "dia": "Miércoles",
+            "plato": "Bacalao con garbanzos",
+            "foto": "/images/portal/receta-cod-chickpea-stew.webp",
+            "kcal": "580 kcal"
+          },
+          {
+            "dia": "Jueves",
+            "plato": "Curry de lentejas",
+            "foto": "/images/portal/receta-lentil-curry.webp",
+            "kcal": "620 kcal"
+          },
+          {
+            "dia": "Viernes",
+            "plato": "Gambas al ajillo con calabacín",
+            "foto": "/images/portal/receta-garlic-prawns-zucchini.webp",
+            "kcal": "520 kcal"
+          },
+          {
+            "dia": "Sábado",
+            "plato": "Ensalada griega",
+            "foto": "/images/portal/receta-greek-salad.webp",
+            "kcal": "490 kcal"
+          }
+        ],
+        "tentempies_titulo": "Tentempiés",
+        "tentempies": [
+          {
+            "plato": "Yogur griego con kiwi",
+            "foto": "/images/portal/receta-greek-yogurt-kiwi.webp"
+          },
+          {
+            "plato": "Hummus con zanahoria",
+            "foto": "/images/portal/receta-hummus-carrots.webp"
+          }
+        ]
+      },
+      "macros": {
+        "titulo": "Macros",
+        "extra": "Media diaria · semana 2",
+        "kcal": "1860",
+        "kcal_unidad": "kcal al día",
+        "reparto": [
+          {
+            "nombre": "Proteína",
+            "gramos": "112 g",
+            "pct": 24
+          },
+          {
+            "nombre": "Hidratos",
+            "gramos": "210 g",
+            "pct": 45
+          },
+          {
+            "nombre": "Grasas",
+            "gramos": "64 g",
+            "pct": 31
+          }
+        ],
+        "dias_titulo": "Proteína por día",
+        "objetivo": "Objetivo 110 g",
+        "objetivo_n": 110,
+        "dias": [
+          [
+            "L",
+            118
+          ],
+          [
+            "M",
+            104
+          ],
+          [
+            "X",
+            112
+          ],
+          [
+            "J",
+            96
+          ],
+          [
+            "V",
+            121
+          ],
+          [
+            "S",
+            108
+          ],
+          [
+            "D",
+            115
+          ]
+        ]
+      }
+    },
+    "medico": {
+      "agenda": {
+        "titulo": "Agenda",
+        "dia": "Lunes 13",
+        "citas": [
+          {
+            "hora": "10:00",
+            "paciente": "Laura M.",
+            "tipo": "Videoconsulta · revisión de analítica"
+          },
+          {
+            "hora": "11:30",
+            "paciente": "Javier P.",
+            "tipo": "Consulta presencial"
+          },
+          {
+            "hora": "13:00",
+            "paciente": "Ana B.",
+            "tipo": "Videoconsulta · seguimiento"
+          },
+          {
+            "hora": "17:00",
+            "paciente": "Pablo S.",
+            "tipo": "Revisión de resonancia"
+          }
+        ],
+        "solicitud": "2 solicitudes nuevas"
+      },
+      "videollamada": {
+        "titulo": "Videoconsulta",
+        "estado": "En curso",
+        "duracion": "08:31",
+        "paciente": "Laura M.",
+        "tu": "Dra. Vidal",
+        "compartido_titulo": "Compartido en la consulta",
+        "compartido": "Analítica de marzo · 3 analíticas anteriores",
+        "foto": "/images/portal/videollamada-paciente.webp",
+        "foto_alt": "Mujer de unos 38 años en una videollamada desde el salón de su casa",
+        "foto_tu": "/images/portal/videollamada-profesional.webp"
+      },
+      "analiticas": {
+        "titulo": "Analíticas",
+        "extra": "Laura M. · marzo frente a septiembre",
+        "rango": "En verde, el rango de referencia del laboratorio",
+        "anterior": "Anterior",
+        "marcadores": [
+          {
+            "nombre": "Glucosa",
+            "valor": "89",
+            "antes": "92",
+            "unidad": "mg/dL",
+            "n": 89,
+            "m": 92,
+            "min": 70,
+            "max": 100,
+            "escala": [
+              55,
+              125
+            ],
+            "estado": "En rango"
+          },
+          {
+            "nombre": "Colesterol LDL",
+            "valor": "128",
+            "antes": "141",
+            "unidad": "mg/dL",
+            "n": 128,
+            "m": 141,
+            "min": 0,
+            "max": 130,
+            "escala": [
+              40,
+              190
+            ],
+            "estado": "En rango"
+          },
+          {
+            "nombre": "Ferritina",
+            "valor": "52",
+            "antes": "31",
+            "unidad": "µg/L",
+            "n": 52,
+            "m": 31,
+            "min": 30,
+            "max": 300,
+            "escala": [
+              0,
+              160
+            ],
+            "estado": "En rango"
+          },
+          {
+            "nombre": "Vitamina D",
+            "valor": "24,6",
+            "antes": "27,1",
+            "unidad": "ng/mL",
+            "n": 24.6,
+            "m": 27.1,
+            "min": 30,
+            "max": 100,
+            "escala": [
+              10,
+              60
+            ],
+            "estado": "Por debajo del rango"
+          },
+          {
+            "nombre": "TSH",
+            "valor": "2,1",
+            "antes": "2,3",
+            "unidad": "mUI/L",
+            "n": 2.1,
+            "m": 2.3,
+            "min": 0.4,
+            "max": 4,
+            "escala": [
+              0,
+              5.5
+            ],
+            "estado": "En rango"
+          }
+        ],
+        "pie": "Tus notas se quedan en tu ficha; el paciente decide qué datos ves."
+      }
+    },
+    "psicologo": {
+      "agenda": {
+        "titulo": "Agenda",
+        "dia": "Miércoles 15",
+        "citas": [
+          {
+            "hora": "10:00",
+            "paciente": "Irene C.",
+            "tipo": "Videollamada · seguimiento"
+          },
+          {
+            "hora": "12:00",
+            "paciente": "Daniel R.",
+            "tipo": "Primera consulta"
+          },
+          {
+            "hora": "17:00",
+            "paciente": "Ana B.",
+            "tipo": "Sesión presencial"
+          },
+          {
+            "hora": "18:30",
+            "paciente": "Pablo S.",
+            "tipo": "Videollamada · seguimiento"
+          }
+        ],
+        "solicitud": "1 solicitud nueva"
+      }
+    }
   }
 }

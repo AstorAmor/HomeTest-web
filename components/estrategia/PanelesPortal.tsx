@@ -8,7 +8,7 @@ import c from "@/content/profesionales.json";
 
 const p = c.portal;
 
-function Tarjeta({ titulo, extra, children }: { titulo: string; extra: string; children: React.ReactNode }) {
+export function Tarjeta({ titulo, extra, children }: { titulo: string; extra: string; children: React.ReactNode }) {
   return (
     <div className="vidrio flex h-full flex-col p-5 text-[14px]">
       <div className="flex items-baseline justify-between gap-3">
@@ -20,8 +20,8 @@ function Tarjeta({ titulo, extra, children }: { titulo: string; extra: string; c
   );
 }
 
-export function PanelAgenda() {
-  const a = p.agenda;
+// Agenda y videollamada aceptan los datos de cada especialidad (content/profesionales.json → portal_roles)
+export function PanelAgenda({ a = p.agenda }: { a?: typeof p.agenda }) {
   return (
     <Tarjeta titulo={a.titulo} extra={a.dia}>
       <ul className="space-y-2">
@@ -44,8 +44,7 @@ export function PanelAgenda() {
   );
 }
 
-export function PanelVideollamada() {
-  const v = p.videollamada;
+export function PanelVideollamada({ v = p.videollamada }: { v?: typeof p.videollamada }) {
   return (
     <Tarjeta titulo={v.titulo} extra={v.estado}>
       {/* La paciente y, en pequeño, el profesional: fotos generadas (no son personas reales), de gente

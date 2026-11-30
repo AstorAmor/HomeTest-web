@@ -44,7 +44,7 @@
       "compartido": "Compartido con tu nutricionista"
     },
     "orbita": {
-      "alt": "Lo que reúne Kuova: analíticas, imágenes médicas, informes, alergias, dieta, entrenamientos, sueño, pulso, pasos, calorías, estado de ánimo y ciclo",
+      "alt": "Lo que reúne Kuova: analíticas, imágenes médicas, informes, alergias, dieta, entrenamientos, vacunas, orina, sueño, pulso, pasos, calorías, estado de ánimo, ciclo, hidratación y digestión",
       "dentro": [
         {
           "icono": "sangre",
@@ -69,6 +69,14 @@
         {
           "icono": "entreno",
           "texto": "Entrenamientos"
+        },
+        {
+          "icono": "vacuna",
+          "texto": "Vacunas"
+        },
+        {
+          "icono": "orina",
+          "texto": "Orina"
         }
       ],
       "fuera": [
@@ -95,6 +103,14 @@
         {
           "icono": "ciclo",
           "texto": "Ciclo"
+        },
+        {
+          "icono": "agua",
+          "texto": "Hidratación"
+        },
+        {
+          "icono": "digestion",
+          "texto": "Digestión"
         }
       ]
     }
@@ -118,8 +134,8 @@
         "kuova": "Tus informes, junto a tus analíticas e imágenes"
       },
       {
-        "hoy": "Vacunas, orina, heces o hidratación, sin apuntar en ningún sitio",
-        "kuova": "Todo registrado en tu historial, con su fecha"
+        "hoy": "Las vacunas, en una cartilla de papel que ya no encuentras",
+        "kuova": "Tus vacunas, en tu historial, cada una con su fecha"
       },
       {
         "hoy": "Diez minutos de consulta para volver a contar tu historia",
@@ -138,15 +154,15 @@
         "id": "mide",
         "etiqueta": "Mide",
         "titulo": "Conoce tu punto de partida",
-        "texto": "Hazte una analítica de sangre completa en un centro de extracción. Tus resultados entran solos en tu app, cada uno frente al rango del laboratorio y a tu propio histórico.",
+        "texto": "Solicita tu cita desde la app y hazte una analítica de sangre completa en un centro de extracción. Tus resultados llegan solos a tu historial, cada uno frente al rango del laboratorio y a tu propio histórico.",
         "puntos": [
-          "Corazón, metabolismo, hierro, tiroides, hormonas y vitaminas",
-          "Extracción en un centro; resultados directos a tu app",
+          "Corazón, metabolismo, nutrientes, tiroides y hormonas",
+          "Cita desde la app; extracción en un centro",
           "Cada marcador, con su histórico"
         ],
-        "imagen": "/images/portada/mide-pulsera.webp",
-        "imagen_alt": "Brazo de una persona que camina por un sendero al amanecer, con una pulsera de actividad verde en la muñeca",
-        "encuadre": "15% 50%",
+        "imagen": "/images/inicio/laboratorio.jpg",
+        "imagen_alt": "Manos con guantes y una pipeta sobre una placa en un laboratorio",
+        "encuadre": "50% 45%",
         "escena": {
           "tipo": "mide",
           "lado": "derecha",
@@ -241,9 +257,9 @@
           "Energía y ánimo, de 0 a 10",
           "Radiografías, resonancias e informes, en un mismo sitio"
         ],
-        "imagen": "/images/inicio/registro.jpg",
-        "imagen_alt": "Atleta sudada recuperando el aliento en una pista de atletismo al atardecer",
-        "encuadre": "70% 30%",
+        "imagen": "/images/portada/mide-pulsera.webp",
+        "imagen_alt": "Brazo de una persona que camina por un sendero al amanecer, con una pulsera de actividad verde en la muñeca",
+        "encuadre": "50% 50%",
         "escena": {
           "tipo": "registro",
           "lado": "centro",
@@ -324,7 +340,7 @@
         ],
         "imagen": "/images/inicio/microscopio.jpg",
         "imagen_alt": "Objetivos de un microscopio sobre fondo verde oscuro",
-        "encuadre": "60% 50%",
+        "encuadre": "50% 40%",
         "escena": {
           "tipo": "conjunto",
           "lado": "izquierda",
@@ -376,7 +392,7 @@
         ],
         "imagen": "/images/inicio/press-banca.jpg",
         "imagen_alt": "Hombre haciendo press de banca con mancuernas en un gimnasio",
-        "encuadre": "25% 50%",
+        "encuadre": "50% 30%",
         "escena": {
           "tipo": "plan-pro",
           "lado": "derecha",
@@ -506,28 +522,34 @@
     "areas_nota": "Áreas y marcadores de ejemplo. El panel definitivo se publicará con el lanzamiento.",
     "areas": [
       {
+        "icono": "corazon",
         "nombre": "Corazón",
         "marcadores": "Colesterol LDL y HDL · Triglicéridos"
       },
       {
+        "icono": "metabolismo",
         "nombre": "Metabolismo",
         "marcadores": "Glucosa · HbA1c"
       },
       {
+        "icono": "rinon",
         "nombre": "Hígado y riñón",
         "marcadores": "GPT · GGT · Creatinina"
       },
       {
-        "nombre": "Hierro y sangre",
-        "marcadores": "Ferritina · Hemograma"
-      },
-      {
+        "icono": "hormonas",
         "nombre": "Tiroides y hormonas",
         "marcadores": "TSH · T3 libre"
       },
       {
-        "nombre": "Vitaminas e inflamación",
-        "marcadores": "Vitamina D · PCR ultrasensible"
+        "icono": "nutrientes",
+        "nombre": "Nutrientes",
+        "marcadores": "Vitamina D · Ferritina · Vitamina B12"
+      },
+      {
+        "icono": "sangre",
+        "nombre": "Sangre e inflamación",
+        "marcadores": "Hemograma · PCR ultrasensible"
       }
     ]
   },

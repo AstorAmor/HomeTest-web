@@ -44,7 +44,7 @@
       "compartido": "Shared with your nutritionist"
     },
     "orbita": {
-      "alt": "What Kuova brings together: lab tests, medical images, reports, allergies, diet, workouts, sleep, heart rate, steps, calories, mood and cycle",
+      "alt": "What Kuova brings together: lab tests, medical images, reports, allergies, diet, workouts, vaccines, urine, sleep, heart rate, steps, calories, mood, cycle, hydration and digestion",
       "dentro": [
         {
           "icono": "sangre",
@@ -69,6 +69,14 @@
         {
           "icono": "entreno",
           "texto": "Workouts"
+        },
+        {
+          "icono": "vacuna",
+          "texto": "Vaccines"
+        },
+        {
+          "icono": "orina",
+          "texto": "Urine"
         }
       ],
       "fuera": [
@@ -95,6 +103,14 @@
         {
           "icono": "ciclo",
           "texto": "Cycle"
+        },
+        {
+          "icono": "agua",
+          "texto": "Hydration"
+        },
+        {
+          "icono": "digestion",
+          "texto": "Digestion"
         }
       ]
     }
@@ -118,8 +134,8 @@
         "kuova": "Your reports, next to your lab tests and images"
       },
       {
-        "hoy": "Vaccines, urine, stool or hydration, not logged anywhere",
-        "kuova": "All logged in your record, with its date"
+        "hoy": "Your vaccines, on a paper card you can no longer find",
+        "kuova": "Your vaccines in your record, each with its date"
       },
       {
         "hoy": "Ten minutes with the doctor to tell your story all over again",
@@ -138,15 +154,15 @@
         "id": "mide",
         "etiqueta": "Measure",
         "titulo": "Know your baseline",
-        "texto": "Get a comprehensive blood test at a collection centre. Your results go straight into your app, each against the lab's range and your own history.",
+        "texto": "Book your appointment in the app and get a comprehensive blood test at a collection centre. Your results go straight into your record, each against the lab's range and your own history.",
         "puntos": [
-          "Heart, metabolism, iron, thyroid, hormones and vitamins",
-          "Blood draw at a centre; results straight to your app",
+          "Heart, metabolism, nutrients, thyroid and hormones",
+          "Booked in the app; blood draw at a centre",
           "Every marker, with its history"
         ],
-        "imagen": "/images/portada/mide-pulsera.webp",
-        "imagen_alt": "The arm of a person walking along a path at dawn, with a green activity band on the wrist",
-        "encuadre": "15% 50%",
+        "imagen": "/images/inicio/laboratorio.jpg",
+        "imagen_alt": "Gloved hands with a pipette over a plate in a laboratory",
+        "encuadre": "50% 45%",
         "escena": {
           "tipo": "mide",
           "lado": "derecha",
@@ -241,9 +257,9 @@
           "Energy and mood, from 0 to 10",
           "X-rays, MRIs and reports, in one place"
         ],
-        "imagen": "/images/inicio/registro.jpg",
-        "imagen_alt": "Sweaty athlete catching her breath on a running track at sunset",
-        "encuadre": "70% 30%",
+        "imagen": "/images/portada/mide-pulsera.webp",
+        "imagen_alt": "Arm of a person walking on a path at sunrise, with a green activity band on the wrist",
+        "encuadre": "50% 50%",
         "escena": {
           "tipo": "registro",
           "lado": "centro",
@@ -324,7 +340,7 @@
         ],
         "imagen": "/images/inicio/microscopio.jpg",
         "imagen_alt": "Microscope objectives against a dark green background",
-        "encuadre": "60% 50%",
+        "encuadre": "50% 40%",
         "escena": {
           "tipo": "conjunto",
           "lado": "izquierda",
@@ -376,7 +392,7 @@
         ],
         "imagen": "/images/inicio/press-banca.jpg",
         "imagen_alt": "Man doing a dumbbell bench press in a gym",
-        "encuadre": "25% 50%",
+        "encuadre": "50% 30%",
         "escena": {
           "tipo": "plan-pro",
           "lado": "derecha",
@@ -506,28 +522,34 @@
     "areas_nota": "Sample areas and markers. The final panel will be published at launch.",
     "areas": [
       {
+        "icono": "corazon",
         "nombre": "Heart",
         "marcadores": "LDL and HDL cholesterol · Triglycerides"
       },
       {
+        "icono": "metabolismo",
         "nombre": "Metabolism",
         "marcadores": "Glucose · HbA1c"
       },
       {
+        "icono": "rinon",
         "nombre": "Liver and kidney",
         "marcadores": "ALT · GGT · Creatinine"
       },
       {
-        "nombre": "Iron and blood",
-        "marcadores": "Ferritin · Blood count"
-      },
-      {
+        "icono": "hormonas",
         "nombre": "Thyroid and hormones",
         "marcadores": "TSH · Free T3"
       },
       {
-        "nombre": "Vitamins and inflammation",
-        "marcadores": "Vitamin D · hs-CRP"
+        "icono": "nutrientes",
+        "nombre": "Nutrients",
+        "marcadores": "Vitamin D · Ferritin · Vitamin B12"
+      },
+      {
+        "icono": "sangre",
+        "nombre": "Blood and inflammation",
+        "marcadores": "Blood count · hs-CRP"
       }
     ]
   },

@@ -6,6 +6,7 @@ import Reveal from "@/components/landing/Reveal";
 import { Bloque, Cabecera, etiqueta, jsonLdPagina } from "@/components/estrategia/Pagina";
 import { FichaPaciente, PanelAgenda, PanelDieta, PanelEntreno, PanelVideollamada } from "@/components/estrategia/PanelesPortal";
 import Solicitar from "@/components/estrategia/Solicitar";
+import IconoPro from "@/components/estrategia/IconoPro";
 import Container from "@/components/ui/Container";
 import c from "@/content/profesionales.json";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
@@ -55,7 +56,12 @@ export default function Profesionales() {
                   href={`/profesionales/${r.id}`}
                   className="group flex h-full flex-col rounded-3xl border border-border bg-surface p-7 transition-colors hover:border-gold/60"
                 >
-                  <h3 className="font-display text-3xl font-normal tracking-tight text-text">{r.especialidad}</h3>
+                  <h3 className="flex items-center gap-4 font-display text-3xl font-normal tracking-tight text-text">
+                    <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-accent/20 bg-accent/5 text-accent">
+                      <IconoPro id={r.id} className="h-6 w-6" />
+                    </span>
+                    {r.especialidad}
+                  </h3>
                   <ul className="mt-4 flex-1 space-y-2.5">
                     {r.beneficios.map((b) => (
                       <li key={b} className="flex gap-3 text-text-muted">

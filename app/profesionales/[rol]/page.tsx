@@ -5,6 +5,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/landing/Reveal";
 import { Cabecera, EnlaceFlecha, PreguntasPagina, jsonLdPagina } from "@/components/estrategia/Pagina";
 import Solicitar from "@/components/estrategia/Solicitar";
+import PortalRol from "@/components/estrategia/PanelesRol";
 import Container from "@/components/ui/Container";
 import c from "@/content/profesionales.json";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
@@ -13,7 +14,8 @@ import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 // /profesionales/<rol> (encargo web 27/11, W6): dietista-nutricionista, entrenador, médico y psicólogo.
 // Mismas reglas que /profesionales: solo funciones en estado A del Anexo C. Textos en
-// content/profesionales.json → "paginas". Detrás de ESTRATEGIA_2027 (lib/launch.ts).
+// content/profesionales.json → "paginas". Detrás de ESTRATEGIA_2027 (lib/launch.ts). Desde el 30/11, con el
+// portal por dentro de cada especialidad (components/estrategia/PanelesRol.tsx).
 
 type Rol = keyof typeof c.paginas;
 const ROLES = c.roles.map((r) => r.id) as Rol[];
@@ -76,6 +78,8 @@ export default function PaginaRol({ params }: { params: { rol: string } }) {
           </div>
         </Container>
       </section>
+
+      <PortalRol rol={r.id} />
 
       <section className="bg-ink py-12 text-on-accent sm:py-16">
         <Container>

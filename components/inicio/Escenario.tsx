@@ -69,6 +69,21 @@ export default function Escenario({
   );
 }
 
+// Portada 2027 (Astor, 30/11, a la manera de Lucis): la foto va de fondo en toda la tarjeta del paso, así
+// que aquí solo se pinta la escena de cristal, sin foto propia. Misma pausa fuera de la vista o tapada.
+export function EscenaSola({ escena, className = "" }: { escena: Escena | EscenaLibre; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useEnPantalla(ref);
+  const tapada = useTapada(ref, visible);
+  return (
+    <div ref={ref} className={`escena ${className}`}>
+      <div aria-hidden className="escena-ui flex justify-center">
+        <EscenaSegunTipo escena={escena} activa={visible && !tapada} />
+      </div>
+    </div>
+  );
+}
+
 // En la portada 2027 los pasos se apilan (.paso-apilado): una tarjeta tapada por la siguiente sigue «a la
 // vista» para el navegador, así que aquí se mira si la siguiente ya la cubre más de la mitad, para parar
 // su escena. Solo escucha el desplazamiento mientras la escena está en pantalla.
