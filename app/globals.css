@@ -573,6 +573,13 @@ html:has(.prelaunch-home) body {
 .paso-franja {
   --franja: 2.75rem;
 }
+/* Astor, 01/12: en el móvil el riel flotaba sobre las tarjetas con el título del paso («se superpone algo
+   raro»). Fuera por debajo de lg: cada tarjeta ya lleva su número y su etiqueta. */
+@media (max-width: 1023px) {
+  .riel-pasos {
+    display: none;
+  }
+}
 @media (min-width: 1024px) and (min-height: 660px) {
   .paso-apilado {
     position: sticky;

@@ -294,9 +294,9 @@ function Raices({ copy }: { copy: Portada["raices"] }) {
               <ol className="mt-5 grid gap-2">
                 {copy.pasos.map((p, i) => (
                   <li key={p} className="flex items-center gap-2.5 rounded-xl border border-border px-3 py-2 text-[13px] text-text">
-                    {/* La asesoría, con una persona (Astor, 01/12); el resto, numerados */}
-                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${i === 1 ? "bg-accent text-on-accent" : "bg-accent/10 text-accent"}`}>
-                      {i === 1 ? (
+                    {/* La asesoría y la consulta explicativa, con una persona (Astor, 01/12); el resto, numerados */}
+                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${i === 1 || i === 3 ? "bg-accent text-on-accent" : "bg-accent/10 text-accent"}`}>
+                      {i === 1 || i === 3 ? (
                         <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                           <circle cx="12" cy="8" r="3.5" />
                           <path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5" />
