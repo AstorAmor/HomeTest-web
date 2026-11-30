@@ -14,10 +14,12 @@ import RielPasos from "./RielPasos";
 import Plegable from "./Plegable";
 import CarrilPasos from "./CarrilPasos";
 import PanelPaso from "./PanelPaso";
+import Motivos from "./Motivos";
 import InformeLaboratorio from "./InformeLaboratorio";
 import IconoPro from "../estrategia/IconoPro";
 import type { Portada } from "@/lib/content";
 import { localePath, type Lang } from "@/lib/locale";
+import { PORTADA_MOTIVOS } from "@/lib/launch";
 
 // Portada de la estrategia 2027 (encargo web de la revisión integral del 27/11/2026, tarea W3).
 // Orden (comentarios de Astor del 28/11): promesa · el problema (Hoy / Con Kuova), con la órbita de datos
@@ -43,6 +45,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
       {/* La analítica va lo primero tras la promesa (Astor, 30/11: «el valor son las analíticas») */}
       <MasLejos copy={copy.mas_lejos} lang={lang} />
       <Problema copy={copy.problema} orbita={copy.hero.orbita} />
+      {PORTADA_MOTIVOS && <TuMotivo copy={copy.motivos} />}
       <Recorrido copy={copy.recorrido} />
       <Visor copy={copy.recorrido.visor} lang={lang} />
       <Informes copy={copy.recorrido.informes} raices={copy.raices} lang={lang} />
@@ -132,6 +135,26 @@ function Problema({ copy, orbita }: { copy: Portada["problema"]; orbita: Portada
           </div>
           <Reveal delay={200} className="hidden lg:block">
             <Orbita copy={orbita} />
+          </Reveal>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+// 4. «¿Cuál es tu motivo?» (bloque M6 del 30/11): entre el problema y los pasos. Solo con PORTADA_MOTIVOS.
+function TuMotivo({ copy }: { copy: Portada["motivos"] }) {
+  return (
+    <section className="bg-bg pb-10 sm:pb-24">
+      <Container>
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
+          <Reveal>
+            <h2 className={h2}>
+              {copy.titulo} <span className="text-accent-light">{copy.destacado}</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={100}>
+            <Motivos copy={copy} />
           </Reveal>
         </div>
       </Container>

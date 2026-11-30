@@ -146,6 +146,38 @@
     "ver_mas": "Ver más",
     "ver_menos": "Ver menos"
   },
+  "motivos": {
+    "titulo": "¿Cuál es",
+    "destacado": "tu motivo?",
+    "cta": "Únete a la lista de espera",
+    "lista": [
+      {
+        "id": "entreno",
+        "motivo": "Entreno mucho",
+        "texto": "Tus analíticas junto a tu entrenamiento y tu sueño, para ver qué cambia."
+      },
+      {
+        "id": "suplementos",
+        "motivo": "Tomo suplementos",
+        "texto": "Apuntas qué tomas y desde cuándo, y lo ves junto a tu siguiente analítica."
+      },
+      {
+        "id": "vigilar",
+        "motivo": "Tengo algo que vigilar",
+        "texto": "Cada marcador con su histórico, listo para enseñárselo a tu médico."
+      },
+      {
+        "id": "familia",
+        "motivo": "Hay antecedentes en mi familia",
+        "texto": "Ordena tus antecedentes familiares y llévalos a tu médico."
+      },
+      {
+        "id": "saber",
+        "motivo": "Solo quiero saber cómo estoy",
+        "texto": "Una analítica completa, con cada valor frente a su rango, en lenguaje claro."
+      }
+    ]
+  },
   "recorrido": {
     "eyebrow": "Cómo funciona",
     "titulo": "Mide, registra, entiende, actúa",

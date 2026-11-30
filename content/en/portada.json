@@ -146,6 +146,38 @@
     "ver_mas": "See more",
     "ver_menos": "See less"
   },
+  "motivos": {
+    "titulo": "What's",
+    "destacado": "your reason?",
+    "cta": "Join the waitlist",
+    "lista": [
+      {
+        "id": "entreno",
+        "motivo": "I train a lot",
+        "texto": "Your blood tests next to your training and your sleep, to see what changes."
+      },
+      {
+        "id": "suplementos",
+        "motivo": "I take supplements",
+        "texto": "You log what you take and since when, and see it next to your next blood test."
+      },
+      {
+        "id": "vigilar",
+        "motivo": "I have something to keep an eye on",
+        "texto": "Every marker with its history, ready to show your doctor."
+      },
+      {
+        "id": "familia",
+        "motivo": "There's history in my family",
+        "texto": "Put your family history in order and take it to your doctor."
+      },
+      {
+        "id": "saber",
+        "motivo": "I just want to know how I am",
+        "texto": "A comprehensive blood test, every value against its range, in plain language."
+      }
+    ]
+  },
   "recorrido": {
     "eyebrow": "How it works",
     "titulo": "Measure, log, understand, act",
