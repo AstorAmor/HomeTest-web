@@ -1,0 +1,49 @@
+{
+  "_como_editar": "Page /quienes-somos (2027 strategy), English version of content/quienes-somos.json. Same structure: change only the text in quotes. Only with NEXT_PUBLIC_ESTRATEGIA_2027 on (content/README.md). No founder's name (Astor, 27/11). No «Spotted a mistake?» block (Astor, 28/11): anyone who wants to can write to hello@. The medical reviewer appears only once Astor confirms: filled in lib/autoria.ts ([PENDIENTE: revisor]); until then the page doesn't mention it. Never write «reviewed by doctors».",
+  "actualizado": "2026-11-28",
+  "titulo_seo": "Who we are and how we work",
+  "descripcion": "Why Kuova Health exists, how we write each guide and fact sheet with scientific rigour, and which sources our figures come from.",
+  "eyebrow": "Who we are",
+  "titulo": "Who we are and how we work",
+  "texto": "Kuova Health is a Spanish preventive health company. We make an app to help you know your health and live better, and we write guides to help you understand your lab tests.",
+  "porque": {
+    "eyebrow": "Why Kuova exists",
+    "titulo": "We want to live longer and better. The most important piece was missing",
+    "parrafos": [
+      "We have more and more data about our health: sleep quality, steps, calories, heart rate. And we act to improve it: vitamin supplements, strength and cardio training. But we rarely know whether it's actually working.",
+      "Meanwhile, the most important part is left out: what's in our blood. Cholesterol, C-reactive protein and other markers are among the most important indicators of our health.",
+      "Kuova was created to complete that picture with the missing pieces, because you can't improve what you don't measure. We bring together your lab tests, your health record and your day to day so you can follow everything and choose the actions that really work for you."
+    ]
+  },
+  "como": {
+    "eyebrow": "How we write",
+    "titulo": "Information with scientific rigour",
+    "puntos": [
+      {
+        "titulo": "Every figure, backed up",
+        "texto": "Ranges, thresholds and timings come from reliable sources, cited at the end of each text. If we can't find a source, the figure isn't published."
+      },
+      {
+        "titulo": "Up-to-date information",
+        "texto": "We review and update each piece as the evidence moves on. Under the title of each text is the date it was last reviewed."
+      }
+    ]
+  },
+  "fuentes": {
+    "eyebrow": "Sources policy",
+    "titulo": "Where we find our information",
+    "texto": "",
+    "lista": [
+      "Clinical practice guidelines from scientific societies (ESC/EAS, ADA, NICE and their Spanish counterparts).",
+      "Official bodies: Spain's Ministry of Health (Ministerio de Sanidad), WHO, NIH, NHS and MedlinePlus.",
+      "Peer-reviewed articles, linked from PubMed.",
+      "For legal matters, the text of the law in the BOE, Spain's official state gazette."
+    ],
+    "nota": "Reference ranges vary from one lab to another. When a text gives a range, it says where it comes from, and the one that counts is the one on your report."
+  },
+  "empresa": {
+    "eyebrow": "The company",
+    "texto": "Kuova Health is a brand of Pulse Health, S.L., based in Madrid. The data in your health record is hosted in the European Union.",
+    "enlace": "How we handle your data"
+  }
+}

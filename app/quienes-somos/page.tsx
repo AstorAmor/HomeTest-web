@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import { Bloque, Cabecera, etiqueta, jsonLdPagina } from "@/components/estrategia/Pagina";
 import Container from "@/components/ui/Container";
-import c from "@/content/quienes-somos.json";
 import { REVISOR } from "@/lib/autoria";
+import { getLang, localePath } from "@/lib/i18n";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { paginas2027, UI_2027 } from "@/lib/paginas2027";
 import { imagenOg } from "@/lib/og";
 import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 
@@ -16,16 +17,23 @@ import { tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
+  const lang = getLang();
+  const c = paginas2027(lang).quienes;
+  const url = localePath(lang, "/quienes-somos");
   const title = tituloSeo(`${c.titulo_seo} · Kuova Health`);
-  return { title, description: c.descripcion, alternates: { canonical: "/quienes-somos" }, ...tarjetaSocial(title, c.descripcion, "/quienes-somos", imagenOg("/quienes-somos")?.url) };
+  return { title, description: c.descripcion, alternates: { canonical: url, languages: { es: "/quienes-somos", en: "/en/quienes-somos" } }, ...tarjetaSocial(title, c.descripcion, url, imagenOg(url)?.url) };
 }
 
 export default function QuienesSomos() {
   if (!ESTRATEGIA_2027) notFound();
+  const lang = getLang();
+  const c = paginas2027(lang).quienes;
+  const ui = UI_2027[lang];
+  const ruta = (x: string) => localePath(lang, x);
 
   return (
-    <div lang="es" className="bg-bg">
-      {jsonLdPagina({ path: "/quienes-somos", nombre: c.titulo_seo, descripcion: c.descripcion, migas: [{ nombre: "Quiénes somos", path: "/quienes-somos" }] }).map((d, i) => (
+    <div lang={lang} className="bg-bg">
+      {jsonLdPagina({ lang, path: ruta("/quienes-somos"), nombre: c.titulo_seo, descripcion: c.descripcion, migas: [{ nombre: ui.quienes, path: ruta("/quienes-somos") }] }).map((d, i) => (
         <JsonLd key={i} data={{ ...d, ...(d["@type"] === "WebPage" ? { "@type": "AboutPage" } : {}) }} />
       ))}
 
@@ -50,7 +58,7 @@ export default function QuienesSomos() {
         </ul>
         {REVISOR && (
           <p className="mt-6 text-text-muted">
-            Revisión médica: <span className="font-semibold text-text">{REVISOR.nombre}</span>, {REVISOR.cargo}.
+            {ui.revision}: <span className="font-semibold text-text">{REVISOR.nombre}</span>, {REVISOR.cargo}.
           </p>
         )}
       </Bloque>
@@ -73,7 +81,7 @@ export default function QuienesSomos() {
         <Container>
           <p className={etiqueta}>{c.empresa.eyebrow}</p>
           <p className="mt-3 max-w-3xl text-lg text-text-muted">{c.empresa.texto}</p>
-          <Link href="/privacy" className="mt-4 inline-flex text-sm font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+          <Link href={ruta("/privacy")} className="mt-4 inline-flex text-sm font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
             {c.empresa.enlace} →
           </Link>
         </Container>

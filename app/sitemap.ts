@@ -70,13 +70,15 @@ const knowledge = (): MetadataRoute.Sitemap => [
   // llevan una (mejor ninguna que la del build)
   ...(NEWSLETTER ? [{ url: `${SITE_URL}/newsletter`, priority: 0.5 }] : []),
   // «Conoce tus raíces», solo en español; su fecha, el «actualizado» de content/raices.json
-  { url: `${SITE_URL}/conoce-tus-raices`, lastModified: dia(raices.actualizado), priority: 0.5 },
+  // (en inglés desde el 01/12, solo con ESTRATEGIA_2027)
+  ...(ESTRATEGIA_2027
+    ? ["", "/en"].map((pre) => ({ url: `${SITE_URL}${pre}/conoce-tus-raices`, lastModified: dia(raices.actualizado), priority: 0.5, alternates: { languages: { es: `${SITE_URL}/conoce-tus-raices`, en: `${SITE_URL}/en/conoce-tus-raices` } } }))
+    : [{ url: `${SITE_URL}/conoce-tus-raices`, lastModified: dia(raices.actualizado), priority: 0.5 }]),
   // Páginas de la estrategia 2027, solo con el interruptor encendido (lib/launch.ts)
-  // (las de /profesionales, desde el 30/11, también en inglés: cada una con su versión en el otro idioma)
+  // (también en inglés desde el 30/11 y el 01/12: cada una con su versión en el otro idioma)
   ...(ESTRATEGIA_2027
     ? ESTRATEGIA_PAGINAS.flatMap((path) => {
         const base = { lastModified: dia("2026-11-27"), priority: 0.7 };
-        if (!path.startsWith("/profesionales")) return [{ url: `${SITE_URL}${path}`, ...base }];
         const languages = { es: `${SITE_URL}${path}`, en: `${SITE_URL}/en${path}` };
         return [
           { url: languages.es, ...base, alternates: { languages } },

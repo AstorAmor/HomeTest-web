@@ -1,0 +1,93 @@
+{
+  "_como_editar": "Page /imagenes-medicas (2027 strategy), English version of content/imagenes.json. Same structure: change only the text in quotes. Only with NEXT_PUBLIC_ESTRATEGIA_2027 on (content/README.md). Brief rule: for medical images we only say store, view and share. Never «measure», «analyse», «interpret», «diagnosis» or «AI», never «free» next to them, and no prices.",
+  "actualizado": "2026-11-27",
+  "titulo_seo": "Store and view your MRIs and X-rays without a CD (DICOM)",
+  "descripcion": "Store your X-rays, MRIs and CT scans, open them on your phone or in your browser and share them with your doctor through a link. No CD and nothing to install.",
+  "eyebrow": "Medical images",
+  "titulo": "All your medical reports and images, in one place",
+  "texto": "Store your X-rays, MRIs and CT scans, view them in your browser or on your phone and share them with your doctor through a link.",
+  "pasos": [
+    {
+      "titulo": "Store them",
+      "texto": "Upload the folder from the CD or the ZIP file the clinic gave you. The images come in DICOM, the format every hospital uses."
+    },
+    {
+      "titulo": "View them wherever you are",
+      "texto": "In your browser or on your phone: scroll through the slices, zoom in and adjust brightness and contrast."
+    },
+    {
+      "titulo": "Share them",
+      "texto": "With your doctor, through a link. They see the whole study, every slice, without downloading anything."
+    }
+  ],
+  "porque": {
+    "eyebrow": "Why",
+    "titulo": "A CD is no longer a good way to keep your images",
+    "puntos": [
+      {
+        "titulo": "Laptops no longer have a disc drive",
+        "texto": "And without one, the CD won't open."
+      },
+      {
+        "titulo": "CDs get scratched and lost",
+        "texto": "You lend it, it ends up in a drawer and turns up when you no longer need it."
+      },
+      {
+        "titulo": "Every clinic burns its own viewer",
+        "texto": "Different at each centre, and many only work on Windows."
+      }
+    ]
+  },
+  "limite": {
+    "titulo": "What Kuova does, and what it doesn't",
+    "texto": "Kuova stores your images and shows them to you as they are. Reading them and reporting on them is for your radiologist and your doctor."
+  },
+  "historial": {
+    "titulo": "Alongside the rest of your health record",
+    "texto": "Each study, with its report alongside and the lab tests from the same dates. When you go back to the specialist, you have it all in one place.",
+    "enlace": "Your health record"
+  },
+  "guia": {
+    "titulo": "Got the CD in front of you and it won't open?",
+    "texto": "What's on the disc, how to view it on Windows, on a Mac and on your phone, and what to do if your computer has no disc drive.",
+    "enlace": "How to open an MRI CD (in Spanish)",
+    "href": "/abrir-cd-resonancia"
+  },
+  "preguntas": {
+    "titulo": "Questions about your images",
+    "lista": [
+      {
+        "id": "tipos",
+        "pregunta": "Which images can I store?",
+        "respuesta": "X-rays, MRIs and CT scans in DICOM format, the standard used by hospitals and clinics. You can upload the folder on the CD or the ZIP file the centre sends you."
+      },
+      {
+        "id": "compartir",
+        "pregunta": "How do I show them to my doctor?",
+        "respuesta": "With a link: your doctor sees the whole study in their browser, every slice, and you decide when they stop seeing it."
+      },
+      {
+        "id": "quien-ve",
+        "pregunta": "Who can see my images?",
+        "respuesta": "Only you and the people you authorise. They are stored in the European Union, with restricted access, and you can delete them whenever you want."
+      },
+      {
+        "id": "sin-lector",
+        "pregunta": "What if my computer has no CD drive?",
+        "respuesta": "Ask the centre for a copy on USB or as a download, or use an external drive. We explain it step by step in [how to open an MRI CD](/abrir-cd-resonancia) (in Spanish)."
+      }
+    ]
+  },
+  "lista": {
+    "titulo": "Store your images in Kuova",
+    "texto": "We'll let you know as soon as you can upload your X-rays, MRIs and CT scans.",
+    "placeholder": "Your email",
+    "boton": "Notify me",
+    "enviando": "Sending…",
+    "exito_titulo": "You're on the list!",
+    "exito_texto": "We'll write to you as soon as Kuova is ready for you.",
+    "error": "Something went wrong. Please try again.",
+    "nota": "Launch news only, no spam. You can unsubscribe at any time.",
+    "privacidad": "Privacy"
+  }
+}

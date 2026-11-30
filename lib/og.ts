@@ -3,6 +3,7 @@ import imagenes from "@/content/imagenes.json";
 import newsletter from "@/content/newsletter.json";
 import profesionales from "@/content/profesionales.json";
 import { profesionalesDe, UI_PRO } from "./profesionales";
+import { paginas2027, UI_2027 } from "./paginas2027";
 import quienes from "@/content/quienes-somos.json";
 import { getArticle } from "./knowledge";
 import { ESTRATEGIA_2027 } from "./launch";
@@ -25,9 +26,15 @@ const FIJAS: Record<string, DatosOg> = {
 
 // La dirección de la página (sin la barra inicial), partida en trozos: ["longevidad"], ["biomarcadores", "ferritina"]...
 export function datosOg(ruta: string[]): DatosOg | null {
-  // En inglés, solo /en/profesionales y sus especialidades (desde el 30/11)
+  // En inglés: /en/profesionales y sus especialidades (30/11), historial, imágenes y quiénes somos (01/12)
   if (ruta[0] === "en") {
     const [, a, b, ...resto] = ruta;
+    const p = paginas2027("en");
+    if (!b && !resto.length) {
+      if (a === "historial-de-salud") return { titulo: p.historial.titulo, categoria: UI_2027.en.historial };
+      if (a === "imagenes-medicas") return { titulo: p.imagenes.titulo, categoria: UI_2027.en.imagenes };
+      if (a === "quienes-somos") return { titulo: p.quienes.titulo, categoria: "Kuova Health" };
+    }
     if (a !== "profesionales" || resto.length) return null;
     const en = profesionalesDe("en");
     if (!b) return { titulo: en.titulo, categoria: "For professionals" };

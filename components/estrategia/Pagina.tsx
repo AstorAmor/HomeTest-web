@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/seo";
 
 // Piezas comunes de las páginas de la estrategia 2027 (/historial-de-salud, /imagenes-medicas,
 // /profesionales, /quienes-somos): cabecera, bloques, preguntas con su JSON-LD y lista de espera.
-// Solo en español (middleware.ts → SOLO_ES).
+// En los dos idiomas desde el 30/11 (profesionales) y el 01/12 (el resto).
 
 export const etiqueta = "text-xs font-semibold uppercase tracking-[0.18em] text-accent-light";
 
@@ -59,8 +59,8 @@ export function PreguntasPagina({ titulo, preguntas }: { titulo: string; pregunt
   );
 }
 
-export function Espera({ copy, origen }: { copy: Inicio["lista"]; origen: string }) {
-  return <ListaEspera copy={copy} lang="es" origen={origen} />;
+export function Espera({ copy, lang = "es", origen }: { copy: Inicio["lista"]; lang?: "es" | "en"; origen: string }) {
+  return <ListaEspera copy={copy} lang={lang} origen={origen} />;
 }
 
 export function EnlaceFlecha({ href, children }: { href: string; children: ReactNode }) {

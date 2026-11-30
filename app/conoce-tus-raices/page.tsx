@@ -5,9 +5,12 @@ import { Referencias } from "@/components/knowledge/ArticleBody";
 import Inline from "@/components/knowledge/Inline";
 import JsonLd from "@/components/seo/JsonLd";
 import Container from "@/components/ui/Container";
-import p from "@/content/raices.json";
+import es from "@/content/raices.json";
+import en from "@/content/en/raices.json";
+import { getLang, localePath } from "@/lib/i18n";
+import { perezoso } from "@/lib/profesionales-servidor";
 import type { CancerType, TriageId } from "@/lib/raices/familyHistory";
-import { t } from "@/lib/raices/i18n";
+import { t as tEs } from "@/lib/raices/i18n";
 import { AGES, ASHKENAZI, FAMILY_CANCER, FIRST_DEGREE, GENES, TRIAGE, YES_NO } from "@/lib/raices/pantalla";
 import { AGE_LABEL, CANCER_LABEL, RELATION_GROUPS, RELATIONS } from "@/lib/raices/parentescos";
 import { SITE_URL } from "@/lib/seo";
@@ -23,20 +26,29 @@ import { SITE_URL } from "@/lib/seo";
 // quién cuenta como familia) son los de la app, con t() de lib/raices, que copia
 // scripts/importar-raices.mjs. Nunca se reescriben aquí.
 
-const URL = "/conoce-tus-raices";
-const IMAGEN = { url: `${SITE_URL}/images/raices/conoce-tus-raices-og.jpg`, width: 1200, height: 630, alt: p.imagen_alt, type: "image/jpeg" };
+// En inglés desde el 01/12, solo con ESTRATEGIA_2027 (middleware.ts): los textos de la web, de
+// content/en/raices.json; los de la app, en inglés tal cual, porque la app escribe sus textos en inglés y t()
+// los traduce al español. `p` y `t` leen el idioma de la página al usarse (perezoso, lib/profesionales-servidor).
+const EN: typeof es = en;
+const p = perezoso(() => (getLang() === "en" ? EN : es));
+const t = (texto: string, vars?: Record<string, string | number>) =>
+  getLang() === "en" ? (vars ? texto.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : texto) : tEs(texto, vars);
 
-export const metadata: Metadata = {
-  title: p.titulo_seo,
-  description: p.descripcion,
-  alternates: { canonical: URL },
-  openGraph: { type: "website", siteName: "Kuova Health", title: p.titulo_seo, description: p.descripcion, url: URL, locale: "es_ES", images: [IMAGEN] },
-  twitter: { card: "summary_large_image", title: p.titulo_seo, description: p.descripcion, images: [IMAGEN.url] },
-};
+const RUTA = "/conoce-tus-raices";
+const imagen = () => ({ url: `${SITE_URL}/images/raices/conoce-tus-raices-og.jpg`, width: 1200, height: 630, alt: p.imagen_alt, type: "image/jpeg" });
 
-// Antes del lanzamiento, la lista de espera; con la app abierta (content/raices.json → app.url), la app
-const conApp = Boolean(p.app.url);
-const cta = conApp ? p.cta_app : p.cta_espera;
+export function generateMetadata(): Metadata {
+  const lang = getLang();
+  const url = localePath(lang, RUTA);
+  const img = imagen();
+  return {
+    title: p.titulo_seo,
+    description: p.descripcion,
+    alternates: { canonical: url, ...(lang === "en" ? { languages: { es: RUTA, en: `/en${RUTA}` } } : {}) },
+    openGraph: { type: "website", siteName: "Kuova Health", title: p.titulo_seo, description: p.descripcion, url, locale: lang === "en" ? "en_GB" : "es_ES", images: [img] },
+    twitter: { card: "summary_large_image", title: p.titulo_seo, description: p.descripcion, images: [img.url] },
+  };
+}
 
 const H2 = ({ id, children }: { id: string; children: string }) => (
   <h2 id={id} className="font-display text-3xl font-medium text-text">
@@ -49,7 +61,7 @@ const numero = (id: TriageId) => TRIAGE.findIndex((q) => q.id === id) + 1;
 const cuando = (ids: TriageId[]) => {
   const n = ids.map(numero);
   if (n.length === 1) return p.preguntas.cuando_una.replace("{n}", String(n[0]));
-  return p.preguntas.cuando_varias.replace("{n}", `${n.slice(0, -1).join(", ")} o ${n[n.length - 1]}`);
+  return p.preguntas.cuando_varias.replace("{n}", `${n.slice(0, -1).join(", ")} ${getLang() === "en" ? "or" : "o"} ${n[n.length - 1]}`);
 };
 
 // Las opciones de una pregunta, como etiquetas y no como botones: aquí no se contesta nada
@@ -94,20 +106,25 @@ const Caso = ({ cuando, children }: { cuando: string; children: ReactNode }) => 
 );
 
 export default function ConoceTusRaices() {
+  const lang = getLang();
+  const IMAGEN = imagen();
+  // Antes del lanzamiento, la lista de espera; con la app abierta (content/raices.json → app.url), la app
+  const conApp = Boolean(p.app.url);
+  const cta = conApp ? p.cta_app : p.cta_espera;
   const refs = p.fuentes.map((text, i) => ({ id: String(i + 1), text }));
   const canceres = (Object.keys(CANCER_LABEL) as CancerType[]).map((c) => t(CANCER_LABEL[c]));
   const edades = AGES.map((a) => t(AGE_LABEL[a]));
 
   return (
-    <article lang="es" className="bg-bg">
+    <article lang={lang} className="bg-bg">
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: p.titulo_seo,
           description: p.descripcion,
-          inLanguage: "es",
-          url: `${SITE_URL}${URL}`,
+          inLanguage: lang,
+          url: `${SITE_URL}${localePath(lang, RUTA)}`,
           image: IMAGEN.url,
           isPartOf: { "@id": `${SITE_URL}/#website` },
           publisher: { "@id": `${SITE_URL}/#organization` },
@@ -262,7 +279,7 @@ export default function ConoceTusRaices() {
             </h2>
             <p className="mt-2 text-on-accent/80">{cta.texto}</p>
             <Link
-              href={conApp ? p.app.url : "/#lista-de-espera"}
+              href={conApp ? p.app.url : localePath(lang, "/#lista-de-espera")}
               className="mt-5 inline-flex rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-accent transition-opacity hover:opacity-90"
             >
               {cta.boton}

@@ -1,0 +1,132 @@
+{
+  "_como_editar": "Page /historial-de-salud (2027 strategy), English version of content/historial.json. Same structure: change only the text in quotes. Only shown with NEXT_PUBLIC_ESTRATEGIA_2027 on (content/README.md). No prices and no free-plan limit, and never «free» next to medical images (Astor's decision, 27/11).",
+  "actualizado": "2026-11-27",
+  "titulo_seo": "Personal health record: your lab tests and reports in one place",
+  "descripcion": "Keep your lab tests, medical reports, discharge notes and medical images in one health record, see how they change over time and share them with your professionals. Start for free.",
+  "eyebrow": "Your health record",
+  "titulo": "Your lab tests, reports and medical images, in order and to hand",
+  "texto": "Kuova brings your health record together in one place, so you can see how your health changes and share it with whoever you choose. It's on your phone and in your browser.",
+  "que_cabe": {
+    "eyebrow": "What goes in",
+    "titulo": "Everything you already have, and everything you add",
+    "lista": [
+      {
+        "tipo": "analitica",
+        "titulo": "Lab tests",
+        "texto": "As a PDF or a photo, from any lab and any year."
+      },
+      {
+        "tipo": "informe",
+        "titulo": "Reports and discharge notes",
+        "texto": "From your GP, your specialist or the hospital."
+      },
+      {
+        "tipo": "imagen",
+        "titulo": "Medical images",
+        "texto": "X-rays, MRIs and CT scans, with their report alongside."
+      },
+      {
+        "tipo": "informe",
+        "titulo": "Vaccines",
+        "texto": "Which ones you've had, and when."
+      },
+      {
+        "tipo": "analitica",
+        "titulo": "Medication and supplements",
+        "texto": "What you take, with its dose and time."
+      },
+      {
+        "tipo": "informe",
+        "titulo": "What you log each day",
+        "texto": "Energy, mood, sleep, blood pressure or your cycle, in a few seconds."
+      },
+      {
+        "tipo": "reloj",
+        "titulo": "Your watch data",
+        "texto": "Sleep, heart rate and activity, from your watch or ring."
+      }
+    ]
+  },
+  "subir": {
+    "eyebrow": "How to add it",
+    "titulo": "Take a photo or upload the PDF",
+    "puntos": [
+      "For lab tests, the app extracts each result and you check it before saving.",
+      "Reports are kept as they are, sorted by date and by specialty.",
+      "Medical images are uploaded from the folder or ZIP file the clinic gave you.",
+      "If you have a blood test with Kuova, the results come in on their own."
+    ]
+  },
+  "publico": {
+    "eyebrow": "Public, private and your own",
+    "titulo": "Public, private and your own data, in one health record",
+    "texto": "What is done in the Spanish public health system you can see in your region's online health folder. What comes from your private insurer, your clinic or your lab is left out, and so is what you measure yourself. In Kuova you bring all three together in one health record.",
+    "columnas": [
+      {
+        "titulo": "Public",
+        "texto": "Lab tests and reports from your health centre and your hospital, downloaded from your region's online health folder."
+      },
+      {
+        "titulo": "Private",
+        "texto": "What comes from your private insurer, your clinic or a lab you went to on your own."
+      },
+      {
+        "titulo": "Your own",
+        "texto": "Your watch, your daily log and whatever your nutritionist or trainer asks you to track."
+      }
+    ]
+  },
+  "compartir": {
+    "eyebrow": "Sharing",
+    "titulo": "You choose what each professional sees",
+    "texto": "Your lab tests, with your nutritionist. Your workouts and your sleep, with your trainer. Everything, with your doctor. Each one sees only what you open to them, and you withdraw it whenever you want.",
+    "enlace": "Kuova for professionals"
+  },
+  "precio": {
+    "eyebrow": "What it costs",
+    "titulo": "Start for free",
+    "texto": "Keeping your health record and logging your day cost you nothing to start with. Lab tests and working with professionals will be by subscription, and we'll tell you the terms before you pay anything."
+  },
+  "preguntas": {
+    "titulo": "Questions about your health record",
+    "lista": [
+      {
+        "id": "donde-guardar",
+        "pregunta": "Where should I keep my medical reports?",
+        "respuesta": "In your Kuova health record, next to your lab tests and medical images: take a photo or upload the PDF and it's filed by date. That way you have it to hand on your phone and can share it with your doctor when needed."
+      },
+      {
+        "id": "seguro",
+        "pregunta": "Is it safe to keep my reports in Kuova?",
+        "respuesta": "Your data is stored on servers in the European Union, with restricted access. Only the people you authorise can see it, we never sell it or use it for advertising, and you can delete it whenever you want. The details are in our [privacy policy](/privacy)."
+      },
+      {
+        "id": "carpeta-salud",
+        "pregunta": "How is it different from Mi Carpeta de Salud?",
+        "respuesta": "Mi Carpeta de Salud, the Spanish public health system's online health folder (and each region's own version), shows what has been done in public healthcare. Kuova adds to it: you bring public care together with private care (your private insurer, your clinic, your lab) and with what you measure yourself, in one health record you share with your professionals."
+      },
+      {
+        "id": "antiguos",
+        "pregunta": "Can I upload old lab tests?",
+        "respuesta": "Yes, from any date and any lab. Each test is placed by its date, so you can see how each value has changed over the years."
+      },
+      {
+        "id": "quien-ve",
+        "pregunta": "Who can see my health record?",
+        "respuesta": "Only you. If you want, you share it with a professional and choose which part they see; you can withdraw it whenever you want."
+      }
+    ]
+  },
+  "lista": {
+    "titulo": "Start keeping your health record",
+    "texto": "We'll let you know as soon as you can upload your lab tests, reports and images.",
+    "placeholder": "Your email",
+    "boton": "Notify me",
+    "enviando": "Sending…",
+    "exito_titulo": "You're on the list!",
+    "exito_texto": "We'll write to you as soon as Kuova is ready for you.",
+    "error": "Something went wrong. Please try again.",
+    "nota": "Launch news only, no spam. You can unsubscribe at any time.",
+    "privacidad": "Privacy"
+  }
+}

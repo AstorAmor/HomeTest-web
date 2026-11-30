@@ -5,9 +5,10 @@ import Reveal from "@/components/landing/Reveal";
 import { Bloque, Cabecera, EnlaceFlecha, Espera, PreguntasPagina, etiqueta, jsonLdPagina } from "@/components/estrategia/Pagina";
 import { IconoDoc, PanelHistorial } from "@/components/portada/Paneles";
 import Container from "@/components/ui/Container";
-import c from "@/content/historial.json";
-import portada from "@/content/portada.json";
+import { getContent } from "@/lib/content";
+import { getLang, localePath } from "@/lib/i18n";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { paginas2027, UI_2027 } from "@/lib/paginas2027";
 import { imagenOg } from "@/lib/og";
 import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
@@ -17,16 +18,24 @@ import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
+  const lang = getLang();
+  const c = paginas2027(lang).historial;
+  const url = localePath(lang, "/historial-de-salud");
   const title = tituloSeo(c.titulo_seo);
-  return { title, description: c.descripcion, alternates: { canonical: "/historial-de-salud" }, ...tarjetaSocial(title, c.descripcion, "/historial-de-salud", imagenOg("/historial-de-salud")?.url) };
+  return { title, description: c.descripcion, alternates: { canonical: url, languages: { es: "/historial-de-salud", en: "/en/historial-de-salud" } }, ...tarjetaSocial(title, c.descripcion, url, imagenOg(url)?.url) };
 }
 
 export default function HistorialDeSalud() {
   if (!ESTRATEGIA_2027) notFound();
+  const lang = getLang();
+  const c = paginas2027(lang).historial;
+  const ui = UI_2027[lang];
+  const portada = getContent(lang).portada;
+  const ruta = (x: string) => localePath(lang, x);
 
   return (
-    <div lang="es" className="bg-bg">
-      {jsonLdPagina({ path: "/historial-de-salud", nombre: c.titulo_seo, descripcion: c.descripcion, migas: [{ nombre: "Historial de salud", path: "/historial-de-salud" }] }).map((d, i) => (
+    <div lang={lang} className="bg-bg">
+      {jsonLdPagina({ lang, path: ruta("/historial-de-salud"), nombre: c.titulo_seo, descripcion: c.descripcion, migas: [{ nombre: ui.historial, path: ruta("/historial-de-salud") }] }).map((d, i) => (
         <JsonLd key={i} data={d} />
       ))}
       <JsonLd data={faqJsonLd(c.preguntas.lista)} />
@@ -90,7 +99,7 @@ export default function HistorialDeSalud() {
               <h2 className="mt-3 font-display text-3xl font-normal tracking-tight text-text sm:text-4xl">{c.compartir.titulo}</h2>
               <p className="mt-4 text-lg text-text-muted">{c.compartir.texto}</p>
               <div className="mt-5">
-                <EnlaceFlecha href="/profesionales">{c.compartir.enlace}</EnlaceFlecha>
+                <EnlaceFlecha href={ruta("/profesionales")}>{c.compartir.enlace}</EnlaceFlecha>
               </div>
             </Reveal>
             <Reveal delay={90} className="rounded-3xl border border-gold/40 bg-bg-soft p-7">
@@ -103,7 +112,7 @@ export default function HistorialDeSalud() {
       </section>
 
       <PreguntasPagina titulo={c.preguntas.titulo} preguntas={c.preguntas.lista} />
-      <Espera copy={c.lista} origen="historial" />
+      <Espera copy={c.lista} lang={lang} origen="historial" />
     </div>
   );
 }

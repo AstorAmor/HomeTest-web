@@ -5,9 +5,10 @@ import Reveal from "@/components/landing/Reveal";
 import { Bloque, Cabecera, EnlaceFlecha, Espera, PreguntasPagina, jsonLdPagina } from "@/components/estrategia/Pagina";
 import { PanelVisor } from "@/components/portada/Paneles";
 import Container from "@/components/ui/Container";
-import c from "@/content/imagenes.json";
-import portada from "@/content/portada.json";
+import { getContent } from "@/lib/content";
+import { getLang, localePath } from "@/lib/i18n";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
+import { paginas2027, UI_2027 } from "@/lib/paginas2027";
 import { imagenOg } from "@/lib/og";
 import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
@@ -18,16 +19,24 @@ import { faqJsonLd, tarjetaSocial, tituloSeo } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
   if (!ESTRATEGIA_2027) return {};
+  const lang = getLang();
+  const c = paginas2027(lang).imagenes;
+  const url = localePath(lang, "/imagenes-medicas");
   const title = tituloSeo(c.titulo_seo);
-  return { title, description: c.descripcion, alternates: { canonical: "/imagenes-medicas" }, ...tarjetaSocial(title, c.descripcion, "/imagenes-medicas", imagenOg("/imagenes-medicas")?.url) };
+  return { title, description: c.descripcion, alternates: { canonical: url, languages: { es: "/imagenes-medicas", en: "/en/imagenes-medicas" } }, ...tarjetaSocial(title, c.descripcion, url, imagenOg(url)?.url) };
 }
 
 export default function ImagenesMedicas() {
   if (!ESTRATEGIA_2027) notFound();
+  const lang = getLang();
+  const c = paginas2027(lang).imagenes;
+  const ui = UI_2027[lang];
+  const portada = getContent(lang).portada;
+  const ruta = (x: string) => localePath(lang, x);
 
   return (
-    <div lang="es" className="bg-bg">
-      {jsonLdPagina({ path: "/imagenes-medicas", nombre: c.titulo_seo, descripcion: c.descripcion, migas: [{ nombre: "Imágenes médicas", path: "/imagenes-medicas" }] }).map((d, i) => (
+    <div lang={lang} className="bg-bg">
+      {jsonLdPagina({ lang, path: ruta("/imagenes-medicas"), nombre: c.titulo_seo, descripcion: c.descripcion, migas: [{ nombre: ui.imagenes, path: ruta("/imagenes-medicas") }] }).map((d, i) => (
         <JsonLd key={i} data={d} />
       ))}
       <JsonLd data={faqJsonLd(c.preguntas.lista)} />
@@ -79,14 +88,14 @@ export default function ImagenesMedicas() {
               <h2 className="font-display text-3xl font-normal tracking-tight text-text">{c.historial.titulo}</h2>
               <p className="mt-3 text-text-muted">{c.historial.texto}</p>
               <div className="mt-5">
-                <EnlaceFlecha href="/historial-de-salud">{c.historial.enlace}</EnlaceFlecha>
+                <EnlaceFlecha href={ruta("/historial-de-salud")}>{c.historial.enlace}</EnlaceFlecha>
               </div>
             </Reveal>
             <Reveal delay={90} className="rounded-3xl border border-gold/40 bg-bg-soft p-7">
               <h2 className="font-display text-3xl font-normal tracking-tight text-text">{c.guia.titulo}</h2>
               <p className="mt-3 text-text-muted">{c.guia.texto}</p>
               <div className="mt-5">
-                <EnlaceFlecha href={c.guia.href}>{c.guia.enlace}</EnlaceFlecha>
+                <EnlaceFlecha href={ruta(c.guia.href)}>{c.guia.enlace}</EnlaceFlecha>
               </div>
             </Reveal>
           </div>
@@ -94,7 +103,7 @@ export default function ImagenesMedicas() {
       </section>
 
       <PreguntasPagina titulo={c.preguntas.titulo} preguntas={c.preguntas.lista} />
-      <Espera copy={c.lista} origen="imagenes" />
+      <Espera copy={c.lista} lang={lang} origen="imagenes" />
     </div>
   );
 }

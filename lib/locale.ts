@@ -1,3 +1,5 @@
+import { ESTRATEGIA_2027 } from "./launch";
+
 // Utilidades de idioma sin dependencias de servidor (las usa también la cabecera, que es cliente).
 export type Lang = "es" | "en";
 export const LANGS: Lang[] = ["es", "en"];
@@ -6,8 +8,8 @@ export const LANGS: Lang[] = ["es", "en"];
 // existe en español: desde una página en inglés se enlaza su dirección en español, sin pasar por la
 // redirección de /en/... (Google cuenta cada enlace que redirige como "Página con redirección").
 // Desde el 30/11 también /profesionales y sus especialidades (solo con ESTRATEGIA_2027; apagado, no existen)
-const CON_INGLES = ["/", "/privacy", "/terms", "/profesionales"];
-const conIngles = (p: string) => CON_INGLES.includes(p) || p.startsWith("/profesionales/");
+const CON_INGLES = ["/", "/privacy", "/terms", "/profesionales", "/historial-de-salud", "/imagenes-medicas", "/quienes-somos"];
+const conIngles = (p: string) => CON_INGLES.includes(p) || p.startsWith("/profesionales/") || (ESTRATEGIA_2027 && p === "/conoce-tus-raices");
 
 // Ruta en el idioma indicado: el español va sin prefijo y el inglés con "/en".
 // Las anclas y los enlaces externos se dejan tal cual.

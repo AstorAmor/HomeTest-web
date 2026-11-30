@@ -14,9 +14,14 @@ const NUEVAS: Record<string, { label: string; href: string }[]> = {
   ],
   Empresa: [{ label: "Quiénes somos", href: "/quienes-somos" }],
 };
-// En inglés, solo /profesionales (desde el 30/11); el resto de páginas nuevas existe solo en español
+// En inglés (desde el 30/11 y el 01/12)
 const NUEVAS_EN: Record<string, { label: string; href: string }[]> = {
-  Product: [{ label: "For professionals", href: "/profesionales" }],
+  Product: [
+    { label: "Health record", href: "/historial-de-salud" },
+    { label: "Medical images", href: "/imagenes-medicas" },
+    { label: "For professionals", href: "/profesionales" },
+  ],
+  Company: [{ label: "About us", href: "/quienes-somos" }],
 };
 
 export default function Footer() {
@@ -26,7 +31,7 @@ export default function Footer() {
     ESTRATEGIA_2027 && lang === "es"
       ? { ...textos, columnas: textos.columnas.map((c) => ({ ...c, enlaces: c.titulo === "Empresa" ? [...(NUEVAS[c.titulo] ?? []), ...c.enlaces] : [...c.enlaces, ...(NUEVAS[c.titulo] ?? [])] })) }
       : ESTRATEGIA_2027
-        ? { ...textos, columnas: textos.columnas.map((c) => ({ ...c, enlaces: [...c.enlaces, ...(NUEVAS_EN[c.titulo] ?? [])] })) }
+        ? { ...textos, columnas: textos.columnas.map((c) => ({ ...c, enlaces: c.titulo === "Company" ? [...(NUEVAS_EN[c.titulo] ?? []), ...c.enlaces] : [...c.enlaces, ...(NUEVAS_EN[c.titulo] ?? [])] })) }
         : textos;
 
   return (

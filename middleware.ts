@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { PRELAUNCH, RETIRADAS } from "@/lib/launch";
+import { ESTRATEGIA_2027, PRELAUNCH, RETIRADAS } from "@/lib/launch";
 import { localePath } from "@/lib/locale";
 
 // Idioma por URL (bueno para Google y los buscadores con IA: cada idioma tiene su dirección):
@@ -14,10 +14,8 @@ const SOLO_ES = [
   "/comparativas",
   "/biomarcadores",
   "/aprende",
-  "/conoce-tus-raices",
-  "/historial-de-salud",
-  "/imagenes-medicas",
-  "/quienes-somos",
+  // «Conoce tus raíces» está publicada sin interruptor; su inglés (01/12), solo con ESTRATEGIA_2027
+  ...(ESTRATEGIA_2027 ? [] : ["/conoce-tus-raices"]),
 ];
 
 export function middleware(req: NextRequest) {
