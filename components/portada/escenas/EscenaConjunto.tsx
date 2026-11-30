@@ -15,7 +15,7 @@ export interface DatosConjunto {
 // Paso «Entiende» de la portada 2027 (29/11): los datos vistos en conjunto. Tres carriles sobre los mismos
 // meses (un marcador de las analíticas, el sueño profundo del reloj y la energía del check-in) y una frase
 // de coincidencia, nunca de causa: Kuova enseña qué cambia a la vez; qué implica lo dice tu profesional.
-const FASES_ESCENA = [700, 900, 1500, 1500, 1500, 1400, 3800] as const;
+const FASES_ESCENA = [250, 150, 500, 500, 600, 1] as const;
 
 const W = 220;
 const H = 34;
@@ -33,10 +33,10 @@ const punto = (serie: number[], i: number) => [6 + (i / (serie.length - 1)) * (W
 const trazo = (serie: number[]) => serie.map((_, i) => `${i ? "L" : "M"}${punto(serie, i).map((n) => n.toFixed(1)).join(" ")}`).join(" ");
 
 export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto; activa: boolean }) {
-  const { fase } = useFases(activa, FASES_ESCENA);
+  const { fase } = useFases(activa, FASES_ESCENA, false);
 
   return (
-    <div className="vidrio entra w-[86%] p-[1.2em] sm:w-[64%]" data-on={fase >= 1}>
+    <div className="vidrio w-[86%] p-[1.2em] sm:w-[64%]">
       <div className="flex items-baseline justify-between gap-[0.8em]">
         <p className="text-[1.1em] font-medium">{datos.titulo}</p>
         <p className="text-[0.68em] text-text-muted">
@@ -69,7 +69,7 @@ export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto
               >
                 {/* En el marcador, la banda del rango del laboratorio */}
                 {i === 0 && <rect x="0" y={H - 4 - 0.95 * (H - 8)} width={W} height={0.6 * (H - 8)} rx="3" fill="rgb(131 214 180 / 0.13)" />}
-                <path d={trazo(serie)} fill="none" stroke={COLOR[i]} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={i === 0 ? "1 5" : undefined} opacity={i === 2 ? 0.75 : 1} />
+                <path d={trazo(serie)} fill="none" stroke={COLOR[i % COLOR.length]} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={i === 0 ? "1 5" : undefined} opacity={i === 2 ? 0.75 : 1} />
                 {(i === 0 ? serie.map((_, k) => k) : [serie.length - 1]).map((k) => {
                   const [x, y] = punto(serie, k);
                   return <circle key={k} cx={x} cy={y} r={i === 0 ? 3 : 2.6} fill={COLOR[i]} />;

@@ -13,14 +13,14 @@ export interface DatosPlanPro {
 // Kuova no pauta: el plan es de tus profesionales, hecho con los datos que les compartes.
 export default function EscenaPlanPro({ datos, activa }: { datos: DatosPlanPro; activa: boolean }) {
   const totalSeries = datos.entreno.ejercicios.reduce((s, e) => s + e.series, 0);
-  const fases = useMemo(() => [700, 1700, 900, ...Array<number>(totalSeries).fill(380), 3600], [totalSeries]);
-  const { fase } = useFases(activa, fases);
+  const fases = useMemo(() => [250, 900, 100, ...Array<number>(totalSeries).fill(220), 1], [totalSeries]);
+  const { fase } = useFases(activa, fases, false);
   const hechas = Math.max(0, Math.min(totalSeries, fase - 3));
   let cuenta = 0;
 
   return (
     <div className="flex w-[86%] flex-col gap-[0.6em] sm:w-[60%]">
-      <div className="vidrio entra w-[88%] p-[1em]" data-on={fase >= 1}>
+      <div className="vidrio w-[88%] p-[1em]">
         <div className="flex items-baseline justify-between gap-[0.6em]">
           <p className="text-[1.02em] font-medium">{datos.dieta.titulo}</p>
           <p className="text-[0.66em] text-text-muted">{datos.dieta.con}</p>
@@ -42,7 +42,7 @@ export default function EscenaPlanPro({ datos, activa }: { datos: DatosPlanPro; 
             </li>
           ))}
         </ul>
-        <div className="entra mt-[0.6em] grid grid-cols-3 gap-[0.5em] border-t border-text/10 pt-[0.5em]" data-on={fase >= 1} style={escalon(fase >= 1, 3, 260, 350)}>
+        <div className="entra mt-[0.6em] grid grid-cols-3 gap-[0.5em] border-t border-text/10 pt-[0.5em]" data-on={fase >= 1} style={escalon(fase >= 1, datos.dieta.comidas.length, 260, 350)}>
           {datos.dieta.macros.map((m) => (
             <div key={m.nombre}>
               <p className="text-[0.58em] text-text-muted">{m.nombre}</p>
@@ -52,7 +52,7 @@ export default function EscenaPlanPro({ datos, activa }: { datos: DatosPlanPro; 
         </div>
       </div>
 
-      <div className="vidrio entra ml-[12%] p-[1em]" data-on={fase >= 2}>
+      <div className="vidrio ml-[12%] p-[1em]">
         <div className="flex items-baseline justify-between gap-[0.6em]">
           <p className="text-[1.02em] font-medium">{datos.entreno.titulo}</p>
           <p className="text-[0.66em] text-text-muted">{datos.entreno.con}</p>

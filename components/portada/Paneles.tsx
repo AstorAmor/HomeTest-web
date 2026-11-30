@@ -93,20 +93,3 @@ export function PanelVisor({ v }: { v: Portada["recorrido"]["visor"] }) {
   );
 }
 
-// Tu edad KUOVA, en pequeño (bloque «Y si quieres ir más lejos»)
-export function PanelEdad({ m }: { m: Portada["mas_lejos"] }) {
-  return (
-    <div className="vidrio w-full max-w-sm p-6">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold">{m.panel_titulo}</p>
-        <Ejemplo texto={m.panel_ejemplo} />
-      </div>
-      <p className="mt-4 text-6xl font-light tabular-nums">{m.panel_valor}</p>
-      <p className="mt-1 text-sm text-text-muted">{m.panel_real}</p>
-      <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-text/10">
-        <div className="h-full w-[62%] rounded-full bg-gradient-to-r from-accent/60 to-accent" />
-      </div>
-      <p className="mt-4 text-xs text-text-muted">{m.panel_nota}</p>
-    </div>
-  );
-}

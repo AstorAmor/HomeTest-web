@@ -29,21 +29,22 @@ export interface DatosRegistro {
 // Paso «Registra» de la portada 2027: el check-in del día (energía, ánimo, digestión y ciclo) y, al lado,
 // el historial: la analítica con el círculo de la app (en rango y fuera), la resonancia con su miniatura y el
 // informe en PDF. Datos de ejemplo (content/portada.json → recorrido.pasos[1].escena).
-const FASES_ESCENA = [700, 800, 700, 700, 900, 700, 700, 700, 3600] as const;
+// El check-in y el historial se rellenan a la vez, en algo menos de dos segundos
+const FASES_ESCENA = [250, 150, 450, 450, 450] as const;
 
 // El círculo de la analítica
 const R = 16;
 const LARGO = 2 * Math.PI * R;
 
 export default function EscenaRegistro({ datos, activa }: { datos: DatosRegistro; activa: boolean }) {
-  const { fase } = useFases(activa, FASES_ESCENA);
+  const { fase } = useFases(activa, FASES_ESCENA, false);
   const fila = "flex items-center justify-between gap-[0.8em] py-[0.42em]";
   const nombre = "text-[0.8em] text-text-muted";
   const total = datos.en_rango + datos.fuera;
 
   return (
     <div className="flex w-[82%] flex-col gap-[0.6em] sm:w-[62%]">
-      <div className="vidrio entra w-[78%] p-[1em]" data-on={fase >= 1}>
+      <div className="vidrio w-[78%] p-[1em]">
         <div className="flex items-baseline justify-between">
           <p className="text-[1.05em] font-medium">{datos.titulo}</p>
           <p className="text-[0.7em] tabular-nums text-text-muted">{datos.hora}</p>
@@ -73,10 +74,10 @@ export default function EscenaRegistro({ datos, activa }: { datos: DatosRegistro
         </div>
       </div>
 
-      <div className="vidrio entra ml-[14%] p-[1em]" data-on={fase >= 5}>
+      <div className="vidrio ml-[14%] p-[1em]">
         <p className="etiqueta-escena">{datos.historial}</p>
         <ul className="mt-[0.5em] space-y-[0.6em]">
-          <li className="entra flex items-center gap-[0.7em]" data-on={fase >= 6}>
+          <li className="entra flex items-center gap-[0.7em]" data-on={fase >= 2}>
             {/* El círculo de la app: el arco jade son los valores en rango; el oro, los de fuera */}
             <span className="relative flex h-[2.6em] w-[2.6em] shrink-0 items-center justify-center">
               <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden>
@@ -89,8 +90,8 @@ export default function EscenaRegistro({ datos, activa }: { datos: DatosRegistro
                   stroke="#83D6B4"
                   strokeWidth="3.5"
                   strokeDasharray={LARGO}
-                  strokeDashoffset={fase >= 6 ? LARGO * (1 - datos.en_rango / total) : LARGO}
-                  style={{ transition: fase >= 6 ? "stroke-dashoffset 1100ms ease-out 150ms" : "stroke-dashoffset 0s 650ms" }}
+                  strokeDashoffset={fase >= 2 ? LARGO * (1 - datos.en_rango / total) : LARGO}
+                  style={{ transition: fase >= 2 ? "stroke-dashoffset 1100ms ease-out 150ms" : "stroke-dashoffset 0s 650ms" }}
                 />
               </svg>
               <span className="text-[0.78em] font-semibold tabular-nums">{total}</span>
@@ -110,7 +111,7 @@ export default function EscenaRegistro({ datos, activa }: { datos: DatosRegistro
               </span>
             </span>
           </li>
-          <li className="entra flex items-center gap-[0.7em]" data-on={fase >= 7} style={escalon(fase >= 7, 0)}>
+          <li className="entra flex items-center gap-[0.7em]" data-on={fase >= 3} style={escalon(fase >= 3, 0)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={datos.resonancia_imagen} alt="" className="h-[2.6em] w-[2.6em] shrink-0 rounded-[0.45em] object-cover object-[30%_50%] ring-1 ring-text/15" />
             <span className="flex-1">
@@ -118,7 +119,7 @@ export default function EscenaRegistro({ datos, activa }: { datos: DatosRegistro
               <span className="block text-[0.68em] text-text-muted">{datos.resonancia_detalle}</span>
             </span>
           </li>
-          <li className="entra flex items-center gap-[0.7em]" data-on={fase >= 8}>
+          <li className="entra flex items-center gap-[0.7em]" data-on={fase >= 4}>
             <span className="relative flex h-[2.6em] w-[2.6em] shrink-0 items-center justify-center rounded-[0.45em] bg-text/[0.06] ring-1 ring-text/15">
               <svg viewBox="0 0 24 24" className="h-[1.3em] w-[1.3em] text-text-muted" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
                 <path d="M7 3h7l4 4v14H7z" />

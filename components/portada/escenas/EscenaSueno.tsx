@@ -25,7 +25,7 @@ export interface DatosSueno {
 // de objetivo y la semana; y el pulso, más grande: en reposo, HRV, un corazón que late y la curva del día
 // (una curva de pulsaciones, no un electrocardiograma: la app no hace esa prueba).
 // Colores de la app, apagados: jade, oro y marfil.
-const FASES_ESCENA = [700, 1800, 1100, 1100, 3600] as const;
+const FASES_ESCENA = [250, 900, 400, 400, 1] as const;
 
 // Nivel de cada fase (0 arriba) y su color
 const NIVEL: Record<string, number> = { despierto: 0, rem: 1, ligero: 2, profundo: 3 };
@@ -63,7 +63,7 @@ const PH = 46;
 const CURVA = DIA.map((v, i) => `${i ? "L" : "M"}${((i / (DIA.length - 1)) * PW).toFixed(1)} ${(PH - 3 - ((v - 48) / 74) * (PH - 6)).toFixed(1)}`).join(" ");
 
 export default function EscenaSueno({ datos, activa }: { datos: DatosSueno; activa: boolean }) {
-  const { fase } = useFases(activa, FASES_ESCENA);
+  const { fase } = useFases(activa, FASES_ESCENA, false);
   let x = 0;
   const tramos = NOCHE.map(([f, m]) => {
     const t = { f, x: (x / TOTAL) * W, w: (m / TOTAL) * W };
@@ -73,9 +73,9 @@ export default function EscenaSueno({ datos, activa }: { datos: DatosSueno; acti
 
   return (
     <div className="flex w-[88%] flex-col gap-[0.6em] sm:w-[66%]">
-      <div className="vidrio entra p-[1.1em]" data-on={fase >= 1}>
+      <div className="vidrio p-[1.1em]">
       <span className="inline-flex items-center gap-[0.5em] text-[0.68em] font-semibold uppercase tracking-[0.1em] text-text-muted">
-        <span className="latido h-[0.5em] w-[0.5em] rounded-full bg-accent" />
+        <span className="latido h-[0.5em] w-[0.5em] rounded-full bg-accent" style={{ animationPlayState: activa ? "running" : "paused" }} />
         {datos.estado}
       </span>
       <div className="mt-[0.7em] flex items-baseline justify-between gap-[0.8em]">
@@ -120,7 +120,7 @@ export default function EscenaSueno({ datos, activa }: { datos: DatosSueno; acti
 
       <div className="grid grid-cols-[1fr_1.3fr] gap-[0.6em]">
         {/* Pasos: anillo de objetivo y la semana */}
-        <div className="vidrio entra p-[1em]" data-on={fase >= 3}>
+        <div className="vidrio p-[1em]">
           <p className="text-[0.95em] font-medium">{datos.pasos}</p>
           <div className="mt-[0.5em] flex items-center gap-[0.7em]">
             <svg viewBox="0 0 40 40" className="h-[3.2em] w-[3.2em] shrink-0 -rotate-90" aria-hidden>
@@ -161,7 +161,7 @@ export default function EscenaSueno({ datos, activa }: { datos: DatosSueno; acti
         </div>
 
         {/* Pulso: en reposo en grande, HRV, un corazón que late y la curva del día */}
-        <div className="vidrio entra flex flex-col p-[1em]" data-on={fase >= 4}>
+        <div className="vidrio flex flex-col p-[1em]">
           <div className="flex items-center justify-between">
             <p className="text-[0.95em] font-medium">{datos.pulso}</p>
             <svg viewBox="0 0 24 24" className="corazon-late h-[1.25em] w-[1.25em] text-[#E58A7B]" style={{ animationPlayState: activa ? "running" : "paused" }} fill="currentColor" aria-hidden>

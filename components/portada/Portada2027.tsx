@@ -7,7 +7,8 @@ import HeroVideo from "../inicio/HeroVideo";
 import { ListaEspera, Preguntas } from "../inicio/Secciones";
 import Escenario from "../inicio/Escenario";
 import Orbita from "./Orbita";
-import { PanelEdad, PanelVisor } from "./Paneles";
+import { PanelVisor } from "./Paneles";
+import MedallonEdad from "./MedallonEdad";
 import type { Portada } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 
@@ -30,7 +31,7 @@ export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang 
       <Hero copy={copy.hero} />
       <Problema copy={copy.problema} orbita={copy.hero.orbita} />
       <Recorrido copy={copy.recorrido} />
-      <MasLejos copy={copy.mas_lejos} />
+      <MasLejos copy={copy.mas_lejos} lang={lang} />
       <Visor copy={copy.recorrido.visor} />
       <Profesionales copy={copy.profesionales} />
       <FranjaPro copy={copy.franja_pro} />
@@ -58,7 +59,7 @@ function Hero({ copy }: { copy: Portada["hero"] }) {
             <p className="aparece-arriba inline-flex rounded-full border border-accent/15 bg-white/50 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-accent-light backdrop-blur sm:px-4 sm:text-xs sm:tracking-[0.16em]">
               {copy.eyebrow}
             </p>
-            <h1 className="aparece-arriba mt-6 font-display text-[3.3rem] font-normal leading-[1] tracking-tight text-accent [animation-delay:120ms] sm:text-7xl lg:text-[4.6rem] xl:text-[5rem]">
+            <h1 className="aparece-arriba mt-6 font-display text-[2.6rem] font-normal leading-[1.02] tracking-tight text-accent [animation-delay:120ms] sm:text-7xl lg:text-[4.6rem] xl:text-[5rem]">
               {copy.titulo} <span className="block text-accent-light">{copy.titulo_2}</span>
             </h1>
             <p className="aparece-arriba mt-6 max-w-xl text-pretty text-lg text-text/85 [animation-delay:240ms] sm:text-xl">{copy.subtitulo}</p>
@@ -162,9 +163,10 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
                     ))}
                   </ul>
                 </Reveal>
-                <Reveal delay={120}>
+                {/* Sin aparición propia: la tarjeta del paso no debe verse vacía ni un momento */}
+                <div>
                   <Escenario imagen={paso.imagen} alt={paso.imagen_alt} video={null} encuadre={paso.encuadre} escena={paso.escena} movilDebajo />
-                </Reveal>
+                </div>
               </div>
             </li>
           ))}
@@ -260,7 +262,7 @@ function Profesionales({ copy }: { copy: Portada["profesionales"] }) {
 }
 
 // 4. Análisis de laboratorio y plan, resumido (antes de las imágenes médicas: es lo que se vende): texto a la izquierda, edad KUOVA de ejemplo a la derecha
-function MasLejos({ copy }: { copy: Portada["mas_lejos"] }) {
+function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
   return (
     <section className="relative isolate overflow-hidden bg-bg-soft py-12 sm:py-24">
       <div aria-hidden className="absolute inset-0 -z-10">
@@ -279,8 +281,8 @@ function MasLejos({ copy }: { copy: Portada["mas_lejos"] }) {
               {copy.enlace} →
             </Link>
           </Reveal>
-          <Reveal delay={100} className="flex lg:justify-end">
-            <PanelEdad m={copy} />
+          <Reveal delay={100} className="flex justify-center lg:justify-end">
+            <MedallonEdad m={copy} lang={lang} />
           </Reveal>
         </div>
       </Container>

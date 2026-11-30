@@ -30,19 +30,21 @@ export function useMenosMovimiento() {
 // Se repite en bucle mientras está a la vista y se queda quieta fuera de ella. `vuelta` cuenta las
 // repeticiones (para cambiar los datos en cada pasada). Con "reducir movimiento" se ve la escena
 // completa (última fase), sin animar.
-export function useFases(activa: boolean, duraciones: readonly number[]) {
+export function useFases(activa: boolean, duraciones: readonly number[], bucle = true) {
   const ultima = duraciones.length - 1;
   const menos = useMenosMovimiento();
   const [estado, setEstado] = useState({ fase: 0, vuelta: 0 });
 
   useEffect(() => {
     if (!activa || menos) return;
+    // Sin bucle (portada 2027): la escena se dibuja una vez y se queda completa
+    if (!bucle && estado.fase >= ultima) return;
     const t = setTimeout(
       () => setEstado((e) => (e.fase >= ultima ? { fase: 0, vuelta: e.vuelta + 1 } : { fase: e.fase + 1, vuelta: e.vuelta })),
       duraciones[estado.fase],
     );
     return () => clearTimeout(t);
-  }, [activa, menos, estado, ultima, duraciones]);
+  }, [activa, menos, estado, ultima, duraciones, bucle]);
 
   return menos ? { fase: ultima, vuelta: 0 } : estado;
 }

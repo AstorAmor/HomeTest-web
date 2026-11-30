@@ -41,7 +41,7 @@
           "detalle": "7 h 12 min de media"
         }
       ],
-      "compartido": "Compartido con tu dietista"
+      "compartido": "Compartido con tu nutricionista"
     },
     "orbita": {
       "alt": "Lo que reúne Kuova: analíticas, imágenes médicas, informes, alergias, dieta, entrenamientos, sueño, pulso, pasos, calorías, estado de ánimo y ciclo",
@@ -137,12 +137,12 @@
         "texto": "Conecta tu reloj, tu anillo o tu pulsera. Tu sueño, tu pulso y tu actividad llegan solos, sin apuntar nada.",
         "puntos": [
           "Sueño por fases y pasos con objetivo",
-          "HRV y pulso en reposo",
+          "Variabilidad cardiaca (HRV) y pulso en reposo",
           "Solo leemos lo que tú autorizas"
         ],
-        "imagen": "/images/portada/mide-wearable.webp",
-        "imagen_alt": "Mano apoyada en una mesa de madera, con un reloj deportivo en la muñeca y un anillo inteligente",
-        "encuadre": "20% 50%",
+        "imagen": "/images/portada/mide-pulsera.webp",
+        "imagen_alt": "Brazo de una persona que camina por un sendero al amanecer, con una pulsera de actividad verde en la muñeca",
+        "encuadre": "15% 50%",
         "escena": {
           "tipo": "sueno",
           "lado": "derecha",
@@ -194,7 +194,7 @@
         "titulo": "Lo que solo tú puedes aportar",
         "texto": "Un check-in de unos segundos: energía, ánimo, digestión y ciclo. Y tus pruebas: haz una foto o sube el PDF.",
         "puntos": [
-          "Check-in diario, en unos segundos",
+          "Energía y ánimo, en una escala de 0 a 10",
           "Cada analítica, con sus valores ordenados",
           "Radiografías, resonancias e informes, en un mismo sitio"
         ],
@@ -233,8 +233,8 @@
         "texto": "Cada valor, con tu histórico y el rango de tu laboratorio. Y a su lado, cómo has dormido, entrenado y comido en esas fechas.",
         "puntos": [
           "Qué mide cada marcador, con palabras claras",
-          "Qué ha cambiado desde tu último análisis",
-          "Junto a cómo duermes, comes y entrenas"
+          "Qué ha cambiado desde tu última analítica",
+          "Analíticas, reloj y check-in en la misma línea de tiempo"
         ],
         "imagen": "/images/inicio/microscopio.jpg",
         "imagen_alt": "Objetivos de un microscopio sobre fondo verde oscuro",
@@ -244,7 +244,7 @@
           "lado": "izquierda",
           "ejemplo": "Ejemplo",
           "titulo": "En conjunto",
-          "periodo": "Enero – octubre",
+          "periodo": "Enero-octubre",
           "hitos": [
             "Ene",
             "May",
@@ -268,14 +268,14 @@
             }
           ],
           "rango": "Rango de tu laboratorio",
-          "frase": "Ferritina, sueño profundo y energía suben en los mismos meses."
+          "frase": "Ferritina, sueño profundo y energía, en los mismos meses."
         }
       },
       {
         "id": "actua",
         "etiqueta": "Actúa",
         "titulo": "Un plan que sale de tus datos",
-        "texto": "Fija tus objetivos y síguelos día a día. Tu nutricionista y tu preparador físico diseñan tu dieta y tu entrenamiento con lo que les compartes.",
+        "texto": "Tu nutricionista y tu preparador físico preparan tu dieta y tu entrenamiento con lo que les compartes. Tú los sigues día a día.",
         "puntos": [
           "Menú semanal, con fotos y macros",
           "Entrenamiento serie a serie",
@@ -335,7 +335,7 @@
                 "series": 4
               },
               {
-                "nombre": "Press banca",
+                "nombre": "Press de banca",
                 "pauta": "4 × 8 · 45 kg",
                 "series": 4
               },
@@ -404,9 +404,10 @@
     "panel_titulo": "Tu edad KUOVA",
     "panel_ejemplo": "Ejemplo",
     "panel_real": "Edad cronológica · 38",
-    "panel_valor": "34,2",
     "panel_nota": "Estimación con valores de tu análisis. No es un diagnóstico.",
-    "enlace": "Cómo se calcula la edad biológica"
+    "enlace": "Cómo se calcula la edad biológica",
+    "edad_real": 38,
+    "edad_kuova": 34.2
   },
   "franja_pro": {
     "texto": "Un único punto de acceso para entender a tus pacientes y darles la mejor atención.",
