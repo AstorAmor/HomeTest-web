@@ -765,7 +765,9 @@
       "White blood cells"
     ],
     "edad_de": "of",
-    "edad_desbloqueada": "KUOVA age unlocked"
+    "edad_desbloqueada": "KUOVA age unlocked",
+    "ver_mas": "See what your blood test looks at",
+    "ver_menos": "Hide the detail"
   },
   "franja_pro": {
     "texto": "One point of access to understand your patients and give them the best care.",

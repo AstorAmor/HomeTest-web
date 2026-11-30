@@ -11,6 +11,7 @@ import { PanelVisor } from "./Paneles";
 import MedallonEdad from "./MedallonEdad";
 import AreasAnalitica from "./AreasAnalitica";
 import RielPasos from "./RielPasos";
+import Plegable from "./Plegable";
 import InformeLaboratorio from "./InformeLaboratorio";
 import IconoPro from "../estrategia/IconoPro";
 import type { Portada } from "@/lib/content";
@@ -28,6 +29,10 @@ import { localePath, type Lang } from "@/lib/locale";
 
 const boton = "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold transition-colors";
 const etiqueta = "text-xs font-semibold uppercase tracking-[0.18em]";
+// Titular de sección: algo más pequeño en el móvil para que no pase de tres líneas
+const h2 = "text-balance font-display text-[2rem] font-normal leading-[1.1] tracking-tight text-text sm:text-5xl";
+// Enlace suelto: 44 px de alto para el dedo
+const enlace = "inline-flex min-h-[44px] items-center text-sm font-semibold underline underline-offset-4";
 
 export default function Portada2027({ copy, lang }: { copy: Portada; lang: Lang }) {
   return (
@@ -303,27 +308,29 @@ function Profesionales({ copy }: { copy: Portada["profesionales"] }) {
   );
 }
 
-// 4. Análisis de laboratorio y plan, resumido (antes de las imágenes médicas: es lo que se vende): texto a la izquierda, edad KUOVA de ejemplo a la derecha
+// 2. Tu analítica (lo que se vende). Bloque M3 del 30/11: en el móvil, una pantalla con un solo panel a la
+// vista (la edad KUOVA de ejemplo); las seis áreas y los 9 marcadores de la edad, plegados tras «Ver qué
+// mira tu analítica». En pantallas anchas se ve todo desplegado.
 function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
   return (
-    <section className="relative isolate overflow-hidden bg-bg-soft py-12 sm:py-24">
+    <section className="relative isolate overflow-hidden bg-bg-soft py-10 sm:py-24">
       <div aria-hidden className="absolute inset-0 -z-10">
         <Image src="/images/inicio/capas-claro-movil.jpg" alt="" fill sizes="100vw" className="object-cover sm:hidden" />
         <Image src="/images/inicio/capas-claro.jpg" alt="" fill sizes="100vw" className="hidden object-cover sm:block" />
       </div>
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid items-center gap-7 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
           <Reveal>
             <p className={`${etiqueta} text-accent-light`}>{copy.eyebrow}</p>
-            <h2 className="mt-4 font-display text-4xl font-normal tracking-tight text-text sm:text-5xl">
+            <h2 className={`mt-3 ${h2}`}>
               {copy.titulo} <span className="block text-accent-light">{copy.destacado}</span>
             </h2>
-            <p className="mt-5 max-w-xl text-lg text-text-muted">{copy.texto}</p>
-            <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <p className="mt-4 max-w-xl text-[17px] text-text-muted sm:mt-5 sm:text-lg">{copy.texto}</p>
+            <div className="mt-6 flex flex-col items-start gap-4 sm:mt-7 sm:flex-row sm:items-center sm:gap-6">
               <a href="#lista-de-espera" className={`${boton} bg-accent text-on-accent hover:bg-accent-hover`}>
                 {copy.cta}
               </a>
-              <Link href="/edad-biologica" className="inline-flex text-sm font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+              <Link href="/edad-biologica" className={`hidden lg:inline-flex ${enlace} text-accent decoration-accent/30 hover:decoration-accent`}>
                 {copy.enlace} →
               </Link>
             </div>
@@ -332,10 +339,19 @@ function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
             <MedallonEdad m={copy} lang={lang} />
           </Reveal>
         </div>
-        <div className="mt-10 sm:mt-14">
-          <p className={`${etiqueta} mb-4 text-accent-light`}>{copy.areas_titulo}</p>
-          <AreasAnalitica areas={copy.areas} nota={copy.areas_nota} />
-        </div>
+        <Plegable abrir={copy.ver_mas} cerrar={copy.ver_menos} className="mt-4 text-center lg:mt-14 lg:text-left" claseBoton="text-accent">
+          <div className="pt-4 text-left lg:pt-0">
+            <p className={`${etiqueta} mb-4 text-accent-light`}>{copy.areas_titulo}</p>
+            <AreasAnalitica areas={copy.areas} nota={copy.areas_nota} />
+            {/* En el móvil los 9 marcadores de la edad van aquí, en una línea; en ancho, bajo el medallón */}
+            <p className="mt-5 text-sm text-text-muted lg:hidden">
+              <span className="font-semibold text-text">{copy.edad_marcadores_titulo}:</span> {copy.edad_marcadores.join(", ")}.
+            </p>
+            <Link href="/edad-biologica" className={`lg:hidden ${enlace} text-accent decoration-accent/30 hover:decoration-accent`}>
+              {copy.enlace} →
+            </Link>
+          </div>
+        </Plegable>
       </Container>
     </section>
   );

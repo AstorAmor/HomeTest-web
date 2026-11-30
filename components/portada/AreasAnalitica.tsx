@@ -67,7 +67,7 @@ export default function AreasAnalitica({ areas, nota }: { areas: Portada["mas_le
                 </span>
                 {a.nombre}
               </p>
-              <p className="mt-2 min-h-[2.5em] text-xs leading-snug text-text-muted">{a.marcadores}</p>
+              <p className="mt-2 min-h-[2.5em] text-sm leading-snug text-text-muted lg:text-[13px]">{a.marcadores}</p>
               <div className="relative mt-3 h-1.5 rounded-full bg-accent/10" aria-hidden>
                 <span className="absolute inset-y-0 left-[25%] right-[20%] rounded-full bg-[#2F8F70]/45" />
                 <span

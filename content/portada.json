@@ -765,7 +765,9 @@
       "Leucocitos"
     ],
     "edad_de": "de",
-    "edad_desbloqueada": "Edad KUOVA desbloqueada"
+    "edad_desbloqueada": "Edad KUOVA desbloqueada",
+    "ver_mas": "Ver qué mira tu analítica",
+    "ver_menos": "Ocultar el detalle"
   },
   "franja_pro": {
     "texto": "Un único punto de acceso para entender a tus pacientes y darles la mejor atención.",

@@ -53,10 +53,10 @@ export default function MedallonEdad({ m, lang }: { m: Portada["mas_lejos"]; lan
 
   return (
     <div ref={ref} className="flex w-full max-w-sm flex-col items-center">
-      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-text-muted">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-text-muted">
         {m.panel_titulo} <span className="font-medium normal-case tracking-normal">· {m.panel_ejemplo}</span>
       </p>
-      <div className={`relative mt-5 aspect-square w-[min(74vw,330px)] transition-[transform,opacity] duration-1000 ease-out motion-reduce:transition-none ${on ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}>
+      <div className={`relative mt-4 aspect-square w-[min(56vw,330px)] lg:mt-5 transition-[transform,opacity] duration-1000 ease-out motion-reduce:transition-none ${on ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}>
         {/* Halo dorado detrás */}
         <div aria-hidden className="absolute -inset-[14%] rounded-full bg-[radial-gradient(closest-side,rgb(201_163_107/0.4),rgb(201_163_107/0.12)_60%,transparent)] blur-2xl" />
         <div className="absolute inset-0 overflow-hidden rounded-full shadow-[0_34px_70px_-28px_rgb(14_42_36/0.7)]">
@@ -116,15 +116,15 @@ export default function MedallonEdad({ m, lang }: { m: Portada["mas_lejos"]; lan
           </span>
         </div>
       </div>
-      {/* Los 9 marcadores, en casillas que se marcan */}
-      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">{m.edad_marcadores_titulo}</p>
-      <ul className="mt-2.5 flex max-w-[22rem] flex-wrap justify-center gap-1.5">
+      {/* Los 9 marcadores, en casillas que se marcan: solo en pantallas anchas (en el móvil van plegados, en Portada2027) */}
+      <p className="mt-6 hidden text-xs font-semibold uppercase tracking-[0.12em] text-text-muted lg:block">{m.edad_marcadores_titulo}</p>
+      <ul className="mt-2.5 hidden max-w-[24rem] flex-wrap justify-center gap-1.5 lg:flex">
         {marcadores.map((nombre, k) => {
           const ok = k < hechos;
           return (
             <li
               key={nombre}
-              className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] transition-colors duration-300 motion-reduce:transition-none ${
+              className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors duration-300 motion-reduce:transition-none ${
                 ok ? "border-[#2F8F70]/40 bg-[#2F8F70]/10 text-text" : "border-text/10 bg-white/50 text-text-muted"
               }`}
             >
@@ -141,7 +141,7 @@ export default function MedallonEdad({ m, lang }: { m: Portada["mas_lejos"]; lan
         })}
       </ul>
       <p
-        className={`mt-3 text-xs font-semibold text-[#2F8F70] transition-opacity duration-500 motion-reduce:transition-none ${hechos >= total ? "opacity-100" : "opacity-0"}`}
+        className={`mt-3 hidden text-xs font-semibold text-[#2F8F70] lg:block transition-opacity duration-500 motion-reduce:transition-none ${hechos >= total ? "opacity-100" : "opacity-0"}`}
         aria-hidden
       >
         {m.edad_desbloqueada}
