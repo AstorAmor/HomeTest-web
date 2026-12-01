@@ -303,7 +303,6 @@ function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
                 )}
                 <path d="M134 168L146 156M146 156h-7M146 156v7" stroke="#0E2A24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
               </svg>
-              <p className="mt-2 text-center text-xs text-text-muted">{copy.nota}</p>
             </div>
           </div>
         </Reveal>
