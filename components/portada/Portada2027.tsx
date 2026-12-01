@@ -147,6 +147,9 @@ function TuMotivo({ copy }: { copy: Portada["motivos"] }) {
           </Reveal>
           <Reveal delay={100}>
             <Motivos copy={copy} />
+            <a href="#lista-de-espera" className={`${boton} mt-6 w-full bg-accent text-on-accent hover:bg-accent-hover sm:w-auto`}>
+              {copy.cta}
+            </a>
           </Reveal>
         </div>
       </Container>
@@ -200,12 +203,12 @@ function Recorrido({ copy }: { copy: Portada["recorrido"] }) {
                   <span className={`${etiqueta} text-[#F0EFE6]/70 lg:ml-0`}>{paso.etiqueta}</span>
                 </div>
 
-                <div className="grid flex-1 content-start items-center gap-5 p-5 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:content-normal lg:gap-12 lg:px-12 lg:py-8">
+                <div className="grid flex-1 grid-cols-[minmax(0,1fr)] content-start items-center gap-5 p-5 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:content-normal lg:gap-12 lg:px-12 lg:py-8">
                   <div>
                     <h3 className="paso-titulo font-display text-[1.7rem] font-normal leading-[1.1] tracking-tight sm:text-[2.6rem]">{paso.titulo}</h3>
                     <p className="paso-texto mt-3 max-w-lg text-base text-[#F0EFE6]/85 sm:text-[17px] lg:mt-4">{paso.texto}</p>
                   </div>
-                  <div className="lg:hidden">
+                  <div className="min-w-0 lg:hidden">
                     <PanelPaso id={paso.id} pasos={copy.pasos} />
                   </div>
                   {/* Sin aparición propia: la tarjeta del paso no debe verse vacía ni un momento */}
@@ -356,9 +359,12 @@ function Profesionales({ copy }: { copy: Portada["profesionales"] }) {
 function MasLejos({ copy, lang }: { copy: Portada["mas_lejos"]; lang: Lang }) {
   return (
     <section className="relative isolate overflow-hidden bg-bg-soft py-10 sm:py-24">
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <Image src="/images/inicio/capas-claro-movil.jpg" alt="" fill sizes="100vw" className="object-cover sm:hidden" />
-        <Image src="/images/inicio/capas-claro.jpg" alt="" fill sizes="100vw" className="hidden object-cover sm:block" />
+      {/* Por debajo de lg el fondo tiene alto fijo, anclado arriba y fundido al color de la sección: al
+          desplegar los marcadores la sección crece, pero el dibujo ni se mueve ni se estira (Astor, 01/12) */}
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[46rem] lg:inset-0 lg:h-auto">
+        <Image src="/images/inicio/capas-claro-movil.jpg" alt="" fill sizes="100vw" className="object-cover object-top sm:hidden" />
+        <Image src="/images/inicio/capas-claro.jpg" alt="" fill sizes="100vw" className="hidden object-cover object-top sm:block" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-bg-soft lg:hidden" />
       </div>
       <Container>
         <div className="grid items-center gap-7 md:grid-cols-[1.3fr_1fr] lg:gap-10">

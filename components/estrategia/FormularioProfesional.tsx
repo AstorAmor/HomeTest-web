@@ -51,7 +51,7 @@ export default function FormularioProfesional({ f, lang, origen }: { f: Profesio
 
   const campo =
     "mt-1.5 w-full rounded-xl border border-border bg-surface px-4 py-3 text-[15px] text-text placeholder:text-text-muted/60 focus:border-accent focus:outline-none";
-  const rotulo = "block text-sm font-semibold text-text";
+  const rotulo = "block text-left text-sm font-semibold text-text";
 
   return (
     <form onSubmit={enviar} className="rounded-3xl border border-border bg-surface p-6 sm:p-8">
@@ -66,7 +66,7 @@ export default function FormularioProfesional({ f, lang, origen }: { f: Profesio
       <button
         type="submit"
         disabled={estado === "sending"}
-        className="mt-6 w-full rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-70 sm:w-auto"
+        className="mt-6 w-full rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-70 sm:mx-auto sm:block sm:w-auto"
       >
         {estado === "sending" ? f.enviando : f.boton}
       </button>

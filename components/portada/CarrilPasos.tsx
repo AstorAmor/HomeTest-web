@@ -67,7 +67,7 @@ export default function CarrilPasos({
         ref={carril}
         tabIndex={0}
         onKeyDown={teclas}
-        className="carril-pasos relative -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:-mx-8 sm:px-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50 lg:mx-0 lg:block lg:overflow-visible lg:px-0"
+        className="carril-pasos relative flex snap-x snap-mandatory gap-5 overflow-x-auto rounded-[2rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent/50 lg:block lg:overflow-visible lg:rounded-none"
       >
         {children}
       </ol>
