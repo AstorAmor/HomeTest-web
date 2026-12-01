@@ -17,9 +17,11 @@ if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF ==
 
 // Publicada en kuovahealth.com el 01/12 (Astor: «publica en español ya»): en producción, la web nueva en
 // español; el inglés sigue como antes hasta que se encienda NEXT_PUBLIC_ESTRATEGIA_2027_EN. Para volver a
-// la web anterior, quitar estas líneas y publicar.
+// la web anterior, quitar estas líneas y publicar. El bloque «¿Cuál es tu motivo?» de la portada, encendido
+// también en producción desde el 01/12 (Astor: «puedes publicar, sí»); para apagarlo, quitar su línea.
 if (process.env.VERCEL_ENV === "production") {
   process.env.NEXT_PUBLIC_ESTRATEGIA_2027 = "true";
+  process.env.NEXT_PUBLIC_PORTADA_MOTIVOS = "true";
 }
 
 /** @type {import('next').NextConfig} */

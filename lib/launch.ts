@@ -45,9 +45,8 @@ export const ESTRATEGIA_2027_EN =
     (process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_ESTRATEGIA_2027_EN !== "false"));
 
 // Bloque «¿Cuál es tu motivo?» de la portada (encargo web, bloque M6 del 30/11/2026): cinco motivos en
-// primera persona entre «Hoy / Con Kuova» y los pasos. Apagado en kuovahealth.com hasta que Astor apruebe
-// los textos (content/portada.json → motivos): se enciende con NEXT_PUBLIC_PORTADA_MOTIVOS="true" en Vercel
-// (Production) y volviendo a publicar. Encendido en local y en la vista previa de la rama (next.config.mjs).
+// primera persona entre «Hoy / Con Kuova» y los pasos (content/portada.json → motivos). Encendido en
+// kuovahealth.com desde el 01/12, en la vista previa de la rama (ambos en next.config.mjs) y en local.
 export const PORTADA_MOTIVOS =
   process.env.NEXT_PUBLIC_PORTADA_MOTIVOS === "true" ||
   (process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_PORTADA_MOTIVOS !== "false");
