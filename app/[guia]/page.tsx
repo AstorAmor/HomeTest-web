@@ -25,7 +25,7 @@ export function generateMetadata({ params }: { params: { guia: string } }): Meta
   const url = hrefOf("guias", a.slug);
   // Con ESTRATEGIA_2027, su imagen propia (encargo web, W10: lib/og.ts)
   // Las fotos de portada (campo «imagen») son de la estrategia 2027: sin el interruptor, la imagen de siempre
-  const image = imagenOg(url)?.url ?? `${SITE_URL}${(ESTRATEGIA_2027 && a.meta.imagen) || "/images/kuova-og.jpg"}`;
+  const image = imagenOg(url)?.url ?? `${SITE_URL}${(ESTRATEGIA_2027 && a.meta.imagen) || "/images/kuova-og-es.jpg"}`;
   return {
     title: tituloSeo(a.meta.titulo_seo ?? `${a.titulo} · Kuova Health`),
     description: a.descripcion,

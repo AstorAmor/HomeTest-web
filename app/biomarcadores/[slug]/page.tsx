@@ -22,7 +22,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!a) return {};
   const url = `/biomarcadores/${a.slug}`;
   // Con ESTRATEGIA_2027, su imagen propia (encargo web, W10: lib/og.ts)
-  const image = imagenOg(url)?.url ?? `${SITE_URL}/images/kuova-og.jpg`;
+  const image = imagenOg(url)?.url ?? `${SITE_URL}/images/kuova-og-es.jpg`;
   return {
     title: tituloSeo(a.meta.titulo_seo ?? `${a.titulo}: qué es y valores normales · Kuova Health`),
     description: a.descripcion,
@@ -61,7 +61,7 @@ export default function BiomarcadorPage({ params }: { params: { slug: string } }
           inLanguage: "es",
           url,
           mainEntityOfPage: url,
-          image: imagenOg(`/biomarcadores/${a.slug}`)?.url ?? `${SITE_URL}/images/kuova-og.jpg`,
+          image: imagenOg(`/biomarcadores/${a.slug}`)?.url ?? `${SITE_URL}/images/kuova-og-es.jpg`,
           isPartOf: { "@id": `${SITE_URL}/#website` },
           datePublished: a.fecha,
           dateModified: a.revisado ?? a.fecha,

@@ -23,7 +23,9 @@ export function tituloSeo(titulo: string): string {
 // y tarjetas para compartir en redes (Open Graph / Twitter).
 // La imagen se genera con scripts/make-og.py; si cambia, cambia también su nombre (OG_IMAGE): WhatsApp
 // y compañía guardan la vista previa por dirección y seguirían enseñando la antigua.
-const OG_IMAGE = `${SITE_URL}/images/kuova-og.jpg`;
+// Una por idioma (Astor, 02/12: al compartir en español salía «Know more. Live better.»)
+const OG_IMAGES: Record<"es" | "en", string> = { es: `${SITE_URL}/images/kuova-og-es.jpg`, en: `${SITE_URL}/images/kuova-og.jpg` };
+const OG_IMAGE = OG_IMAGES.es;
 const OG_ALT = { es: "Kuova Health · Conócete mejor. Vive mejor.", en: "Kuova Health · Know more. Live better." } as const;
 
 // Tarjeta para compartir de una página en español sin versión inglesa (índices de /aprende,
@@ -64,9 +66,9 @@ export function pageMetadata(key: SeoKey, path: string): Metadata {
       url,
       locale: lang === "en" ? "en_GB" : "es_ES",
       alternateLocale: lang === "en" ? "es_ES" : "en_GB",
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: OG_ALT[lang], type: "image/jpeg" }],
+      images: [{ url: OG_IMAGES[lang], width: 1200, height: 630, alt: OG_ALT[lang], type: "image/jpeg" }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGES[lang]] },
   };
 }
 
