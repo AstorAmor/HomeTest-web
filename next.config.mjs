@@ -19,9 +19,12 @@ if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF ==
 // español; el inglés sigue como antes hasta que se encienda NEXT_PUBLIC_ESTRATEGIA_2027_EN. Para volver a
 // la web anterior, quitar estas líneas y publicar. El bloque «¿Cuál es tu motivo?» de la portada, encendido
 // también en producción desde el 01/12 (Astor: «puedes publicar, sí»); para apagarlo, quitar su línea.
+// El inglés nuevo, también en producción desde el 02/12 (Astor: «la página web en inglés es la antigua:
+// puedes actualizarla con el nuevo formato?»); para volver al inglés anterior, quitar su línea.
 if (process.env.VERCEL_ENV === "production") {
   process.env.NEXT_PUBLIC_ESTRATEGIA_2027 = "true";
   process.env.NEXT_PUBLIC_PORTADA_MOTIVOS = "true";
+  process.env.NEXT_PUBLIC_ESTRATEGIA_2027_EN = "true";
 }
 
 /** @type {import('next').NextConfig} */
