@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import textosEspera from "@/content/espera.json";
+import { localePath, type Lang } from "@/lib/locale";
 import { datosDeLlegada, medir } from "@/lib/medicion";
 
 type Estado = "idle" | "sending" | "error";
@@ -11,8 +12,8 @@ type Estado = "idle" | "sending" | "error";
 // Lista de espera dentro de cada ficha y guía, tras «Cómo se interpreta» (encargo web 27/11, W8). Solo
 // con ESTRATEGIA_2027 (lo decide ArticleBody). Textos en content/espera.json → es.articulo. Al apuntarse,
 // la página de gracias /lista-de-espera/gracias, como el formulario de la portada.
-export default function FormularioArticulo({ origen }: { origen: "ficha" | "guia" }) {
-  const t = textosEspera.es.articulo;
+export default function FormularioArticulo({ origen, lang = "es" }: { origen: "ficha" | "guia"; lang?: Lang }) {
+  const t = textosEspera[lang].articulo;
   const router = useRouter();
   const [estado, setEstado] = useState<Estado>("idle");
 
@@ -25,12 +26,12 @@ export default function FormularioArticulo({ origen }: { origen: "ficha" | "guia
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.get("email"), website: form.get("website"), lang: "es", origen, interes: "analisis", ...datosDeLlegada() }),
+        body: JSON.stringify({ email: form.get("email"), website: form.get("website"), lang, origen, interes: "analisis", ...datosDeLlegada() }),
       });
       const datos = res.ok ? await res.json().catch(() => ({})) : {};
       medir(res.ok ? "registro_ok" : "registro_error", res.ok ? origen : String(res.status));
       if (!res.ok) return setEstado("error");
-      router.push(`/lista-de-espera/gracias${datos.bienvenida ? "?correo=1" : ""}`);
+      router.push(localePath(lang, `/lista-de-espera/gracias${datos.bienvenida ? "?correo=1" : ""}`));
     } catch {
       setEstado("error");
       medir("registro_error", "red");
@@ -68,7 +69,7 @@ export default function FormularioArticulo({ origen }: { origen: "ficha" | "guia
       </p>
       <p className="text-xs text-text-muted">
         {t.nota}{" "}
-        <Link href="/privacy" className="underline decoration-text-muted/40 underline-offset-2 hover:text-text">
+        <Link href={localePath(lang, "/privacy")} className="underline decoration-text-muted/40 underline-offset-2 hover:text-text">
           {t.privacidad}
         </Link>
       </p>

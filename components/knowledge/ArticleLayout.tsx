@@ -5,15 +5,22 @@ import MotivoRango from "./MotivoRango";
 import JsonLd from "@/components/seo/JsonLd";
 import Container from "@/components/ui/Container";
 import { REVISOR } from "@/lib/autoria";
-import type { Article } from "@/lib/knowledge";
+import { familiaEn, type Article } from "@/lib/knowledge";
+import { localePath } from "@/lib/locale";
 import { ESTRATEGIA_2027 } from "@/lib/launch";
 
 // Página de un texto largo (artículo, comparativa o ficha de biomarcador): cabecera con la sección,
 // título, subtítulo y fechas; el cuerpo con sus referencias; y, debajo, lo que la página añada
 // (enlaces relacionados, lista de espera...).
 
-export const longDate = (iso?: string) =>
-  iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) : "";
+export const longDate = (iso?: string, lang: "es" | "en" = "es") =>
+  iso ? new Date(`${iso}T12:00:00`).toLocaleDateString(lang === "en" ? "en-GB" : "es-ES", { day: "numeric", month: "long", year: "numeric" }) : "";
+
+// Los textos fijos de la cabecera, en el idioma del texto (article.lang)
+const T = {
+  es: { borrador: "Borrador · pendiente de revisión · no se publica", ruta: "Ruta", por: "Por", revision: "Revisión médica", revisado: (f: string) => `Revisado el ${f} con sus fuentes`, lectura: (l: string) => `${l} de lectura` },
+  en: { borrador: "Draft · pending review · not published", ruta: "Breadcrumb", por: "By", revision: "Medical review", revisado: (f: string) => `Checked against its sources on ${f}`, lectura: (l: string) => `${l} read` },
+};
 
 export default function ArticleLayout({
   article: a,
@@ -41,11 +48,12 @@ export default function ArticleLayout({
   children?: ReactNode;
 }) {
   const foto = Boolean(portada && ESTRATEGIA_2027);
+  const tx = T[a.lang];
   const c = foto
     ? { ruta: "text-on-accent/75", seccion: "text-gold hover:text-on-accent", titulo: "text-on-accent", sub: "text-on-accent/85", firma: "text-on-accent/75", enlace: "text-on-accent decoration-on-accent/40" }
     : { ruta: "text-text-muted", seccion: "text-accent-light hover:text-accent", titulo: "text-text", sub: "text-text-muted", firma: "text-text-muted", enlace: "text-text decoration-border" };
   return (
-    <article lang="es" className="bg-bg">
+    <article lang={a.lang} className="bg-bg">
       {jsonLd.map((d, i) => (
         <JsonLd key={i} data={d} />
       ))}
@@ -65,14 +73,14 @@ export default function ArticleLayout({
           <div className="mx-auto max-w-[44rem] pb-12 pt-28 sm:pb-16 sm:pt-36">
             {a.estado === "borrador" && (
               <p className="mb-6 inline-block rounded-full bg-gold/20 px-3 py-1 text-xs font-medium text-accent-light">
-                Borrador · pendiente de revisión · no se publica
+                {tx.borrador}
               </p>
             )}
-            <nav aria-label="Ruta" className={`text-sm ${c.ruta}`}>
+            <nav aria-label={tx.ruta} className={`text-sm ${c.ruta}`}>
               <Link href={section.href} className={`font-logo font-semibold uppercase tracking-[0.14em] ${c.seccion}`}>
                 {section.label}
               </Link>
-              {a.categoria && <span className="ml-2">· {a.categoria}</span>}
+              {a.categoria && <span className="ml-2">· {familiaEn(a.categoria, a.lang)}</span>}
             </nav>
             <h1 className={`mt-4 text-balance font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-[3.4rem] ${c.titulo}`}>
               {titulo ?? a.titulo}
@@ -82,15 +90,15 @@ export default function ArticleLayout({
               {ESTRATEGIA_2027 && (
                 // Firma (encargo web, W7): la organización, nunca el fundador; el revisor, solo si está confirmado (lib/autoria.ts)
                 <>
-                  Por{" "}
-                  <Link href="/quienes-somos" className={`font-medium underline underline-offset-4 hover:decoration-gold ${c.enlace}`}>
+                  {tx.por}{" "}
+                  <Link href={localePath(a.lang, "/quienes-somos")} className={`font-medium underline underline-offset-4 hover:decoration-gold ${c.enlace}`}>
                     Kuova Health
                   </Link>
-                  {REVISOR && <> · Revisión médica: {REVISOR.nombre}, {REVISOR.cargo}</>} ·{" "}
+                  {REVISOR && <> · {tx.revision}: {REVISOR.nombre}, {REVISOR.cargo}</>} ·{" "}
                 </>
               )}
-              {a.revisado ? <>Revisado el {longDate(a.revisado)} con sus fuentes</> : longDate(a.fecha)}
-              {a.lectura && <> · {a.lectura} de lectura</>}
+              {a.revisado ? tx.revisado(longDate(a.revisado, a.lang)) : longDate(a.fecha, a.lang)}
+              {a.lectura && <> · {tx.lectura(a.lectura)}</>}
             </p>
             {cabecera}
           </div>

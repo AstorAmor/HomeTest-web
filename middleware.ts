@@ -11,11 +11,11 @@ import { localePath } from "@/lib/locale";
 // Las páginas de la estrategia 2027 (lib/launch.ts) también van solo en español.
 const SOLO_ES = [
   "/conocimiento",
-  "/comparativas",
-  "/biomarcadores",
-  "/aprende",
-  // Las páginas nuevas y «Conoce tus raíces», en inglés solo con ESTRATEGIA_2027_EN (lib/launch.ts)
-  ...(ESTRATEGIA_2027_EN ? [] : ["/conoce-tus-raices", "/historial-de-salud", "/imagenes-medicas", "/profesionales", "/quienes-somos"]),
+  // Las páginas nuevas, «Conoce tus raíces», /aprende, las fichas y las comparativas, en inglés solo con
+  // ESTRATEGIA_2027_EN (lib/launch.ts; las guías en inglés, desde el 02/12, las decide su propia página)
+  ...(ESTRATEGIA_2027_EN
+    ? []
+    : ["/comparativas", "/biomarcadores", "/aprende", "/conoce-tus-raices", "/historial-de-salud", "/imagenes-medicas", "/profesionales", "/quienes-somos"]),
 ];
 
 export function middleware(req: NextRequest) {

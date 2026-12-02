@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { localePath, type Lang } from "@/lib/locale";
 
 type Enlace = { href: string; label: string; texto?: string };
 
@@ -9,11 +10,13 @@ export default function Relacionados({
   items,
   secundario,
   cierre,
+  lang = "es",
 }: {
   titulo: string;
   items: Enlace[];
   secundario?: { titulo: string; items: Enlace[] };
   cierre?: { titulo: string; texto: string };
+  lang?: Lang;
 }) {
   const listas = [{ id: "relacionados", titulo, items }, ...(secundario ? [{ id: "relacionados-2", ...secundario }] : [])];
   return (
@@ -45,10 +48,10 @@ export default function Relacionados({
           <p className="font-display text-2xl leading-snug">{cierre.titulo}</p>
           <p className="mt-2 text-on-accent/80">{cierre.texto}</p>
           <Link
-            href="/#lista-de-espera"
+            href={localePath(lang, "/#lista-de-espera")}
             className="mt-5 inline-flex rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-accent transition-opacity hover:opacity-90"
           >
-            Únete a la lista de espera
+            {lang === "en" ? "Join the waiting list" : "Únete a la lista de espera"}
           </Link>
         </section>
       )}

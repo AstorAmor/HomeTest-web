@@ -5,6 +5,8 @@
 // y la tabla de tramos, que va también en el HTML para Google, los asistentes de IA y sin JavaScript.
 // Funciones puras, sin nada del servidor: las usan lib/knowledge.ts y components/knowledge/Regla.tsx.
 
+import type { Lang } from "./locale";
+
 export interface Tramo {
   // Desde qué cifra empieza (incluida), en la unidad principal; null = sin límite por abajo
   desde: number | null;
@@ -31,6 +33,8 @@ export interface Regla {
   tramos: Tramo[];
   mirar: string;
   ejemplo: string;
+  // Idioma de la ficha: cifras con coma (es) o con punto (en) y los textos fijos de la regla
+  lang: Lang;
 }
 
 const num = (s?: string) => {
@@ -51,7 +55,7 @@ const par = (s?: string): [number, number] | null => {
 export const redondear = (n: number, dec: number) => Math.round(n * 10 ** dec) / 10 ** dec;
 
 // Las líneas del bloque «regla:» de la cabecera (ya sin sangría), con «clave: valor»
-export function parseRegla(lineas: string[], nombre: string): Regla | undefined {
+export function parseRegla(lineas: string[], nombre: string, lang: Lang = "es"): Regla | undefined {
   const campos: Record<string, string> = {};
   const crudos: { desde: string; otra?: string; etiqueta: string; texto: string }[] = [];
   for (const l of lineas) {
@@ -95,7 +99,7 @@ export function parseRegla(lineas: string[], nombre: string): Regla | undefined 
 
   return {
     nombre: campos.nombre ?? nombre,
-    titulo: campos.titulo ?? "¿En qué tramo cae tu cifra?",
+    titulo: campos.titulo ?? (lang === "en" ? "Which band does your result fall in?" : "¿En qué tramo cae tu cifra?"),
     unidad: campos.unidad,
     decimales,
     otra,
@@ -105,11 +109,12 @@ export function parseRegla(lineas: string[], nombre: string): Regla | undefined 
     tramos,
     mirar: campos.mirar ?? "",
     ejemplo: campos.ejemplo ?? "",
+    lang,
   };
 }
 
-// Cifra con coma decimal, como en los informes españoles
-export const fmt = (n: number, dec: number) => n.toFixed(dec).replace(".", ",");
+// Cifra con coma decimal, como en los informes españoles (en inglés, con punto)
+export const fmt = (n: number, dec: number, lang: Lang = "es") => (lang === "en" ? n.toFixed(dec) : n.toFixed(dec).replace(".", ","));
 
 // Lo que escribe la persona: «110», «5,7», «5.7 %», «110 mg/dL»…
 export function leerCifra(s: string): number | null {
@@ -139,9 +144,11 @@ export function rangoTexto(r: Regla, i: number, otra: boolean) {
   const paso = 1 / 10 ** dec;
   const d = desdeEn(r.tramos[i], otra);
   const sig = r.tramos[i + 1] ? desdeEn(r.tramos[i + 1], otra) : null;
-  if (d === null && sig !== null) return `Menos de ${fmt(sig, dec)}`;
-  if (d !== null && sig === null) return `${fmt(d, dec)} o más`;
-  if (d !== null && sig !== null) return `De ${fmt(d, dec)} a ${fmt(sig - paso, dec)}`;
+  const f = (n: number) => fmt(n, dec, r.lang);
+  const en = r.lang === "en";
+  if (d === null && sig !== null) return en ? `Less than ${f(sig)}` : `Menos de ${f(sig)}`;
+  if (d !== null && sig === null) return en ? `${f(d)} or more` : `${f(d)} o más`;
+  if (d !== null && sig !== null) return en ? `${f(d)} to ${f(sig - paso)}` : `De ${f(d)} a ${f(sig - paso)}`;
   return "";
 }
 
@@ -151,7 +158,7 @@ export const posicion = (r: Regla, vPrincipal: number) =>
 
 // Los tramos como tabla (Markdown en las celdas: negrita y citas)
 export function tablaDe(r: Regla) {
-  const head = [`${r.nombre} (${r.unidad})`, ...(r.otra ? [r.otra.unidad] : []), "Qué significa"];
+  const head = [`${r.nombre} (${r.unidad})`, ...(r.otra ? [r.otra.unidad] : []), r.lang === "en" ? "What it means" : "Qué significa"];
   const rows = r.tramos.map((t, i) => [
     rangoTexto(r, i, false),
     ...(r.otra ? [rangoTexto(r, i, true)] : []),

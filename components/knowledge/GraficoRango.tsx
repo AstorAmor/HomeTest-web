@@ -1,3 +1,4 @@
+import type { Lang } from "@/lib/locale";
 import { fmt, posicion, type Regla } from "@/lib/regla";
 
 // Gráfico del rango en la cabecera de cada ficha (encargo web 27/11, W9: las fichas van sin foto).
@@ -7,12 +8,13 @@ import { fmt, posicion, type Regla } from "@/lib/regla";
 
 const TONOS = ["bg-warm/45", "bg-gold/55", "bg-accent-light/40", "bg-accent-light/70"];
 
-export default function GraficoRango({ regla: r }: { regla?: Regla }) {
+export default function GraficoRango({ regla: r, lang = "es" }: { regla?: Regla; lang?: Lang }) {
   if (!r) {
+    const en = lang === "en";
     const partes = [
-      { texto: "Por debajo", ancho: 26, tono: "bg-gold/45" },
-      { texto: "Rango de referencia de tu laboratorio", ancho: 48, tono: "bg-warm/45" },
-      { texto: "Por encima", ancho: 26, tono: "bg-gold/45" },
+      { texto: en ? "Below" : "Por debajo", ancho: 26, tono: "bg-gold/45" },
+      { texto: en ? "Your laboratory's reference range" : "Rango de referencia de tu laboratorio", ancho: 48, tono: "bg-warm/45" },
+      { texto: en ? "Above" : "Por encima", ancho: 26, tono: "bg-gold/45" },
     ];
     return (
       <figure aria-hidden className="mt-8 max-w-xl">
@@ -63,7 +65,7 @@ export default function GraficoRango({ regla: r }: { regla?: Regla }) {
           {r.tramos.map((t, i) =>
             visibles[i] && t.desde !== null ? (
               <span key={t.etiqueta} className="absolute -translate-x-1/2" style={{ left: `${cortes[i]}%` }}>
-                {fmt(t.desde, r.decimales)}
+                {fmt(t.desde, r.decimales, r.lang)}
               </span>
             ) : null,
           )}

@@ -1,0 +1,72 @@
+{
+  "_como_editar": "Textos de /en/aprende (la versión inglesa de content/aprende.json). Las guías salen solas de content/en/guias. En «temas_app», «href» es la guía de la web que amplía ese tema, con la dirección en español (vacío = sin enlace); el código le pone el /en.",
+  "eyebrow": "Learn",
+  "titulo": "Understand your health, with sources",
+  "texto": "Clear guides on longevity, preventive health, how to read your blood test, your cycle, your diet and your training, and a page for each biomarker. Every source is cited, so you know where each figure comes from.",
+  "guias_titulo": "Guides",
+  "biomarcadores_titulo": "Biomarker pages",
+  "biomarcadores_texto": "What each marker measures, how to read it according to official guidelines, what changes it and how to prepare.",
+  "biomarcadores_cta": "See all biomarker pages",
+  "comparativas_titulo": "Kuova and the apps you already use",
+  "comparativas_texto": "How Kuova differs from the app on your watch or ring, and how they work together.",
+  "app_titulo": "In the app",
+  "app_texto": "Inside Kuova there are short lessons on each area of your health, linked to your data: when something relates to your blood tests, your cycle or your habits, we show it to you right there.",
+  "app_enlace": "Read the guide",
+  "temas_app": [
+    {
+      "titulo": "Cycle, fertility and pelvic floor",
+      "texto": "The phases of your cycle, your fertile days, when to ask for help if you are trying to conceive, and pelvic floor exercises.",
+      "href": "/ciclo-menstrual"
+    },
+    {
+      "titulo": "Perimenopause",
+      "texto": "What changes in your cycle from your forties and how to follow it with data.",
+      "href": "/ciclo-menstrual"
+    },
+    {
+      "titulo": "Training and strength",
+      "texto": "Strength and cardio, how to progress and why muscle matters so much.",
+      "href": "/ejercicio"
+    },
+    {
+      "titulo": "Nutrition and hydration",
+      "texto": "How to build your plate around your markers and how much water you need.",
+      "href": "/alimentacion"
+    },
+    {
+      "titulo": "Heart",
+      "texto": "Blood pressure and cholesterol: how to take your blood pressure at home and which numbers to know.",
+      "href": "/salud-preventiva"
+    },
+    {
+      "titulo": "Your biomarkers",
+      "texto": "What your blood tells you and why the trend matters more than a single value.",
+      "href": "/interpretar-analisis-de-sangre"
+    },
+    {
+      "titulo": "Sleep",
+      "texto": "Schedules, wind-down routines and how to recover better.",
+      "href": ""
+    },
+    {
+      "titulo": "Stress and energy",
+      "texto": "How to notice it early and what to do to slow down.",
+      "href": ""
+    },
+    {
+      "titulo": "Meditation and yoga",
+      "texto": "Breathing, mobility and short practices to get started.",
+      "href": ""
+    },
+    {
+      "titulo": "Family genetics",
+      "texto": "Which parts of your family history count and when to talk about them with your doctor.",
+      "href": ""
+    },
+    {
+      "titulo": "Looking at the evidence",
+      "texto": "Sauna, cold-water immersion, creatine, coffee or turmeric: what is known and what is not.",
+      "href": ""
+    }
+  ]
+}

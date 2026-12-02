@@ -5,7 +5,7 @@ import profesionales from "@/content/profesionales.json";
 import { profesionalesDe, UI_PRO } from "./profesionales";
 import { paginas2027, UI_2027 } from "./paginas2027";
 import quienes from "@/content/quienes-somos.json";
-import { getArticle } from "./knowledge";
+import { familiaEn, getArticle } from "./knowledge";
 import { ESTRATEGIA_2027 } from "./launch";
 import { SITE_URL } from "./seo";
 
@@ -34,6 +34,15 @@ export function datosOg(ruta: string[]): DatosOg | null {
       if (a === "historial-de-salud") return { titulo: p.historial.titulo, categoria: UI_2027.en.historial };
       if (a === "imagenes-medicas") return { titulo: p.imagenes.titulo, categoria: UI_2027.en.imagenes };
       if (a === "quienes-somos") return { titulo: p.quienes.titulo, categoria: "Kuova Health" };
+      // Guías en inglés (02/12)
+      const g = a ? getArticle(a, "guias", "en") : undefined;
+      if (g) return { titulo: g.titulo, categoria: "Guide" };
+    }
+    if ((a === "biomarcadores" || a === "comparativas") && b && !resto.length) {
+      const x = getArticle(b, a, "en");
+      if (!x) return null;
+      const titulo = ((a === "biomarcadores" && x.meta.titulo_seo) || x.titulo).replace(/ · Kuova Health$/, "");
+      return { titulo, categoria: a === "biomarcadores" ? `Biomarkers${x.categoria ? ` · ${familiaEn(x.categoria, "en")}` : ""}` : "Comparison" };
     }
     if (a !== "profesionales" || resto.length) return null;
     const en = profesionalesDe("en");

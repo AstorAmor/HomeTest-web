@@ -18,10 +18,11 @@ const numero = (s: string) => Number(s.replace(",", "."));
 
 function tramoDe(celda: string): Tramo | null {
   const t = plain(celda);
-  let m = t.match(/^(?:de\s+|del\s+)?(\d+(?:,\d+)?)\s*(?:%\s*)?(?:a|al|–|-)\s*(\d+(?:,\d+)?)/i);
+  // En español con coma decimal («12,1 a 15,1»); en inglés con punto («12.1 to 15.1», «More than», «Less than»)
+  let m = t.match(/^(?:de\s+|del\s+|from\s+)?(\d+(?:[.,]\d+)?)\s*(?:%\s*)?(?:a|al|to|–|-)\s*(\d+(?:[.,]\d+)?)/i);
   if (m) return { desde: numero(m[1]), hasta: numero(m[2]) };
-  if ((m = t.match(/^(?:más de|>)\s*(\d+(?:,\d+)?)/i))) return { desde: numero(m[1]), hasta: null };
-  if ((m = t.match(/^(?:menos de|<)\s*(\d+(?:,\d+)?)/i))) return { desde: null, hasta: numero(m[1]) };
+  if ((m = t.match(/^(?:más de|more than|over|above|>)\s*(\d+(?:[.,]\d+)?)/i))) return { desde: numero(m[1]), hasta: null };
+  if ((m = t.match(/^(?:menos de|less than|under|below|<)\s*(\d+(?:[.,]\d+)?)/i))) return { desde: null, hasta: numero(m[1]) };
   return null;
 }
 
@@ -40,7 +41,7 @@ function escalaDe(tramos: (Tramo | null)[]) {
 }
 
 export default function Rangos({ head, rows }: { head: string[]; rows: string[][] }) {
-  const conNota = /^nota/i.test(plain(head[head.length - 1] ?? ""));
+  const conNota = /^(nota|note)/i.test(plain(head[head.length - 1] ?? ""));
   const grupos = head.slice(1, conNota ? -1 : undefined);
   const etiqueta = (j: number) => plain(grupos[j] ?? "");
 

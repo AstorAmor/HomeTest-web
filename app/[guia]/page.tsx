@@ -4,15 +4,17 @@ import ArticleLayout from "@/components/knowledge/ArticleLayout";
 import Relacionados from "@/components/knowledge/Relacionados";
 import FormularioNewsletter from "@/components/newsletter/FormularioNewsletter";
 import { revisadoPor } from "@/lib/autoria";
-import { faqsOf, getArticle, getArticles, hrefOf, plain } from "@/lib/knowledge";
-import { getLang } from "@/lib/i18n";
-import { ESTRATEGIA_2027, NEWSLETTER, PRELAUNCH } from "@/lib/launch";
+import { alternatesDe, faqsOf, familiaEn, getArticle, getArticles, hrefLang, hrefOf, plain, tieneIngles } from "@/lib/knowledge";
+import { idiomaTextos } from "@/lib/i18n";
+import { ESTRATEGIA_2027, NEWSLETTER } from "@/lib/launch";
 import { imagenOg } from "@/lib/og";
 import { SITE_URL, tituloSeo } from "@/lib/seo";
 
 // Guía larga en la raíz de la web (/longevidad, /salud-preventiva...), con el texto en
 // content/guias/<slug>.md. Solo existen las guías que hay en esa carpeta: cualquier otra dirección
 // da 404. Las páginas fijas (/privacy, /biomarcadores, /aprende...) tienen prioridad sobre esta.
+// En inglés (/en/longevidad, desde el 02/12): content/en/guias/<slug>.md; sin ese archivo (o con
+// ESTRATEGIA_2027_EN apagado), /en/... lleva a la guía en español.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -20,16 +22,18 @@ export function generateStaticParams() {
 }
 
 export function generateMetadata({ params }: { params: { guia: string } }): Metadata {
-  const a = getArticle(params.guia, "guias");
+  const lang = idiomaTextos();
+  const a = getArticle(params.guia, "guias", lang);
   if (!a) return {};
-  const url = hrefOf("guias", a.slug);
+  const url = hrefLang("guias", a.slug, lang);
   // Con ESTRATEGIA_2027, su imagen propia (encargo web, W10: lib/og.ts)
   // Las fotos de portada (campo «imagen») son de la estrategia 2027: sin el interruptor, la imagen de siempre
-  const image = imagenOg(url)?.url ?? `${SITE_URL}${(ESTRATEGIA_2027 && a.meta.imagen) || "/images/kuova-og-es.jpg"}`;
+  const general = lang === "en" ? "/images/kuova-og.jpg" : "/images/kuova-og-es.jpg";
+  const image = imagenOg(url)?.url ?? `${SITE_URL}${(ESTRATEGIA_2027 && a.meta.imagen) || general}`;
   return {
     title: tituloSeo(a.meta.titulo_seo ?? `${a.titulo} · Kuova Health`),
     description: a.descripcion,
-    alternates: { canonical: url },
+    alternates: alternatesDe(hrefOf("guias", a.slug), lang, tieneIngles("guias", a.slug)),
     robots: a.estado === "borrador" ? { index: false, follow: false } : undefined,
     openGraph: {
       type: "article",
@@ -37,7 +41,7 @@ export function generateMetadata({ params }: { params: { guia: string } }): Meta
       title: a.titulo,
       description: a.descripcion,
       url,
-      locale: "es_ES",
+      locale: lang === "en" ? "en_GB" : "es_ES",
       publishedTime: a.fecha,
       modifiedTime: a.revisado ?? a.fecha,
       images: [{ url: image, width: 1200, height: 630, alt: a.titulo }],
@@ -46,19 +50,28 @@ export function generateMetadata({ params }: { params: { guia: string } }): Meta
   };
 }
 
-export default function GuiaPage({ params }: { params: { guia: string } }) {
-  const a = getArticle(params.guia, "guias");
-  if (!a) notFound();
-  // Las guías solo están en español: /en/longevidad lleva a /longevidad. En pre-lanzamiento no hace falta
-  // (middleware.ts ya quita el /en) y getLang() siempre dice "en": la guía se redirigiría a sí misma
-  if (!PRELAUNCH && getLang() === "en") permanentRedirect(hrefOf("guias", a.slug));
+const T = {
+  es: { seccion: "Guías", aprende: "Aprende", otras: "Otras guías", fichas: "Fichas de biomarcadores citadas" },
+  en: { seccion: "Guides", aprende: "Learn", otras: "Other guides", fichas: "Biomarker pages cited" },
+};
 
-  const url = `${SITE_URL}${hrefOf("guias", a.slug)}`;
+export default function GuiaPage({ params }: { params: { guia: string } }) {
+  const lang = idiomaTextos();
+  const a = getArticle(params.guia, "guias", lang);
+  if (!a) {
+    // Sin versión inglesa: a la española
+    if (lang === "en" && getArticle(params.guia, "guias")) permanentRedirect(hrefOf("guias", params.guia));
+    notFound();
+  }
+  const tx = T[lang];
+  const pre = lang === "en" ? "/en" : "";
+
+  const url = `${SITE_URL}${hrefLang("guias", a.slug, lang)}`;
   const faqs = faqsOf(a);
-  const otras = getArticles("guias").filter((o) => o.slug !== a.slug && o.estado === "publicado");
+  const otras = getArticles("guias", lang).filter((o) => o.slug !== a.slug && o.estado === "publicado");
   // Fichas de biomarcadores que cita la guía (para los datos estructurados)
   const texto = JSON.stringify(a.blocks);
-  const fichas = getArticles("biomarcadores").filter((f) => f.estado === "publicado" && texto.includes(`](/biomarcadores/${f.slug})`));
+  const fichas = getArticles("biomarcadores", lang).filter((f) => f.estado === "publicado" && texto.includes(`](${pre}/biomarcadores/${f.slug})`));
   // El tema de la guía es lo que va antes de los dos puntos del título ("Longevidad: ...")
   const tema = a.titulo.split(":")[0].trim();
 
@@ -67,7 +80,7 @@ export default function GuiaPage({ params }: { params: { guia: string } }) {
       article={a}
       formulario="guia"
       portada
-      section={{ label: "Guías", href: "/aprende" }}
+      section={{ label: tx.seccion, href: `${pre}/aprende` }}
       jsonLd={[
         {
           "@context": "https://schema.org",
@@ -75,7 +88,7 @@ export default function GuiaPage({ params }: { params: { guia: string } }) {
           name: a.titulo,
           headline: a.titulo,
           description: a.descripcion,
-          inLanguage: "es",
+          inLanguage: lang,
           url,
           ...(ESTRATEGIA_2027 && a.meta.imagen ? { image: `${SITE_URL}${a.meta.imagen}` } : {}),
           datePublished: a.fecha,
@@ -89,7 +102,7 @@ export default function GuiaPage({ params }: { params: { guia: string } }) {
             ...(a.meta.sameas ? { sameAs: a.meta.sameas } : {}),
           },
           ...(fichas.length
-            ? { mentions: fichas.map((f) => ({ "@type": "MedicalTest", name: f.titulo, url: `${SITE_URL}${hrefOf("biomarcadores", f.slug)}` })) }
+            ? { mentions: fichas.map((f) => ({ "@type": "MedicalTest", name: f.titulo, url: `${SITE_URL}${hrefLang("biomarcadores", f.slug, lang)}` })) }
             : {}),
           isPartOf: { "@id": `${SITE_URL}/#website` },
           author: { "@id": `${SITE_URL}/#organization` },
@@ -110,21 +123,22 @@ export default function GuiaPage({ params }: { params: { guia: string } }) {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Kuova Health", item: SITE_URL },
-            { "@type": "ListItem", position: 2, name: "Aprende", item: `${SITE_URL}/aprende` },
+            { "@type": "ListItem", position: 1, name: "Kuova Health", item: `${SITE_URL}${pre}` },
+            { "@type": "ListItem", position: 2, name: tx.aprende, item: `${SITE_URL}${pre}/aprende` },
             { "@type": "ListItem", position: 3, name: a.titulo, item: url },
           ],
         },
       ]}
     >
       {/* Alta en Kuova Letter: aquí llegan los enlaces de la newsletter («Leer en la web») */}
-      {NEWSLETTER && <FormularioNewsletter />}
+      {NEWSLETTER && <FormularioNewsletter lang={lang} />}
       <Relacionados
-        titulo="Otras guías"
-        items={otras.map((o) => ({ href: hrefOf("guias", o.slug), label: o.titulo }))}
+        lang={lang}
+        titulo={tx.otras}
+        items={otras.map((o) => ({ href: hrefLang("guias", o.slug, lang), label: o.titulo }))}
         secundario={{
-          titulo: "Fichas de biomarcadores citadas",
-          items: fichas.map((f) => ({ href: hrefOf("biomarcadores", f.slug), label: f.titulo, texto: f.categoria })),
+          titulo: tx.fichas,
+          items: fichas.map((f) => ({ href: hrefLang("biomarcadores", f.slug, lang), label: f.titulo, texto: familiaEn(f.categoria, lang) })),
         }}
         // Con ESTRATEGIA_2027 la lista de espera ya va dentro del texto (FormularioArticulo): al final queda
         // un solo formulario, el de la newsletter (encargo web, W8)

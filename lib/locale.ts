@@ -8,8 +8,18 @@ export const LANGS: Lang[] = ["es", "en"];
 // existe en español: desde una página en inglés se enlaza su dirección en español, sin pasar por la
 // redirección de /en/... (Google cuenta cada enlace que redirige como "Página con redirección").
 // Desde el 30/11 también /profesionales y sus especialidades (solo con ESTRATEGIA_2027; apagado, no existen)
-const CON_INGLES = ["/", "/privacy", "/terms", ...(ESTRATEGIA_2027_EN ? ["/profesionales", "/historial-de-salud", "/imagenes-medicas", "/quienes-somos", "/conoce-tus-raices"] : [])];
-const conIngles = (p: string) => CON_INGLES.includes(p) || (ESTRATEGIA_2027_EN && p.startsWith("/profesionales/"));
+// Desde el 02/12 («traduce también») también /aprende, las guías, las fichas y las comparativas (content/en/...).
+// Las guías van en la lista porque este archivo lo usa también el cliente, que no puede leer content/en/guias.
+const GUIAS_EN = ["abrir-cd-resonancia", "alimentacion", "analisis-de-sangre", "ciclo-menstrual", "edad-biologica", "ejercicio", "heces-y-orina", "interpretar-analisis-de-sangre", "lipoproteinas", "longevidad", "salud-preventiva"];
+const CON_INGLES = [
+  "/",
+  "/privacy",
+  "/terms",
+  ...(ESTRATEGIA_2027_EN
+    ? ["/profesionales", "/historial-de-salud", "/imagenes-medicas", "/quienes-somos", "/conoce-tus-raices", "/aprende", "/biomarcadores", "/comparativas", ...GUIAS_EN.map((g) => `/${g}`)]
+    : []),
+];
+const conIngles = (p: string) => CON_INGLES.includes(p) || (ESTRATEGIA_2027_EN && /^\/(profesionales|biomarcadores|comparativas)\/[^/]+$/.test(p));
 
 // Ruta en el idioma indicado: el español va sin prefijo y el inglés con "/en".
 // Las anclas y los enlaces externos se dejan tal cual.

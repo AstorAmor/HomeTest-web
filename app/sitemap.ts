@@ -48,9 +48,21 @@ function section(coleccion: Coleccion, priority: number): MetadataRoute.Sitemap 
   if (!published.length) return [];
   // /aprende lista las guías, las fichas y las comparativas; los demás índices, solo lo suyo
   const indice = coleccion === "guias" ? masReciente("guias", "biomarcadores", "comparativas") : masReciente(coleccion);
+  // En inglés (02/12): guías, fichas y comparativas con su archivo en content/en, y sus índices; cada una
+  // con su versión en el otro idioma
+  const conIngles = ESTRATEGIA_2027_EN && !PRELAUNCH && coleccion !== "conocimiento";
+  const enIngles = new Set(conIngles ? getArticles(coleccion, "en").filter((a) => a.estado === "publicado").map((a) => a.slug) : []);
+  const par = (path: string, lastModified: Date | undefined, ingles: boolean): MetadataRoute.Sitemap => {
+    if (!ingles) return [{ url: `${SITE_URL}${path}`, lastModified, priority }];
+    const languages = { es: `${SITE_URL}${path}`, en: `${SITE_URL}/en${path}` };
+    return [
+      { url: languages.es, lastModified, priority, alternates: { languages } },
+      { url: languages.en, lastModified, priority, alternates: { languages } },
+    ];
+  };
   return [
-    { url: `${SITE_URL}/${coleccion === "guias" ? "aprende" : coleccion}`, lastModified: indice, priority },
-    ...published.map((a) => ({ url: `${SITE_URL}${hrefOf(coleccion, a.slug)}`, lastModified: dia(fechaDe(a)), priority })),
+    ...par(`/${coleccion === "guias" ? "aprende" : coleccion}`, indice, conIngles),
+    ...published.flatMap((a) => par(hrefOf(coleccion, a.slug), dia(fechaDe(a)), enIngles.has(a.slug))),
   ];
 }
 const ESTRATEGIA_PAGINAS = [

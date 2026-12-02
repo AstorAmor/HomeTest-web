@@ -25,13 +25,14 @@ export function tituloSeo(titulo: string): string {
 // y compañía guardan la vista previa por dirección y seguirían enseñando la antigua.
 // Una por idioma (Astor, 02/12: al compartir en español salía «Know more. Live better.»)
 const OG_IMAGES: Record<"es" | "en", string> = { es: `${SITE_URL}/images/kuova-og-es.jpg`, en: `${SITE_URL}/images/kuova-og.jpg` };
-const OG_IMAGE = OG_IMAGES.es;
 const OG_ALT = { es: "Kuova Health · Conócete mejor. Vive mejor.", en: "Kuova Health · Know more. Live better." } as const;
 
 // Tarjeta para compartir de una página en español sin versión inglesa (índices de /aprende,
 // /biomarcadores, /comparativas, páginas nuevas): su propio título, descripción y dirección, no los
 // de la portada (que es lo que heredan del layout si no la definen).
-export function tarjetaSocial(title: string, description: string, url: string, image = OG_IMAGE): Pick<Metadata, "openGraph" | "twitter"> {
+export function tarjetaSocial(title: string, description: string, url: string, image?: string, lang: Lang = "es"): Pick<Metadata, "openGraph" | "twitter"> {
+  const general = !image;
+  image ??= OG_IMAGES[lang];
   return {
     openGraph: {
       type: "website",
@@ -39,8 +40,8 @@ export function tarjetaSocial(title: string, description: string, url: string, i
       title,
       description,
       url,
-      locale: "es_ES",
-      images: [{ url: image, width: 1200, height: 630, alt: image === OG_IMAGE ? OG_ALT.es : title }],
+      locale: lang === "en" ? "en_GB" : "es_ES",
+      images: [{ url: image, width: 1200, height: 630, alt: general ? OG_ALT[lang] : title }],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };

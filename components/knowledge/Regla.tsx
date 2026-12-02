@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import Inline from "./Inline";
 import Tabla from "./Tabla";
+import { localePath } from "@/lib/locale";
 import { medir } from "@/lib/medicion";
 import { aOtra, aPrincipal, fmt, leerCifra, posicion, rangoTexto, tablaDe, tramoDe, type Regla as DatosRegla } from "@/lib/regla";
 
@@ -18,8 +19,39 @@ import { aOtra, aPrincipal, fmt, leerCifra, posicion, rangoTexto, tablaDe, tramo
 // reconoce también sin color, por su etiqueta, sus cifras y el texto)
 const TONOS = ["bg-warm/45", "bg-gold/55", "bg-accent-light/40", "bg-accent-light/70"];
 
+// Textos fijos, en el idioma de la ficha (regla.lang)
+const T = {
+  es: {
+    escribe: "Escribe tu cifra",
+    ejemplo: (e: string) => `Por ejemplo, ${e}`,
+    unidad: "Unidad de tu informe",
+    vacio: "Escribe el resultado tal como sale en tu informe y verás en qué tramo cae.",
+    raro: (c: string, u: string) => `${c} no parece una cifra en ${u}. Comprueba la unidad en tu informe.`,
+    tramo: (c: string, eq: string, et: string, rango: string) => `${c}${eq}: tramo «${et}», ${rango}.`,
+    cambiar: "Cambiar a",
+    mira: "Mira también: ",
+    kuova: "En Kuova tus resultados se guardan en tu historial y ves cómo se mueven de un análisis a otro. Si quieres saber cuándo puedes guardar el tuyo,",
+    lista: "apúntate a la lista de espera",
+    aviso: "Es orientativo, no un diagnóstico: manda el rango de tu informe, y quien valora tu resultado es tu médico. Tu cifra no sale de este navegador: no se guarda ni se envía.",
+  },
+  en: {
+    escribe: "Enter your result",
+    ejemplo: (e: string) => `For example, ${e}`,
+    unidad: "Unit on your report",
+    vacio: "Enter the result exactly as it appears on your report to see which band it falls in.",
+    raro: (c: string, u: string) => `${c} does not look like a result in ${u}. Check the unit on your report.`,
+    tramo: (c: string, eq: string, et: string, rango: string) => `${c}${eq}: “${et}” band, ${rango}.`,
+    cambiar: "Switch to",
+    mira: "Also look at: ",
+    kuova: "In Kuova your results are kept in your health record, so you can see how they move from one test to the next. To find out when you can keep yours,",
+    lista: "join the waiting list",
+    aviso: "This is a guide, not a diagnosis: the range on your report is what counts, and your doctor is the one who assesses your result. Your number never leaves this browser: it is not saved or sent.",
+  },
+};
+
 export default function Regla({ regla: r, ficha }: { regla: DatosRegla; ficha: string }) {
   const id = useId();
+  const tx = T[r.lang];
   const [texto, setTexto] = useState("");
   const [otra, setOtra] = useState(false);
   const medida = useRef(false);
@@ -33,12 +65,12 @@ export default function Regla({ regla: r, ficha }: { regla: DatosRegla; ficha: s
   const sugerir = cifra !== null && !valida && r.otra !== null && cabe(aPrincipal(r, cifra, !otra));
   const t = valida ? tramoDe(r, cifra!, otra) : null;
   const pos = valida ? posicion(r, enPrincipal!) : 0;
-  const escrita = texto.match(/\d+(?:[.,]\d+)?/)?.[0].replace(".", ",") ?? "";
+  const escrita = (r.lang === "en" ? texto.match(/\d+(?:[.,]\d+)?/)?.[0].replace(",", ".") : texto.match(/\d+(?:[.,]\d+)?/)?.[0].replace(".", ",")) ?? "";
   const equivalente =
     valida && r.otra
       ? otra
-        ? `${fmt(enPrincipal!, r.decimales)} ${r.unidad}`
-        : `${fmt(aOtra(r, cifra!), r.otra.decimales)} ${r.otra.unidad}`
+        ? `${fmt(enPrincipal!, r.decimales, r.lang)} ${r.unidad}`
+        : `${fmt(aOtra(r, cifra!), r.otra.decimales, r.lang)} ${r.otra.unidad}`
       : "";
 
   // Dónde empieza cada tramo en la barra (0-100 %) y cuánto ocupa
@@ -65,7 +97,7 @@ export default function Regla({ regla: r, ficha }: { regla: DatosRegla; ficha: s
         <div className="mt-5 flex flex-wrap items-end gap-x-4 gap-y-3">
           <div>
             <label htmlFor={`${id}-cifra`} className="block text-sm font-semibold text-text">
-              Escribe tu cifra
+              {tx.escribe}
             </label>
             <input
               id={`${id}-cifra`}
@@ -75,14 +107,14 @@ export default function Regla({ regla: r, ficha }: { regla: DatosRegla; ficha: s
               spellCheck={false}
               value={texto}
               onChange={(e) => cambiar(e.target.value)}
-              placeholder={r.ejemplo ? `Por ejemplo, ${r.ejemplo}` : undefined}
+              placeholder={r.ejemplo ? tx.ejemplo(r.lang === "en" ? r.ejemplo.replace(",", ".") : r.ejemplo) : undefined}
               aria-describedby={`${id}-resultado`}
               className="mt-2 w-44 rounded-xl border border-border bg-bg px-4 py-2.5 text-lg tabular-nums text-text placeholder:text-base placeholder:text-text-muted/70 focus:border-accent-light focus:outline-none focus:ring-2 focus:ring-gold/40"
             />
           </div>
           {r.otra ? (
             <fieldset className="pb-1">
-              <legend className="sr-only">Unidad de tu informe</legend>
+              <legend className="sr-only">{tx.unidad}</legend>
               <div className="inline-flex rounded-full border border-border bg-bg-soft p-1 text-sm">
                 {[r.unidad, r.otra.unidad].map((u, i) => {
                   const on = (i === 1) === otra;
@@ -136,7 +168,7 @@ export default function Regla({ regla: r, ficha }: { regla: DatosRegla; ficha: s
               const d = otra ? tr.desdeOtra : tr.desde;
               return i > 0 && d !== null ? (
                 <span key={i} className="absolute -translate-x-1/2" style={{ left: `${cortes[i]}%` }}>
-                  {fmt(d, otra && r.otra ? r.otra.decimales : r.decimales)}
+                  {fmt(d, otra && r.otra ? r.otra.decimales : r.decimales, r.lang)}
                 </span>
               ) : null;
             })}
@@ -153,10 +185,10 @@ export default function Regla({ regla: r, ficha }: { regla: DatosRegla; ficha: s
         <div id={`${id}-resultado`} className="mt-6 rounded-xl bg-bg-soft/70 px-4 py-4 text-[0.95rem] leading-relaxed sm:px-5">
           <p aria-live="polite" className={valida ? "font-semibold text-text" : "text-text-muted"}>
             {cifra === null
-              ? "Escribe el resultado tal como sale en tu informe y verás en qué tramo cae."
+              ? tx.vacio
               : !valida
-                ? `${escrita} no parece una cifra en ${unidad}. Comprueba la unidad en tu informe.`
-                : `${escrita} ${unidad}${equivalente ? ` (${equivalente})` : ""}: tramo «${r.tramos[t!].etiqueta}», ${rangoTexto(r, t!, otra).toLowerCase()} ${unidad}.`}
+                ? tx.raro(escrita, unidad)
+                : tx.tramo(`${escrita} ${unidad}`, equivalente ? ` (${equivalente})` : "", r.tramos[t!].etiqueta, `${rangoTexto(r, t!, otra).toLowerCase()} ${unidad}`)}
           </p>
           {sugerir && r.otra && (
             <button
@@ -165,7 +197,7 @@ export default function Regla({ regla: r, ficha }: { regla: DatosRegla; ficha: s
               onClick={() => setOtra(!otra)}
               className="mt-3 rounded-full border border-border bg-surface px-4 py-1.5 text-sm font-medium text-accent-light transition-colors hover:text-accent"
             >
-              Cambiar a {otra ? r.unidad : r.otra.unidad}
+              {tx.cambiar} {otra ? r.unidad : r.otra.unidad}
             </button>
           )}
           {valida && (
@@ -175,14 +207,14 @@ export default function Regla({ regla: r, ficha }: { regla: DatosRegla; ficha: s
               </p>
               {r.mirar && (
                 <p className="mt-3 text-text/90">
-                  <strong className="font-semibold text-text">Mira también: </strong>
+                  <strong className="font-semibold text-text">{tx.mira}</strong>
                   <Inline text={r.mirar} />
                 </p>
               )}
               <p className="mt-3 text-sm text-text/90">
-                En Kuova tus resultados se guardan en tu historial y ves cómo se mueven de un análisis a otro. Si quieres saber cuándo puedes guardar el tuyo,{" "}
-                <a href="/#lista-de-espera" className="font-medium text-accent-light underline decoration-1 underline-offset-2 hover:text-accent">
-                  apúntate a la lista de espera
+                {tx.kuova}{" "}
+                <a href={localePath(r.lang, "/#lista-de-espera")} className="font-medium text-accent-light underline decoration-1 underline-offset-2 hover:text-accent">
+                  {tx.lista}
                 </a>
                 .
               </p>
@@ -190,8 +222,7 @@ export default function Regla({ regla: r, ficha }: { regla: DatosRegla; ficha: s
           )}
         </div>
         <p className="mt-4 text-sm leading-relaxed text-text-muted">
-          Es orientativo, no un diagnóstico: manda el rango de tu informe, y quien valora tu resultado es tu médico. Tu cifra no sale
-          de este navegador: no se guarda ni se envía.
+          {tx.aviso}
         </p>
       </div>
 

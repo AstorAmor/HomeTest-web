@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ESTRATEGIA_2027, KNOWLEDGE } from "./launch";
+import { ESTRATEGIA_2027, ESTRATEGIA_2027_EN, KNOWLEDGE } from "./launch";
+import type { Lang } from "./locale";
 import { parseRegla, reglaEnMarkdown, type Regla } from "./regla";
 
 // Textos largos de la web, un archivo .md por página (el nombre del archivo es la dirección):
@@ -28,6 +29,13 @@ import { parseRegla, reglaEnMarkdown, type Regla } from "./regla";
 
 export type Coleccion = "conocimiento" | "comparativas" | "biomarcadores" | "guias";
 
+// En inglés (Astor, 02/12: «traduce también»): content/en/<coleccion>/<archivo>.md, con el mismo nombre de
+// archivo que en español, se sirve en /en/... (guías, fichas y comparativas; los números de Kuova Letter y
+// /conocimiento siguen solo en español). Solo con ESTRATEGIA_2027_EN (lib/launch.ts). Una página sin su
+// archivo en inglés lleva a la española.
+const dirDe = (coleccion: Coleccion, lang: Lang) =>
+  lang === "en" ? path.join(process.cwd(), "content", "en", coleccion) : DIRS[coleccion];
+
 const DIRS: Record<Coleccion, string> = {
   conocimiento: path.join(process.cwd(), "content", "conocimiento"),
   comparativas: path.join(process.cwd(), "content", "comparativas"),
@@ -37,6 +45,8 @@ const DIRS: Record<Coleccion, string> = {
 
 // Dirección de una página: las guías van en la raíz (/longevidad); el resto, dentro de su sección
 export const hrefOf = (coleccion: Coleccion, slug: string) => (coleccion === "guias" ? `/${slug}` : `/${coleccion}/${slug}`);
+// La dirección en el idioma del texto (en inglés, con /en)
+export const hrefLang = (coleccion: Coleccion, slug: string, lang: Lang) => `${lang === "en" ? "/en" : ""}${hrefOf(coleccion, slug)}`;
 
 export interface ArticleMeta {
   slug: string;
@@ -52,6 +62,8 @@ export interface ArticleMeta {
   orden?: number;
   // "borrador": se ve con un aviso y no se indexa en Google; "publicado": normal
   estado: "borrador" | "publicado";
+  // Idioma del texto (el de la carpeta de la que sale)
+  lang: Lang;
   // Todo lo de la cabecera, por si una página necesita un campo propio (p. ej. "nombre_corto")
   meta: Record<string, string>;
 }
@@ -87,6 +99,22 @@ export const FAMILIAS = [
   "Inflamación",
 ];
 
+// Las familias en inglés: las fichas inglesas guardan la «categoria» en español (la que ordena) y se
+// enseña traducida
+const FAMILIAS_EN: Record<string, string> = {
+  Hemograma: "Full blood count",
+  "Hierro y vitaminas": "Iron and vitamins",
+  "Corazón y lípidos": "Heart and lipids",
+  "Metabolismo y azúcar": "Metabolism and glucose",
+  Hígado: "Liver",
+  Riñón: "Kidneys",
+  Tiroides: "Thyroid",
+  Inflamación: "Inflammation",
+  Otros: "Other",
+};
+export const familiaEn = (familia: string | undefined, lang: Lang) =>
+  familia && lang === "en" ? FAMILIAS_EN[familia] ?? familia : familia;
+
 export const slugify = (s: string) =>
   s
     .toLowerCase()
@@ -102,7 +130,7 @@ const cells = (line: string) =>
     .split("|")
     .map((c) => c.trim());
 
-function parse(slug: string, raw: string): Article {
+function parse(slug: string, raw: string, lang: Lang = "es"): Article {
   const text = raw.replace(/\r\n/g, "\n");
   const fm = text.match(/^---\n([\s\S]*?)\n---\n/);
   const meta: Record<string, string> = {};
@@ -168,21 +196,23 @@ function parse(slug: string, raw: string): Article {
     lectura: meta.lectura,
     orden: meta.orden ? Number(meta.orden) : undefined,
     estado: meta.estado === "publicado" ? "publicado" : "borrador",
+    lang,
     meta,
     blocks,
     refs,
-    regla: bloques.regla ? parseRegla(bloques.regla, meta.titulo ?? slug) : undefined,
+    regla: bloques.regla ? parseRegla(bloques.regla, meta.titulo ?? slug, lang) : undefined,
   };
 }
 
-export function getArticles(coleccion: Coleccion = "conocimiento"): Article[] {
-  const dir = DIRS[coleccion];
+export function getArticles(coleccion: Coleccion = "conocimiento", lang: Lang = "es"): Article[] {
+  if (lang === "en" && (coleccion === "conocimiento" || !ESTRATEGIA_2027_EN)) return [];
+  const dir = dirDe(coleccion, lang);
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".md") && !f.startsWith("_") && f !== "README.md")
     .map((f) => {
-      const a = parse(f.replace(/\.md$/, ""), fs.readFileSync(path.join(dir, f), "utf8"));
+      const a = parse(f.replace(/\.md$/, ""), fs.readFileSync(path.join(dir, f), "utf8"), lang);
       const graficos = path.join(dir, "kuova-letter", `${a.slug}.json`);
       if (esNumero(a) && fs.existsSync(graficos)) a.graficos = JSON.parse(fs.readFileSync(graficos, "utf8"));
       return a;
@@ -203,8 +233,8 @@ export const esNumero = (a: ArticleMeta) => Boolean(a.meta.numero);
 export const paginaVisible = (a: ArticleMeta) =>
   esNumero(a) ? a.estado === "publicado" || process.env.NODE_ENV !== "production" : KNOWLEDGE;
 
-export function getArticle(slug: string, coleccion: Coleccion = "conocimiento"): Article | undefined {
-  return getArticles(coleccion).find((a) => a.slug === slug);
+export function getArticle(slug: string, coleccion: Coleccion = "conocimiento", lang: Lang = "es"): Article | undefined {
+  return getArticles(coleccion, lang).find((a) => a.slug === slug);
 }
 
 // Texto sin Markdown, para datos estructurados y llms.txt
@@ -243,8 +273,15 @@ export function faqsOf(article: Article): { pregunta: string; respuesta: string 
 export const leadOf = (article: Article) => plain((article.blocks.find((b) => b.type === "p") as { text: string } | undefined)?.text ?? article.descripcion);
 
 // Guías publicadas que enlazan a una dirección (p. ej. /biomarcadores/ferritina), para enlazar de vuelta
-export const guiasQueEnlazan = (href: string) =>
-  getArticles("guias").filter((g) => g.estado === "publicado" && JSON.stringify(g.blocks).includes(`](${href})`));
+// canonical y hreflang de una página de textos: las dos direcciones si hay versión inglesa
+export function alternatesDe(path: string, lang: Lang, hayIngles: boolean) {
+  const url = lang === "en" ? `/en${path}` : path;
+  return hayIngles ? { canonical: url, languages: { es: path, en: `/en${path}`, "x-default": path } } : { canonical: url };
+}
+export const tieneIngles = (coleccion: Coleccion, slug: string) => Boolean(getArticle(slug, coleccion, "en"));
+
+export const guiasQueEnlazan = (href: string, lang: Lang = "es") =>
+  getArticles("guias", lang).filter((g) => g.estado === "publicado" && JSON.stringify(g.blocks).includes(`](${href})`));
 
 // El Markdown de una página tal cual (sin la cabecera) y con los enlaces internos como direcciones
 // completas: para /llms-full.txt, donde los asistentes de IA leen el texto entero de cada página.

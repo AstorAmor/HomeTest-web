@@ -31,11 +31,11 @@ export default function ArticleBody({ article, formulario }: { article: Article;
       ) : (
         <>
           <Bloques blocks={article.blocks.slice(0, corte)} article={article} />
-          <FormularioArticulo origen={formulario!} />
+          <FormularioArticulo origen={formulario!} lang={article.lang} />
           <Bloques blocks={article.blocks.slice(corte)} article={article} />
         </>
       )}
-      {article.refs.length > 0 && <Referencias refs={article.refs} />}
+      {article.refs.length > 0 && <Referencias refs={article.refs} lang={article.lang} />}
     </div>
   );
 }
@@ -44,12 +44,12 @@ export default function ArticleBody({ article, formulario }: { article: Article;
 // sección, antes de las preguntas frecuentes; si tampoco, al final del texto
 function dondeVaElFormulario(blocks: Block[]) {
   const h2 = (b: Block, t?: string) => b.type === "h2" && (!t || b.text.trim().toLowerCase() === t);
-  const interpreta = blocks.findIndex((b) => h2(b, "cómo se interpreta"));
+  const interpreta = blocks.findIndex((b) => h2(b, "cómo se interpreta") || h2(b, "how to read it"));
   if (interpreta >= 0) {
     const siguiente = blocks.findIndex((b, i) => i > interpreta && h2(b));
     return siguiente >= 0 ? siguiente : blocks.length;
   }
-  const preguntas = blocks.findIndex((b) => h2(b, "preguntas frecuentes"));
+  const preguntas = blocks.findIndex((b) => h2(b, "preguntas frecuentes") || h2(b, "frequently asked questions"));
   return preguntas >= 0 ? preguntas : blocks.length;
 }
 
@@ -151,7 +151,8 @@ function Bloque({ b, article }: { b: Block; article: Article }) {
 
 // Las referencias del final ([^n]: ...), cada una con su número delante (el de la cita del texto) y su
 // vuelta al texto
-export function Referencias({ refs, titulo = "Referencias" }: { refs: Article["refs"]; titulo?: string }) {
+export function Referencias({ refs, titulo, lang = "es" }: { refs: Article["refs"]; titulo?: string; lang?: Article["lang"] }) {
+  titulo ??= lang === "en" ? "References" : "Referencias";
   return (
     <section aria-labelledby="referencias" className="mt-16 border-t border-border pt-8">
       <h2 id="referencias" className="font-display text-2xl font-medium text-text">
@@ -161,7 +162,7 @@ export function Referencias({ refs, titulo = "Referencias" }: { refs: Article["r
         {refs.map((r) => (
           <li key={r.id} id={`ref-${r.id}`} value={Number(r.id) || undefined} className="scroll-mt-28 pl-1 [overflow-wrap:anywhere]">
             <Inline text={r.text} />{" "}
-            <a href={`#cita-${r.id}`} aria-label="Volver al texto" className="text-accent-light no-underline">
+            <a href={`#cita-${r.id}`} aria-label={lang === "en" ? "Back to the text" : "Volver al texto"} className="text-accent-light no-underline">
               ↩
             </a>
           </li>
