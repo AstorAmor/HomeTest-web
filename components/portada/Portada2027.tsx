@@ -272,12 +272,16 @@ function FondoCapas() {
 // /conoce-tus-raices y un árbol de tres generaciones con la notación de siempre (cuadrados y círculos;
 // rellenos, los familiares con antecedentes). Datos de ejemplo. Astor (30/11) prefirió el bloque con el
 // árbol a la línea suelta; sin la asesoría ni el análisis genético, que no se comunican (brief §10).
+// Astor, 02/12: la abuela materna sin color y la paterna con color, para que el antecedente pase de ella al
+// padre; de los abuelos maternos baja una vertical recta al centro de la barra de sus hijos; madre y padre,
+// unidos por una horizontal recta con la vertical a la hija desde su centro (antes, una «U» por debajo); y
+// el árbol, más estrecho (100 entre madre y padre en vez de 150) y centrado.
 function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
   // [x, y, círculo, con antecedentes]
   const nodos: [number, number, boolean, boolean][] = [
-    [60, 22, false, false], [110, 22, true, true], [210, 22, false, false], [260, 22, true, false],
-    [85, 82, true, false], [235, 82, false, true], [35, 82, false, false],
-    [160, 142, true, false],
+    [62, 22, false, false], [112, 22, true, false], [187, 22, false, false], [237, 22, true, true],
+    [112, 82, true, false], [212, 82, false, true], [62, 82, false, false],
+    [162, 142, true, false],
   ];
   return (
     <section className="bg-bg pb-10 sm:pb-24">
@@ -295,7 +299,7 @@ function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
             <div className="rounded-3xl bg-surface p-5 shadow-[0_30px_60px_-40px_rgb(14_42_36/0.5)] sm:p-7">
               <svg viewBox="0 0 300 170" className="mx-auto w-full max-w-md" aria-hidden>
                 <g stroke="currentColor" className="text-text/30" strokeWidth="1.5" fill="none">
-                  <path d="M60 22H110M85 22V60H35V82M85 60V82M210 22H260M235 22V82M85 82V112H235V82M160 112V142" />
+                  <path d="M62 22H112M87 22V60M62 60H112M62 60V82M112 60V82M187 22H237M212 22V82M112 82H212M162 82V142" />
                 </g>
                 {nodos.map(([x, y, circulo, marcado], i) =>
                   circulo ? (
