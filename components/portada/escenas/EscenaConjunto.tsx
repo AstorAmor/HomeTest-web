@@ -75,8 +75,8 @@ export default function EscenaConjunto({ datos, activa }: { datos: DatosConjunto
                 }}
                 aria-hidden
               >
-                {/* La franja de las semanas en las que cambian */}
-                <rect x={punto(datosSerie, 14)[0]} y="0" width={W - punto(datosSerie, 14)[0]} height={H} rx="2" fill="rgb(240 239 230 / 0.045)" />
+                {/* La franja de fondo de cada marcador, a lo ancho de las seis semanas (Astor, 02/12) */}
+                <rect x="0" y="0" width={W} height={H} rx="2" fill="rgb(240 239 230 / 0.045)" />
                 <path d={trazo(datosSerie)} fill="none" stroke={COLOR[i % COLOR.length]} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
                 <circle cx={punto(datosSerie, DIAS - 1)[0]} cy={punto(datosSerie, DIAS - 1)[1]} r="2.4" fill={COLOR[i % COLOR.length]} />
               </svg>

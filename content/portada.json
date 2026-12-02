@@ -2,8 +2,8 @@
   "_como_editar": "Portada nueva (estrategia 2027, revisión integral del 27/11/2026). Solo se ve con el interruptor NEXT_PUBLIC_ESTRATEGIA_2027 encendido (ver content/README.md); mientras tanto kuovahealth.com sigue con content/inicio.json. Cambia solo lo que va entre comillas a la derecha de los dos puntos. Los paneles son ilustraciones con datos de ejemplo, no capturas de la app.",
   "actualizado": "2026-11-30",
   "seo": {
-    "title": "Kuova Health · Tu historial de salud, para conocerte mejor",
-    "description": "Conócete mejor: entiende tus análisis y sigue tu evolución, con tus informes e imágenes médicas en un mismo historial que compartes con tus profesionales."
+    "title": "Kuova Health · Tu salud, empezando por una analítica completa",
+    "description": "Empieza con una analítica de sangre completa en laboratorio. Después, tu reloj, tus informes y tus profesionales te ayudan a actuar sobre lo que importa."
   },
   "hero": {
     "eyebrow": "Analítica · Historial de salud",

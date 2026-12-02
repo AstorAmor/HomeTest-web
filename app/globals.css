@@ -595,11 +595,21 @@ html:has(.prelaunch-home) body {
     height: calc(100vh - 5.5rem - 3 * 2.75rem - 1rem);
     max-height: 44rem;
     /* Recorrido entre una tarjeta y la siguiente: la que está a la vista se queda sola un rato antes de que
-       la siguiente empiece a subir (Astor, 30/11: «se superpone demasiado pronto») */
-    margin-bottom: 45vh;
-  }
-  .paso-apilado:last-child {
+       la siguiente empiece a subir (Astor, 30/11: «se superpone demasiado pronto»). Va ENCIMA de la
+       siguiente (margin-top), no debajo de esta: un elemento sticky tiene que caber con su margen dentro de
+       la lista, y con margin-bottom las tarjetas 01-03 se veían empujadas arriba, todas a la vez, antes de
+       que llegara la 04 (Astor, 02/12: «03 se come 02 cuando 04 aparece»). */
     margin-bottom: 0;
+  }
+  .paso-apilado + .paso-apilado {
+    margin-top: 45vh;
+  }
+  /* Al final, un respiro para que la 04 se pose sobre las demás antes de que todo suba */
+  /* (un bloque vacío dentro de la lista: el padding no cuenta como sitio para los sticky) */
+  .carril-pasos:has(> .paso-apilado)::after {
+    content: "";
+    display: block;
+    height: 35vh;
   }
   .paso-apilado .paso-franja {
     height: 2.75rem;

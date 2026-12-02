@@ -1,6 +1,6 @@
 ---
 titulo: Glucosa en ayunas
-subtitulo: El azúcar en sangre tras una noche sin comer: qué es normal, qué es prediabetes y por qué un valor suelto no basta.
+subtitulo: La glucosa en sangre tras una noche sin comer: qué es normal, qué es prediabetes y por qué un valor suelto no basta.
 descripcion: Glucosa en ayunas: valores normales, prediabetes (100 a 125 mg/dL) y diabetes según la ADA 2026. Escribe tu cifra y mira en qué tramo cae.
 titulo_seo: Glucosa en ayunas: valores normales y prediabetes · Kuova Health
 otros_nombres: Glucemia basal, glucosa basal, glucosa plasmática en ayunas, GLU, glucemia en ayunas
@@ -26,7 +26,7 @@ regla:
   mirar: Tu [hemoglobina glicada](/biomarcadores/hemoglobina-glicada), que resume los últimos dos o tres meses, y si de verdad llevabas al menos 8 horas sin comer.
 ---
 
-La glucosa en ayunas es el azúcar que tienes en la sangre después de al menos 8 horas sin comer. Refleja cómo regula tu cuerpo el azúcar cuando no le llega comida, gracias sobre todo a la insulina. Es, junto a la hemoglobina glicada, el análisis básico para estudiar la prediabetes y la diabetes[^1].
+La glucosa en ayunas es la cantidad de glucosa que tienes en la sangre después de al menos 8 horas sin comer. Refleja cómo regula tu cuerpo la glucosa cuando no le llega comida, gracias sobre todo a la insulina. Es, junto a la hemoglobina glicada, el análisis básico para estudiar la prediabetes y la diabetes[^1].
 
 ## Cómo se interpreta
 

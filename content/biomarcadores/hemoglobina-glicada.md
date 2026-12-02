@@ -1,6 +1,6 @@
 ---
 titulo: Hemoglobina glicada (HbA1c)
-subtitulo: La media de tu azúcar en sangre de los últimos dos o tres meses, en un solo número.
+subtitulo: La media de tu glucosa en sangre de los últimos dos o tres meses, en un solo número.
 descripcion: Hemoglobina glicada (HbA1c): valores normales y de prediabetes según la ADA 2026, tabla de % a mmol/mol (IFCC) y en qué tramo cae tu cifra.
 titulo_seo: HbA1c (hemoglobina glicada): valores normales, % y mmol/mol · Kuova Health
 otros_nombres: HbA1c, A1c, hemoglobina glucosilada, hemoglobina glicosilada, HbA1c IFCC, HbA1c DCCT
@@ -28,7 +28,7 @@ regla:
   mirar: Tu [glucosa en ayunas](/biomarcadores/glucosa), y si tienes anemia o algo que cambie la vida de tus glóbulos rojos, porque entonces la HbA1c puede engañar (lo explicamos más abajo).
 ---
 
-La hemoglobina glicada mide qué parte de tu hemoglobina, la proteína de los glóbulos rojos, lleva glucosa pegada. Como los glóbulos rojos viven unos meses, refleja la media de tu azúcar en sangre de los últimos dos o tres meses, con más peso de las últimas semanas[^1][^2].
+La hemoglobina glicada mide qué parte de tu hemoglobina, la proteína de los glóbulos rojos, lleva glucosa pegada. Como los glóbulos rojos viven unos meses, refleja la media de tu glucosa en sangre de los últimos dos o tres meses, con más peso de las últimas semanas[^1][^2].
 
 ## Cómo se interpreta
 

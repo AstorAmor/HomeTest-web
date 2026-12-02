@@ -299,12 +299,11 @@ function Raices({ copy, lang }: { copy: Portada["raices"]; lang: Lang }) {
                 </g>
                 {nodos.map(([x, y, circulo, marcado], i) =>
                   circulo ? (
-                    <circle key={i} cx={x} cy={y} r="11" fill={marcado ? "#C9A36B" : "#FAF8F3"} stroke={i === 7 ? "#0E2A24" : "#7A8C86"} strokeWidth={i === 7 ? 2.5 : 1.5} />
+                    <circle key={i} cx={x} cy={y} r="11" fill={marcado ? "#C9A36B" : "#FAF8F3"} stroke="#7A8C86" strokeWidth="1.5" />
                   ) : (
                     <rect key={i} x={x - 11} y={y - 11} width="22" height="22" rx="2" fill={marcado ? "#C9A36B" : "#FAF8F3"} stroke="#7A8C86" strokeWidth="1.5" />
                   ),
                 )}
-                <path d="M134 168L146 156M146 156h-7M146 156v7" stroke="#0E2A24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
               </svg>
             </div>
           </div>
