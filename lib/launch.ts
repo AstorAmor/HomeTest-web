@@ -28,17 +28,16 @@ export const NEWSLETTER = process.env.NODE_ENV !== "production" || process.env.N
 
 // Estrategia 2027 (revisión integral del 27/11/2026): portada nueva (historial de salud, recorrido
 // Mide · Registra · Entiende · Actúa, profesionales) y las páginas /historial-de-salud,
-// /imagenes-medicas, /profesionales (y sus cuatro subpáginas) y /quienes-somos. Apagada en
-// kuovahealth.com hasta que Astor apruebe los textos: se enciende con NEXT_PUBLIC_ESTRATEGIA_2027="true"
-// en Vercel (Production) y volviendo a publicar. En el servidor local (npm run dev) está encendida;
-// para ver la web como en producción, NEXT_PUBLIC_ESTRATEGIA_2027="false". Ver content/README.md.
+// /imagenes-medicas, /profesionales (y sus cuatro subpáginas) y /quienes-somos. Encendida en
+// kuovahealth.com desde el 01/12/2026: la fuerza next.config.mjs en producción. En el servidor local
+// (npm run dev) también está encendida; con NEXT_PUBLIC_ESTRATEGIA_2027="false" se ve la web anterior.
 export const ESTRATEGIA_2027 =
   process.env.NEXT_PUBLIC_ESTRATEGIA_2027 === "true" ||
   (process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_ESTRATEGIA_2027 !== "false");
 
 // El inglés de la estrategia 2027 (la portada nueva en /en y las páginas nuevas en /en/...), aparte desde el
-// 01/12: Astor publica primero en español. Apagado, /en sigue con la portada de antes y las páginas nuevas
-// solo existen en español. Encendido en la vista previa de la rama (next.config.mjs) y en local.
+// 01/12. Encendido en kuovahealth.com desde el 02/12/2026 (next.config.mjs), en la vista previa de la rama y en
+// local. Apagado, /en sigue con la portada de antes y las páginas nuevas solo existen en español.
 export const ESTRATEGIA_2027_EN =
   ESTRATEGIA_2027 &&
   (process.env.NEXT_PUBLIC_ESTRATEGIA_2027_EN === "true" ||
