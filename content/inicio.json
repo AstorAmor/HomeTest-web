@@ -1,5 +1,5 @@
 {
-  "_como_editar": "Textos de la portada completa (la que se verá en kuovahealth.com cuando se quite el pre-lanzamiento). Cambia solo lo que va entre comillas a la derecha de los dos puntos. Fotos en public/images/inicio y vídeos en public/videos/inicio. Las cifras de las animaciones son ejemplos ilustrativos. Si cambias algo de la portada (textos, fotos o vídeos), pon la fecha de ese día en «actualizado» (AAAA-MM-DD): es la que ve Google en el sitemap.",
+  "_como_editar": "Textos de la portada anterior. La publicada en kuovahealth.com es content/portada.json; esta solo se ve si se apaga la estrategia 2027. Cambia solo lo que va entre comillas a la derecha de los dos puntos. Fotos en public/images/inicio y vídeos en public/videos/inicio. Las cifras de las animaciones son ejemplos ilustrativos. Si cambias algo de la portada (textos, fotos o vídeos), pon la fecha de ese día en «actualizado» (AAAA-MM-DD): es la que ve Google en el sitemap.",
   "actualizado": "2026-11-27",
   "hero": {
     "eyebrow": "Salud preventiva y longevidad · España",

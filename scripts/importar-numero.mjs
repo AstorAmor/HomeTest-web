@@ -10,7 +10,6 @@
 //   node scripts/importar-numero.mjs "<carpeta del número>"              → borrador: solo se ve en local
 //   node scripts/importar-numero.mjs "<carpeta del número>" --publicar   → publicado (solo con el OK de Astor a ESE número)
 //   … --fecha 2026-11-17     fecha de envío, si no es la de «enviar:» en texto.md (o si allí no hay)
-// Ejemplo: node scripts/importar-numero.mjs "C:/Users/Astor/OneDrive/2. Entrepreneurship/05 Marca/Newsletter/002 Noviembre cansa"
 //
 // Un número en borrador no existe en kuovahealth.com, ni con /conocimiento encendido (lib/knowledge.ts,
 // paginaVisible). Despublicar: volver a importarlo sin --publicar, commit y push. Cada cambio en

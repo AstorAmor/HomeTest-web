@@ -5,7 +5,7 @@ Todos los textos de kuovahealth.com están en esta carpeta (`content/`), separad
 ## 1. La forma fácil: el editor
 
 1. En la carpeta `HomeTest-web`, haz doble clic en **`Editar textos web.bat`**. Se abre una ventana negra (déjala abierta) y, a los pocos segundos, el navegador con el editor en http://localhost:3010/editar. La primera vez puede tardar medio minuto.
-2. Arriba eliges qué quieres cambiar: **Portada (español)**, **Portada (inglés)**, **Menú, pie de página y Google**, o la **página de pre-lanzamiento** (la que se ve hoy en kuovahealth.com).
+2. Arriba eliges qué quieres cambiar: el **menú, pie de página y Google**, la página **Aprende**, la **página de pre-lanzamiento** (hoy apagada) o la **portada anterior** en español e inglés. La portada publicada, `portada.json`, no está en el editor: se edita a mano (punto 2).
 3. Abre una sección (por ejemplo «Los siete pasos» → «Paso 3 · Registra»): la web de la derecha salta a esa parte. Cambia el texto y pulsa **Guardar** (o Ctrl+S). La web de la derecha se actualiza sola.
 4. Cuando termines, cierra la ventana negra.
 
@@ -25,10 +25,10 @@ También puedes abrir los archivos con el Bloc de notas o VS Code, o editarlos d
 
 | Archivo | Qué contiene |
 |---|---|
-| `inicio.json` | Portada completa en español |
-| `en/inicio.json` | La misma portada en inglés |
+| `portada.json` (y `en/`) | **Portada publicada** en kuovahealth.com |
+| `inicio.json` (y `en/`) | Portada anterior: solo se ve si se apaga la estrategia 2027 |
 | `site-copy.json` (y `en/`) | Menú de arriba, pie de página, títulos para Google, otras páginas, textos pequeños |
-| `prelaunch.json` | Página de pre-lanzamiento (la que se ve hoy en kuovahealth.com) |
+| `prelaunch.json` | Página de pre-lanzamiento (hoy apagada) |
 | `legal.ts` | Política de privacidad y condiciones |
 
 Reglas para no romper nada al editar a mano: cambia solo lo que va entre comillas a la derecha de los dos puntos, deja las comillas y las comas, no pongas saltos de línea dentro de un texto y, si necesitas comillas dentro de un texto, usa « » o ’.
@@ -46,17 +46,15 @@ Reglas para no romper nada al editar a mano: cambia solo lo que va entre comilla
 Los textos viven en GitHub (repositorio `AstorAmor/HomeTest-web`). Cuando un cambio llega a la rama `master`, Vercel publica kuovahealth.com sola en 1–2 minutos.
 
 - **Con GitHub Desktop**: abre el repositorio HomeTest-web, verás los archivos cambiados; escribe un resumen abajo a la izquierda → «Commit to master» → «Push origin».
-- **Ojo**: mientras esté activo el pre-lanzamiento (`lib/launch.ts`), kuovahealth.com solo enseña la página de pre-lanzamiento. Publicar textos de la portada completa **no la hace visible**: para eso hay que poner `NEXT_PUBLIC_PRELAUNCH=false` en Vercel y volver a publicar. Los cambios en `prelaunch.json`, en cambio, sí se ven en cuanto se publican.
+- El pre-lanzamiento está apagado: lo que llega a `master` se ve. Los interruptores y su estado están en la tabla de `CLAUDE.md`.
 
 ## Estrategia 2027: el interruptor `NEXT_PUBLIC_ESTRATEGIA_2027`
 
-La web nueva del encargo del 27/11/2026 (`Revisión integral 2026-11-27/01 Encargo web.md`, en el vault) está en el repositorio, pero apagada en kuovahealth.com hasta que Astor apruebe los textos. La decide `ESTRATEGIA_2027` en `lib/launch.ts`:
+La web nueva del 27/11/2026. **Encendida en kuovahealth.com** en español desde el 01/12/2026 y en inglés desde el 02/12/2026. Cómo se enciende y se apaga, en la tabla de interruptores de `CLAUDE.md`. En local está encendida por defecto (`npm run dev`).
 
-- **Encenderla en kuovahealth.com:** Vercel → proyecto HomeTest-web → Settings → Environment Variables → `NEXT_PUBLIC_ESTRATEGIA_2027` = `true` (Production) y volver a publicar. Para apagarla, quitar la variable (o ponerla a `false`) y volver a publicar.
-- **En local** está encendida por defecto (`npm run dev`); con `NEXT_PUBLIC_ESTRATEGIA_2027=false` se ve la web de hoy. En `proyectos/.claude/launch.json`, la configuración «hometest-web-estrategia» (puerto 3003) la sirve encendida y sin pre-lanzamiento.
-- **Antes de encenderla:** aplicar en Supabase `supabase/pendiente/20261127120000_waitlist_interes_profesionales.sql` (sin ella la lista de espera guarda solo el email, sin origen, interés ni los datos del profesional); crear en Brevo la plantilla de bienvenida (`content/correo-bienvenida.md`) y poner su número en `BREVO_PLANTILLA_BIENVENIDA` (sin ella no se envía nada); y, si hay revisor médico confirmado, rellenarlo en `lib/autoria.ts`.
+Tres piezas van aparte y solo funcionan cuando se hacen: aplicar en Supabase `supabase/pendiente/20261127120000_waitlist_interes_profesionales.sql` (sin ella la lista de espera guarda solo el email, sin origen, interés ni los datos del profesional); crear en Brevo la plantilla de bienvenida (`content/correo-bienvenida.md`) y poner su número en `BREVO_PLANTILLA_BIENVENIDA` (sin ella no se envía nada); y, si hay revisor médico confirmado, rellenarlo en `lib/autoria.ts`.
 
-**Un segundo interruptor, `NEXT_PUBLIC_PORTADA_MOTIVOS`** (`PORTADA_MOTIVOS` en `lib/launch.ts`, bloque M del 30/11): el bloque «¿Cuál es tu motivo?» de la portada (`portada.json` → `motivos`, `components/portada/Motivos.tsx`). Encendido en kuovahealth.com desde el 01/12 (forzado en `next.config.mjs` para producción; para apagarlo, quitar esa línea y publicar), en local y en la vista previa de la rama.
+El bloque «¿Cuál es tu motivo?» de la portada (`portada.json` → `motivos`, `components/portada/Motivos.tsx`) tiene su propio interruptor, `NEXT_PUBLIC_PORTADA_MOTIVOS`.
 
 Qué depende del interruptor (con él apagado, las páginas nuevas dan 404 y no salen en el sitemap):
 
@@ -73,8 +71,6 @@ Qué depende del interruptor (con él apagado, las páginas nuevas dan 404 y no 
 | Imagen en las tarjetas de `/aprende` y cabecera con imagen de las guías (sin foto, el motivo del rango) | `components/knowledge/MotivoRango.tsx`; la foto, en el campo `imagen` de cada guía (WebP, menos de 120 KB) |
 | Fichas: H1 igual al título SEO y gráfico del rango bajo el título | `app/biomarcadores/[slug]/page.tsx`, `components/knowledge/GraficoRango.tsx` |
 | Imagen propia al compartir cada guía, ficha, comparativa, página nueva y `/newsletter` | `/og/<dirección>`, `lib/og.ts` (en Windows, `next build` no dibuja estas imágenes por un fallo de next/og 14; en Vercel sí) |
-
-Lo que **no** depende del interruptor y sale con la siguiente publicación: los textos corregidos de la portada de hoy (sin «muy pronto», sin número de marcadores, sin muestra en casa), la definición nueva en `llms.txt` y en los datos para Google, el favicon, la regla de cifras en hemoglobina, ferritina, TSH, vitamina D y plaquetas, el JSON-LD completo de las fichas, el borrado de las páginas retiradas y de los vídeos sin uso, la región de Vercel en París (`vercel.json`) y la caché de vídeos e imágenes de la portada.
 
 ## Fotos y vídeos de la portada
 
@@ -137,7 +133,7 @@ Dirección: `/conocimiento` (índice) y `/conocimiento/<nombre-del-archivo>` (ca
 
 Cada email de Kuova Letter acaba con el botón «Ver los gráficos interactivos», que lleva a `/conocimiento/<slug>`: la versión web del número, con el mismo texto, los gráficos interactivos (el mismo `kuova-graficos.js` que hace las imágenes del email), las fuentes numeradas y el alta en la newsletter. **Estas páginas no se editan a mano**: salen de la carpeta del número en OneDrive (`05 Marca/Newsletter/<NNN Título>/`) con el importador. Si algo del texto no encaja, se cambia en su `texto.md` y se vuelve a importar.
 
-- **Importar** (en borrador, solo se ve en local): `node scripts/importar-numero.mjs "C:/Users/Astor/OneDrive/2. Entrepreneurship/05 Marca/Newsletter/002 Noviembre cansa"`. Escribe `conocimiento/<slug>.md`, `conocimiento/kuova-letter/<slug>.json` (los gráficos y sus datos), la portada en `public/images/kuova-letter/<slug>/` y `public/kuova-letter/kuova-graficos.js`. Se ve en http://localhost:3000/conocimiento/<slug>.
+- **Importar** (en borrador, solo se ve en local): `node scripts/importar-numero.mjs "<carpeta del número>"`. Escribe `conocimiento/<slug>.md`, `conocimiento/kuova-letter/<slug>.json` (los gráficos y sus datos), la portada en `public/images/kuova-letter/<slug>/` y `public/kuova-letter/kuova-graficos.js`. Se ve en http://localhost:3000/conocimiento/<slug>.
 - **Publicar** (solo cuando hayas dado el OK a ese número): lo mismo con `--publicar` (y `--fecha AAAA-MM-DD` si la fecha de envío no es la de `enviar:` en `texto.md`), commit y push. Sale en kuovahealth.com, en el sitemap y en IndexNow aunque `/conocimiento` siga apagado, porque el email enlaza a él.
 - **Despublicar**: volver a importarlo sin `--publicar` (queda en borrador), commit y push: la página da 404 en la siguiente publicación. Para quitarlo del todo, borra con `git rm` los archivos de esos tres sitios.
 - A diferencia de los artículos, un número en borrador **no existe** en kuovahealth.com, ni con `/conocimiento` encendido (no se enseña con el aviso de borrador).
@@ -145,7 +141,7 @@ Cada email de Kuova Letter acaba con el botón «Ver los gráficos interactivos�
 
 ## Guías, biomarcadores y comparativas (páginas con fuentes)
 
-Tres secciones que **sí salen en kuovahealth.com** (no dependen de `NEXT_PUBLIC_KNOWLEDGE`), solo en español. Su índice común es **`/aprende`** (enlazado desde el menú y el pie de página; textos en `aprende.json`, también en el editor):
+Tres secciones que **sí salen en kuovahealth.com** (no dependen de `NEXT_PUBLIC_KNOWLEDGE`), en español y en inglés (`en/`). Su índice común es **`/aprende`** (enlazado desde el menú y el pie de página; textos en `aprende.json`, también en el editor):
 
 - **Guías**, en la raíz de la web para que la dirección sea corta: `/longevidad`, `/salud-preventiva`, `/edad-biologica`, `/analisis-de-sangre`, `/ciclo-menstrual`, `/alimentacion` y `/ejercicio`, en `guias/*.md`. Una guía nueva = un archivo nuevo (el nombre es la dirección: que no coincida con una página que ya exista, como `privacy` o `biomarcadores`). Campo extra de la cabecera: `sameas`, la página de Wikipedia del tema (ayuda a Google y a los asistentes de IA a saber de qué trata). Las fichas de biomarcadores que enlaza una guía muestran solas un enlace de vuelta a ella.
 - **`/biomarcadores`**: una ficha por biomarcador en `biomarcadores/*.md` (hemograma, hierro y vitaminas, colesterol y lipoproteínas, glucosa y HbA1c, tiroides, inflamación…). El índice las agrupa por `categoria` y, dentro de cada una, las ordena por `orden`. El orden de las categorías está en `FAMILIAS`, en `lib/knowledge.ts`: una categoría nueva se añade ahí (si no, sale al final).
@@ -207,7 +203,7 @@ Reglas para estas páginas:
 
 ## Conoce tus raíces (las preguntas del cuestionario de antecedentes familiares)
 
-Dirección: `/conoce-tus-raices`, solo en español (`/en/conoce-tus-raices` lleva aquí). La enlaza la Kuova Letter. Explica el cuestionario «Conoce tus raíces» de la app y enseña **sus preguntas tal cual**, para que cualquiera las lea sin cuenta, pregunte en casa y llegue a la app con las respuestas. El cuestionario se hace en la app: la web no pregunta nada, no recoge ningún dato y no calcula ningún resultado.
+Dirección: `/conoce-tus-raices`, y en inglés `/en/conoce-tus-raices`. La enlaza la Kuova Letter. Explica el cuestionario «Conoce tus raíces» de la app y enseña **sus preguntas tal cual**, para que cualquiera las lea sin cuenta, pregunte en casa y llegue a la app con las respuestas. El cuestionario se hace en la app: la web no pregunta nada, no recoge ningún dato y no calcula ningún resultado.
 
 - **Sin interruptor**: como no recoge datos, no va detrás de ninguna variable. Sale en kuovahealth.com con la siguiente publicación (también en pre-lanzamiento, como `/privacy` y `/terms`) y entra en el sitemap y en `/llms.txt`.
 - **Textos de la web** (título, qué es, qué no es, cómo prepararlo, cuándo sale cada pregunta, el botón, las fuentes): `raices.json`. Si los cambias, pon la fecha en `actualizado` (sitemap).
