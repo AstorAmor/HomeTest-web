@@ -34,7 +34,10 @@
     ".next/types/**/*.ts",
     ".next-check/types/**/*.ts",
     ".next-full/types/**/*.ts",
-    ".next-estrategia/types/**/*.ts"
+    ".next-estrategia/types/**/*.ts",
+    ".next-apagado/types/**/*.ts",
+    ".next-previa/types/**/*.ts",
+    ".next-prod/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

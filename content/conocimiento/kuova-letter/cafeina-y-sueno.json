@@ -1,0 +1,80 @@
+{
+  "noche-con-cafeina": {
+    "grafico": "barrasH",
+    "opciones": {
+      "datos": {
+        "tipo": "barrasH",
+        "categorias": [
+          "Sueño total",
+          "Sueño profundo",
+          "Tiempo hasta dormirse",
+          "Despierto durante la noche"
+        ],
+        "series": [
+          {
+            "nombre": "Con cafeína frente a sin ella",
+            "valores": [
+              -45,
+              -11.4,
+              9,
+              12
+            ]
+          }
+        ],
+        "unidad": " min",
+        "signo": true,
+        "decimales": 0,
+        "nota": "Media de 24 estudios con dosis y horas distintas",
+        "fuente": "Gardiner et al., Sleep Med Rev 2023"
+      }
+    }
+  },
+  "cafeina": {
+    "grafico": "cafeina",
+    "opciones": {
+      "datos": {
+        "bebidas": [
+          {
+            "nombre": "Espresso",
+            "mg": 80
+          },
+          {
+            "nombre": "Café de filtro, taza de 200 ml",
+            "mg": 90
+          },
+          {
+            "nombre": "Té negro, taza de 220 ml",
+            "mg": 50
+          },
+          {
+            "nombre": "Refresco de cola, lata de 355 ml",
+            "mg": 40
+          },
+          {
+            "nombre": "Bebida energética, lata de 250 ml",
+            "mg": 80
+          }
+        ],
+        "vida": 4,
+        "vidas": [
+          2,
+          4,
+          8
+        ],
+        "dormir": "23:30",
+        "tomas": [
+          {
+            "hora": "08:00",
+            "bebida": 0
+          },
+          {
+            "hora": "16:00",
+            "bebida": 0
+          }
+        ],
+        "nota": "Modelo simplificado de un compartimento: ilustrativo, no es una medida personal. Las cantidades son aproximadas y varían según la preparación y la marca",
+        "fuente": "EFSA 2015 (cafeína por bebida; vida media de 2 a 8 horas, de media unas 4); AESAN 2022 (espresso y lata de bebida energética)"
+      }
+    }
+  }
+}

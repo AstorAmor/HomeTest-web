@@ -1,0 +1,10 @@
+{
+  "sol": {
+    "grafico": "sol",
+    "opciones": {}
+  },
+  "jetlag": {
+    "grafico": "jetlag",
+    "opciones": {}
+  }
+}
